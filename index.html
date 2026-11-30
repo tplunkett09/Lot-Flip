@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Lot Flip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1a2417;--card:#263622;--hov:#32462d;--text:#f0f7ec;--mut:#a0b894;--acc:#4caf50;--line:#3a5032;--warn:#e53935;--gold:#ffb300;--blue:#29b6f6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -489,6 +490,140 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
  #sheet{right:auto;left:max(8px,env(safe-area-inset-left,0px));width:min(440px,42vw);margin:0;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
  .sh{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px)}
 }
+
+/* ===== Flip the mascot, rent coins, combos, surprises, quests, sticker book ===== */
+:root{--lff:"Fredoka","Baloo 2","Comic Sans MS","Chalkboard SE",system-ui,sans-serif}
+#lfm{position:fixed;left:max(6px,env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:flex-end;gap:2px;pointer-events:none;transform:translateY(150%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);max-width:calc(100vw - 12px)}
+#lfm.on{transform:translateY(0)}
+body.so #lfm{transform:translateY(150%)}
+#lfm .lf-av{width:78px;height:96px;flex-shrink:0;pointer-events:auto;cursor:pointer;animation:lfbob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+#lfm .lf-av svg{width:100%;height:100%;display:block;overflow:visible}
+#lfm .lf-bub{pointer-events:auto;position:relative;align-self:flex-start;margin-bottom:34px;background:#fffdf5;color:#3a2412;border:3px solid #2b1d14;border-radius:18px;padding:8px 12px;font:600 14px/1.25 var(--lff);max-width:min(270px,calc(100vw - 100px));box-shadow:0 4px 0 #2b1d14;transform-origin:0 100%;animation:lfpopin .35s cubic-bezier(.34,1.56,.64,1)}
+#lfm .lf-bub::before{content:"";position:absolute;left:-12px;bottom:10px;border:8px solid transparent;border-right:12px solid #2b1d14;border-left:0}
+#lfm .lf-bub::after{content:"";position:absolute;left:-7px;bottom:12px;border:6px solid transparent;border-right:9px solid #fffdf5;border-left:0}
+#lfm .lf-bub b{color:#e65100}
+@keyframes lfbob{50%{transform:translateY(-4px)}}
+@keyframes lfpopin{from{transform:scale(.3);opacity:0}}
+.lf-svg .lf-eyes{transform-box:fill-box;transform-origin:center;animation:lfblink 4.2s infinite}
+@keyframes lfblink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.lf-svg .lf-arm{transform-box:view-box;transform-origin:74px 100px}
+.lf-wave .lf-svg .lf-arm{animation:lfwave .5s ease-in-out 3 alternate}
+@keyframes lfwave{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.lf-talk .lf-svg .lf-mo{transform-box:fill-box;transform-origin:50% 20%;animation:lftalk .18s ease-in-out 8 alternate}
+@keyframes lftalk{to{transform:scaleY(.45)}}
+.lf-jump .lf-av{animation:lfjump .5s cubic-bezier(.34,1.56,.64,1) 2!important}
+@keyframes lfjump{50%{transform:translateY(-16px) scale(1.05,.95)}}
+.lf-head{display:inline-block;width:44px;height:44px;flex-shrink:0}
+.lf-head svg{width:100%;height:100%;display:block}
+.lf-say{display:flex;align-items:center;gap:10px;text-align:left;background:#fffdf5;color:#3a2412;border:3px solid #2b1d14;border-radius:16px;padding:6px 10px;font:600 14px/1.25 var(--lff);box-shadow:0 3px 0 #2b1d14}
+.lf-say .lf-head{width:52px;height:52px}
+/* Tutorial bar gets Flip's face */
+#tut:not(:empty){display:flex;align-items:center;gap:8px;text-align:left;font-family:var(--lff);font-weight:600;font-size:14px}
+#tut:not(:empty)::before{content:"";width:40px;height:40px;flex-shrink:0;background:var(--lfhead) center/contain no-repeat}
+
+/* Rent coins waiting on each lot */
+.lf-coin{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:72;display:none;align-items:center;gap:3px;border:2.5px solid #5d3a00;background:linear-gradient(#ffe066,#ffb300);color:#3e2400;font:700 12px/1 var(--lff);padding:3px 8px 3px 4px;border-radius:999px;box-shadow:0 3px 0 #5d3a00,0 0 0 3px rgba(255,255,255,.35);cursor:pointer;min-height:26px;white-space:nowrap;animation:lfcb 1.2s ease-in-out infinite}
+.lf-coin::before{content:"$";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff3b0;border:2px solid #b37400;font-size:11px;font-weight:800;color:#8a5a00}
+.lf-coin.on{display:flex}
+.lf-coin[data-s="2"]{font-size:13px;padding:4px 9px 4px 5px}
+.lf-coin[data-s="3"]{font-size:14px;padding:5px 10px 5px 5px;animation:lfcb 1.2s ease-in-out infinite,lfglow .6s ease-in-out infinite alternate}
+.lf-coin:active{transform:translateX(-50%) scale(.9)}
+@keyframes lfcb{50%{margin-top:-4px}}
+@keyframes lfglow{to{box-shadow:0 3px 0 #5d3a00,0 0 14px 5px rgba(255,224,102,.9)}}
+.lf-fc{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#ffc107 55%,#b37400);border:2px solid #7a4d00;z-index:210;pointer-events:none}
+#lfcb{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 52px);transform:translateX(-50%) scale(0);z-index:190;pointer-events:none;font:700 20px/1 var(--lff);color:#fff;background:linear-gradient(#ff7043,#e53935);border:3px solid #4a0f0f;border-radius:999px;padding:6px 16px 9px;box-shadow:0 4px 0 #4a0f0f;text-shadow:0 2px 0 #4a0f0f;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+#lfcb.on{transform:translateX(-50%) scale(1)}
+#lfcb.hit{animation:lfhit .3s}
+#lfcb i{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.85);transform-origin:left}
+@keyframes lfhit{40%{transform:translateX(-50%) scale(1.3) rotate(-4deg)}}
+#scene.lf-shake{animation:lfshake .35s}
+@keyframes lfshake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,1px)}}
+
+/* Golden lots, lucky buyers, rare homes */
+.lf-gt{display:none;position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:71;font:700 11px/1 var(--lff);color:#4a3000;background:linear-gradient(#fff59d,#ffca28);border:2px solid #8a5a00;border-radius:999px;padding:3px 8px;white-space:nowrap;pointer-events:none}
+.lot.lf-gold{border:3px solid #ffd54f!important;animation:lfgold 1s ease-in-out infinite alternate}
+.lot.lf-gold .lf-gt{display:block}
+@keyframes lfgold{from{box-shadow:0 0 6px 2px rgba(255,213,79,.6)}to{box-shadow:0 0 20px 8px rgba(255,213,79,.95)}}
+.lot.lf-lucky{animation:lflucky .9s ease-in-out infinite alternate}
+@keyframes lflucky{to{box-shadow:0 0 18px 6px rgba(105,240,174,.95)}}
+.lf-rb{display:none;position:absolute;left:4px;top:4px;z-index:71;font-size:18px;pointer-events:none;animation:lfcb 1.6s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.lot[class*="lf-r-"] .lf-rb{display:block}
+.lot.lf-r-golden svg{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08) drop-shadow(0 0 4px #ffd54f)}
+.lot.lf-r-haunted svg{filter:grayscale(.75) hue-rotate(220deg) brightness(.8) contrast(1.1)}
+.lot.lf-r-rainbow svg{animation:lfhue 3s linear infinite}
+@keyframes lfhue{from{filter:hue-rotate(0)}to{filter:hue-rotate(360deg)}}
+.lot.lf-r-ginger svg{filter:sepia(.85) saturate(2.4) hue-rotate(-18deg)}
+.lot.lf-r-frosty svg{filter:hue-rotate(170deg) saturate(.55) brightness(1.18)}
+.lot.lf-r-neon svg{filter:saturate(2.6) drop-shadow(0 0 4px #ff40ff) drop-shadow(0 0 2px #40c4ff)}
+
+/* Mystery gift that parachutes in */
+.lf-gift{position:absolute;z-index:76;width:58px;height:78px;margin-left:-29px;cursor:pointer;animation:lfdrop 2.2s ease-out forwards;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+.lf-gift svg{width:100%;height:100%;overflow:visible}
+.lf-gift.landed{animation:lfwob 1s ease-in-out infinite}
+.lf-gift.bye{animation:lfbye .7s ease-in forwards;pointer-events:none}
+@keyframes lfdrop{from{transform:translateY(-260px) rotate(-8deg)}60%{transform:translateY(0) rotate(5deg)}80%{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(0) rotate(0)}}
+@keyframes lfwob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes lfbye{to{transform:translateY(-200px);opacity:0}}
+
+/* Level up burst */
+#lflu{position:fixed;inset:0;z-index:96;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+#lflu .ry{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(rgba(255,213,79,.38) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:lfspin 3s linear infinite,lffade 1.7s ease forwards;-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%)}
+#lflu b{position:relative;font:700 clamp(42px,12vw,84px)/1 var(--lff);color:#ffd54f;text-shadow:3px 3px 0 #4a2a00,-3px 3px 0 #4a2a00,3px -3px 0 #4a2a00,-3px -3px 0 #4a2a00,0 3px 0 #4a2a00,0 -3px 0 #4a2a00,3px 0 0 #4a2a00,-3px 0 0 #4a2a00,0 7px 0 #4a2a00,0 12px 24px rgba(0,0,0,.5);animation:lfbig 1.7s cubic-bezier(.34,1.56,.64,1) forwards;text-align:center}
+#lflu b small{display:block;font-size:.38em;color:#fff;text-shadow:2px 2px 0 #4a2a00,-2px 2px 0 #4a2a00,2px -2px 0 #4a2a00,-2px -2px 0 #4a2a00,0 2px 0 #4a2a00,0 -2px 0 #4a2a00,2px 0 0 #4a2a00,-2px 0 0 #4a2a00;margin-top:6px}
+@keyframes lfspin{to{transform:rotate(360deg)}}
+@keyframes lffade{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes lfbig{0%{transform:scale(0) rotate(-12deg)}25%{transform:scale(1.15) rotate(3deg)}35%{transform:scale(1) rotate(0)}85%{transform:scale(1);opacity:1}100%{transform:scale(1.4);opacity:0}}
+
+/* Star reveal on the end screen */
+.stars .lf-st{display:inline-block;animation:lfstar .55s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes lfstar{from{transform:scale(0) rotate(-180deg);opacity:0}}
+.lf-fs{position:fixed;z-index:220;pointer-events:none;font-size:22px;margin:-11px 0 0 -11px}
+
+/* Near-miss panel */
+.lf-nm{display:flex;flex-direction:column;gap:8px}
+.lf-bar{height:16px;border-radius:999px;background:#1a2417;border:2px solid #2b1d14;overflow:hidden;position:relative}
+.lf-bar i{display:block;height:100%;background:linear-gradient(90deg,#66bb6a,#ffd54f);border-radius:999px;transition:width 1s ease}
+.lf-bar em{position:absolute;inset:0;display:grid;place-items:center;font:700 11px/1 var(--lff);color:#fff;text-shadow:0 1px 2px #000;font-style:normal}
+
+/* Shared modal (quests, sticker book, welcome back) and the chest */
+#lfx,#lfc{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.8)}
+#lfc{z-index:130;background:rgba(10,8,30,.86)}
+#lfx.on,#lfc.on{display:flex}
+#lfx .box{font-family:inherit}
+.lf-t{font:700 24px/1.1 var(--lff);color:var(--gold);margin:0}
+.lf-q{display:flex;align-items:center;gap:10px;text-align:left;background:var(--hov);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.lf-q.dn{border-color:var(--gold)}
+.lf-q .ic{font-size:26px;width:34px;text-align:center}
+.lf-q .tx{flex:1;min-width:0}
+.lf-q .tx b{display:block;font-size:14px}
+.lf-q .tx small{color:var(--mut);font-size:12px}
+.lf-q .lf-bar{height:10px;margin-top:4px}
+.lf-cl{background:linear-gradient(#ffd54f,#ffb300);color:#3e2400;border:2px solid #5d3a00;border-radius:10px;font:700 14px/1 var(--lff);padding:8px 10px;box-shadow:0 3px 0 #5d3a00;animation:lfpulse 1s ease-in-out infinite;white-space:nowrap}
+.lf-cl:disabled{animation:none;opacity:.45;box-shadow:none}
+@keyframes lfpulse{50%{transform:scale(1.07)}}
+.lf-sec{font:700 15px/1 var(--lff);color:var(--gold);text-align:left;margin-top:4px}
+.lf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.lf-stk{background:#fffdf5;color:#3a2412;border:2.5px solid #2b1d14;border-radius:12px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 #2b1d14;transform:rotate(var(--r,0deg))}
+.lf-stk .e{font-size:28px;line-height:1.1}
+.lf-stk small{font:600 10px/1.1 var(--lff);text-align:center}
+.lf-stk.lk{background:#2e3b29;color:#7d8f74;box-shadow:none;border-style:dashed;transform:none}
+.lf-stk.lk .e{filter:grayscale(1) brightness(.3)}
+.lf-qb{position:relative}
+.lf-qb i{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#e53935;color:#fff;font:700 11px/18px var(--lff);font-style:normal;padding:0 4px;display:none;border:2px solid #fff}
+.lf-qb i.on{display:block;animation:lfpulse 1s infinite}
+.lf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lf-row .mbtn{font-size:14px;min-height:44px;position:relative}
+.lf-chest{font-size:110px;line-height:1;cursor:pointer;animation:lfshk .5s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,213,79,.9));background:none;border:0;padding:0}
+@keyframes lfshk{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg) scale(1.04)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg) scale(1.06)}80%{transform:rotate(5deg)}}
+.lf-chest.open{animation:lfburst .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes lfburst{50%{transform:scale(1.5)}to{transform:scale(1.15)}}
+.lf-cbox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;position:relative}
+.lf-cbox h2{font:700 28px/1.1 var(--lff);color:#ffd54f;margin:0;text-shadow:2px 2px 0 #4a2a00,-2px 2px 0 #4a2a00,2px -2px 0 #4a2a00,-2px -2px 0 #4a2a00,0 2px 0 #4a2a00,0 -2px 0 #4a2a00,2px 0 0 #4a2a00,-2px 0 0 #4a2a00}
+.lf-cbox .ray{position:absolute;left:50%;top:40%;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(rgba(255,213,79,.3) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:lfspin 6s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 65%);mask:radial-gradient(circle,#000 0,transparent 65%);pointer-events:none;z-index:-1}
+.lf-amt{font:700 44px/1 var(--lff);color:#ffd54f;text-shadow:2px 2px 0 #4a2a00,-2px 2px 0 #4a2a00,2px -2px 0 #4a2a00,-2px -2px 0 #4a2a00,0 2px 0 #4a2a00,0 -2px 0 #4a2a00,2px 0 0 #4a2a00,-2px 0 0 #4a2a00,0 5px 0 #4a2a00;animation:lfbig2 .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lfbig2{from{transform:scale(0)}}
+.lf-wb{display:flex;flex-direction:column;gap:10px}
+.lf-wb .big{font:700 38px/1 var(--lff);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -958,7 +1093,7 @@ function tick(now){
   requestAnimationFrame(tick);
   try{
   // Recover from a stuck pause (paused with no pause or world card on screen).
-  if(paused&&run&&["pz","wi","lc","ls"].every(x=>$(x).style.display==="none")){paused=false;$("scene").classList.remove("pz");last=now}
+  if(paused&&run&&["pz","wi","lc","ls","lfx","lfc"].every(x=>$(x).style.display==="none")){paused=false;$("scene").classList.remove("pz");last=now}
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(run&&!paused){
     elapsed+=dt;if(mode==="timed")timeVal-=dt;asv-=dt;if(asv<=0){asv=5;autosave()}
@@ -1010,7 +1145,7 @@ function tick(now){
           if(l.visitorWait<=0)startBusinessVisitorArrival(i);
         }
       }else if(l.visitorWait!=null)l.visitorWait=null;
-      if(l.hs&&S[l.hs].rev&&l.st==="ready"){l.rt-=dt;if(l.rt<=0){l.rt=3;const rv=bizRev(i);if(rv>0){money+=rv;pop(i,"+"+fmt(Math.round(rv)))}}}
+      if(l.hs&&S[l.hs].rev&&l.st==="ready"){l.rt-=dt;if(l.rt<=0){l.rt=3;const rv=bizRev(i);if(rv>0)earn(i,rv)}}
       // Empty lots periodically leave the market, creating scarcity. They return after a short cooldown.
       if(l.st==="empty"){
         if(l.marketWait==null)l.marketWait=18+Math.random()*32;
@@ -1030,7 +1165,7 @@ function tick(now){
       else if(l.st==="ai_for_sale"){l.aiT-=dt;l.wait-=dt;
         if(l.wait<=0){l.wait=2+Math.random()*2;l.aiP=Math.round(Math.max(100,l.sp?l.sp*(l.disc?.8:1):0,l.aiP+(Math.random()-.48)*35));if(sel===i)sheet(i)}
         if(l.aiT<=0){l.st="ai_owned";l.aiW=10+Math.random()*12;if(sel===i)closeSheet()}}
-      else if(l.st==="rented"){l.rent=rentOf(i);l.rt-=dt;if(l.rt<=0){l.rt+=3;if(l.rent>0){money+=l.rent;pop(i,"+"+fmt(l.rent))}}}
+      else if(l.st==="rented"){l.rent=rentOf(i);l.rt-=dt;if(l.rt<=0){l.rt+=3;if(l.rent>0)earn(i,l.rent)}}
       else if(l.st==="working"){if(l.permit>0)l.permit-=dt;else l.p+=dt/l.dur;if(l.p>=1){if(W().k==="city"&&S[l.hs].cost>=800)[objective,bonus].forEach(o=>{if(o&&o.t==="permit")o.c++});l.p=0;l.rt=3;if(S[l.hs].cat==="i"){l.st="ready";if(visitorBusiness(l))l.visitorWait=2+Math.random()*5;toast(S[l.hs].n+" finished on Lot "+(i+1)+"!");if(W().k==="future"&&S[l.hs].rev&&!powered(i)&&(pwHint.lv!==lv||pwHint.n<2)){if(pwHint.lv!==lv){pwHint.lv=lv;pwHint.n=0}pwHint.n++;powerHelp(i)}}else{l.st="rented";l.rent=rentOf(i);toast(S[l.hs].n+" finished! Renting for "+fmt(l.rent)+"/3s.")}fx(i,"done")}}
       else if(l.st==="clearing"){l.cp+=dt/l.cd;if(l.cp>=1)[objective,bonus].forEach(o=>{if(o&&o.t==="clear")o.c++});if(l.cp>=1&&HIS()){l.forest=false;l.cp=0;l.hs="colonial";l.restored=true;l.st="rented";l.sp=0;l.rt=3;l.rent=rentOf(i);fx(i,"done");toast("🏛️ Victorian restored on Lot "+(i+1)+"! Renting for "+fmt(l.rent)+"/3s.")}else if(l.cp>=1){l.st="owned";l.forest=false;l.cp=0;fx(i,"done");toast(DRY()?"💧 Water found on Lot "+(i+1)+"! Tap it to build.":"🌲 Lot "+(i+1)+" cleared! Tap it to build.")}}
       else if(l.st==="reno_working"){l.rp+=dt/l.rd;if(l.rp>=1){l.reno.push(l.pend);if(l.pend==="paint")l.paint=PAINT[Math.floor(Math.random()*PAINT.length)];toast(R[l.pend].n+" done on Lot "+(i+1)+"!");l.pend=null;l.rp=0;l.st="rented";l.rent=rentOf(i);l.rt=3;fx(i,"done")}}
@@ -3947,7 +4082,7 @@ let tutOn=false;
 function tutText(){if(!tutOn)return"";const has=s=>lots.some(l=>s.includes(l.st));
   if(lots.some(l=>l.offer))return"👆 A buyer made an offer! Tap that lot, then Accept.";
   if(has(["listed"]))return"⏳ Listed! Wait for an offer to appear on the lot.";
-  if(has(["rented"]))return"💵 It earns rent on its own. To flip it, tap the house and choose List for Sale.";
+  if(has(["rented"]))return"💵 Rent coins pile up over your house. Tap them to collect with a bonus! To flip it, tap the house and choose List for Sale.";
   if(has(["working"]))return"🔨 Building… your builders need a few seconds.";
   if(has(["owned"]))return"🏗️ Tap your lot, then pick a house to build.";
   return"👆 Tap a lot marked FOR SALE to buy it."}
@@ -5059,7 +5194,217 @@ function objLong(o=objective){if(!o)return"";if(o.t==="finale")return"Grand fina
   if(o.t==="flipk")return"Sell "+o.n+" "+pl(S[o.k].n,o.n)+pr;if(o.t==="buyai")return"Buy "+o.n+" neighbor house"+(o.n>1?"s that go":" that goes")+" for sale"+pr;if(o.t==="remodel")return"Demolish "+o.n+" "+pl(S[o.from].n,o.n)+" ("+Math.min(o.d||0,o.n)+"/"+o.n+") and build "+nN(S[o.to].n,o.n)+" ("+Math.min(o.b||0,o.n)+"/"+o.n+")";if(o.t==="pair")return"Build "+an1(S[o.a].n)+" next to "+an(S[o.b].n);return o.t==="build"?"Build "+an1(S[o.k].n):o.t==="flip"?"Sell "+o.n+" "+HW(o.n)+HWX()+(o.min?" for "+fmt(o.min)+" or more"+(o.n>1?" each":""):"")+pr:o.t==="worth"?"Own "+o.n+" "+(W().k==="themepark"?"tourist stays":"homes")+" worth "+fmt(o.min)+" or more at once"+pr:o.t==="homes"?"Own "+o.n+" rented "+(W().k==="themepark"?"tourist stays":"homes")+" at once"+pr:o.t==="front"?"Own "+o.n+" "+frontName()+" (top row) at once"+pr:o.t==="clear"?(HIS()?"Restore "+o.n+" fixer-upper houses":DRY()?"Drill "+o.n+" wells on dry lots":"Clear "+o.n+" forest lots")+pr:o.t==="permit"?"Finish "+o.n+" permitted builds (anything costing $800 or more)"+pr:o.t==="power"?"Have "+o.n+" powered businesses at once"+pr:o.t==="reno"?"Finish "+o.n+" renovations (paint, roof, interior)"+pr:"Have "+o.n+" different building types"+pr}
 function bonShort(){if(!["sale","build"].includes(bonus.t))return"⭐"+objShort(bonus);return bonus.t==="sale"?"⭐💲"+(bonus.done?"✔":fmt(bonus.n)):"⭐"+S[bonus.k].ic+(bonus.done?"✔":bonus.c+"/"+bonus.n)}
 function bonLong(){if(!["sale","build"].includes(bonus.t))return"⭐ Bonus: "+objLong(bonus)+" → +"+fmt(bonus.r);return bonus.t==="sale"?"⭐ Bonus: sell one "+HW(1)+" for "+fmt(bonus.n)+" or more → +"+fmt(bonus.r):"⭐ Bonus: build "+nN(S[bonus.k].n,bonus.n)+" ("+bonus.c+"/"+bonus.n+") → +"+fmt(bonus.r)}
-function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";$("snd").textContent=snd?"🔊":"🔇"},migrate,loadMeta,applyTheme,()=>setMode(mode)].forEach(f=>{try{f()}catch(e){reportErr(e)}})}
+/* ===== Flip the mascot + keep-playing features =====
+   Tap-to-collect rent coins with combos, mystery gifts, golden lots, lucky buyers, rare homes,
+   a sticker book, daily quests with a weekly ladder, offline rent, near-miss retries and reward reveals.
+   Everything hooks into the core game by wrapping existing functions, so the core rules stay untouched. */
+const LF={combo:0,ct:0,c2:0,head:0,rush:0,gift:null,giftT:40,goldT:30,ps:[],low:false,hid:0,pz:0,lt:0,qt:0,sayU:0,sayP:0,sayL:0,sayTm:null};
+const LFO="#2b1d14";
+const LFR=[{k:"golden",n:"Golden",ic:"✨"},{k:"haunted",n:"Haunted",ic:"👻"},{k:"rainbow",n:"Rainbow",ic:"🌈"},{k:"ginger",n:"Gingerbread",ic:"🍪"},{k:"frosty",n:"Frosty",ic:"❄️"},{k:"neon",n:"Neon",ic:"💡"}];
+const lfPick=a=>a[Math.floor(Math.random()*a.length)];
+function lfStar(cx,cy,r){let d="";for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?"L":"M")+(cx+q*Math.cos(a)).toFixed(1)+" "+(cy+q*Math.sin(a)).toFixed(1)}return '<path d="'+d+'Z" fill="#ffd54f" stroke="'+LFO+'" stroke-width="1.2"/>'}
+// Flip: a cartoon realtor-builder in a yellow hard hat. mood: happy | wow | sad | wink. full adds the body and waving arm.
+function lfSvg(mood,full){mood=mood||"happy";const O='stroke="'+LFO+'" stroke-width="3" stroke-linejoin="round"',sk="#ffcc99";
+ let s='<svg class="lf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="'+(full?"0 8 100 116":"12 8 76 76")+'">';
+ if(full)s+='<path d="M18 124Q18 93 50 89Q82 93 82 124Z" fill="#1e88e5" '+O+'/><path d="M50 92V124" stroke="#1565c0" stroke-width="2"/><rect x="43" y="78" width="14" height="13" fill="#f5b98a" '+O+'/>'
+  +'<path d="M39 90L50 103L61 90" fill="#fff" '+O+'/><path d="M50 103l-4.5 6 4.5 13 4.5-13z" fill="#e53935" stroke="'+LFO+'" stroke-width="2" stroke-linejoin="round"/>'
+  +'<rect x="27" y="104" width="13" height="10" rx="1.5" fill="#fff" stroke="'+LFO+'" stroke-width="2"/><path d="M30 108h7M30 111h5" stroke="#e53935" stroke-width="1.6"/>'
+  +'<g class="lf-arm"><path d="M74 100Q89 93 90 77" fill="none" stroke="'+LFO+'" stroke-width="11" stroke-linecap="round"/><path d="M74 100Q89 93 90 77" fill="none" stroke="#1e88e5" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="72" r="6.5" fill="'+sk+'" stroke="'+LFO+'" stroke-width="2.5"/><path d="M86 67.5v-4M90 66v-4.5M94 67.5v-4" stroke="'+LFO+'" stroke-width="2" stroke-linecap="round"/></g>';
+ s+='<circle cx="23" cy="57" r="6.5" fill="'+sk+'" '+O+'/><circle cx="77" cy="57" r="6.5" fill="'+sk+'" '+O+'/>'
+  +'<circle cx="50" cy="54" r="27" fill="'+sk+'" '+O+'/>'
+  +'<path d="M24 44q-3 9 3 14q0-7 5-10zM76 44q3 9-3 14q0-7-5-10z" fill="#ff7a1a" stroke="'+LFO+'" stroke-width="2" stroke-linejoin="round"/>'
+  +'<path d="M22 41Q22 14 50 14Q78 14 78 41Z" fill="#ffc107" '+O+'/><path d="M50 15V40M41 17V40M59 17V40" stroke="#e0a000" stroke-width="2.5"/>'
+  +'<path d="M29 32q3-10 12-14" stroke="#fff6c8" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>'
+  +'<rect x="15" y="38" width="70" height="8" rx="4" fill="#ffca28" '+O+'/>';
+ // brows
+ s+=mood==="sad"?'<path d="M33 52q6-1 11-6M56 46q5 5 11 6" stroke="'+LFO+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+  :mood==="wow"?'<path d="M33 49q5-5 11-3M56 46q6-2 11 3" stroke="'+LFO+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+  :'<path d="M33 52q5-4 11-2M56 50q6-2 11 2" stroke="'+LFO+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+ // eyes
+ const eye=(x,w)=>w?'<path d="M'+(x-6)+' 61q6-5 12 0" stroke="'+LFO+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  :'<ellipse cx="'+x+'" cy="60" rx="6.2" ry="7.6" fill="#fff" stroke="'+LFO+'" stroke-width="2.5"/>'+(mood==="wow"?lfStar(x,60.5,5.4):'<circle cx="'+(x+.8)+'" cy="'+(mood==="sad"?62.5:61)+'" r="3.8" fill="'+LFO+'"/><circle cx="'+(x+2.2)+'" cy="'+(mood==="sad"?60.8:59.2)+'" r="1.4" fill="#fff"/>');
+ s+='<g class="lf-eyes">'+eye(40)+eye(60,mood==="wink")+'</g>';
+ s+='<circle cx="30.5" cy="69.5" r="4.6" fill="#ff8a80" opacity=".6"/><circle cx="69.5" cy="69.5" r="4.6" fill="#ff8a80" opacity=".6"/><path d="M50 63.5q3.5 3.2 0 5.6" stroke="'+LFO+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ s+='<g class="lf-mo">'+(mood==="sad"?'<path d="M42 78q4-5 8-3q4 2 8-1" stroke="'+LFO+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  :mood==="wow"?'<ellipse cx="50" cy="76" rx="6.5" ry="7.5" fill="#7b1f1f" stroke="'+LFO+'" stroke-width="2.5"/><path d="M45 80q5-4 10 0q-1 3-5 3t-5-3z" fill="#ff6f6f"/>'
+  :'<path d="M39 72Q50 85 61 72Z" fill="#7b1f1f" stroke="'+LFO+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M44.5 77.5q5.5 4 11 0q-5.5-3-11 0z" fill="#ff6f6f"/>')+'</g>';
+ return s+'</svg>'}
+const lfHead=(mood,big)=>'<span class="lf-head">'+lfSvg(mood)+'</span>';
+const lfSayBox=(t,mood)=>'<div class="lf-say">'+lfHead(mood)+'<span>'+t+'</span></div>';
+
+// ---- Floating speech bubble during play. Higher priority lines interrupt lower ones; chatter is rate limited. ----
+function say(t,mood,ms,pri){pri=pri||1;const now=Date.now(),m=$("lfm");if(!m||!run||paused)return false;
+ if(LF.sayU>now&&pri<LF.sayP)return false;if(pri<2&&now-LF.sayL<7000)return false;
+ ms=ms||3800;LF.sayP=pri;LF.sayL=now;LF.sayU=now+ms;
+ m.querySelector(".lf-av").innerHTML=lfSvg(mood,1);const b=m.querySelector(".lf-bub");b.innerHTML=t;b.style.animation="none";void b.offsetWidth;b.style.animation="";
+ m.className="on lf-talk"+(mood==="wow"?" lf-jump":"")+(mood!=="sad"?" lf-wave":"");
+ clearTimeout(LF.sayTm);LF.sayTm=setTimeout(lfHush,ms);return true}
+function lfHush(){const m=$("lfm");if(m&&m.className)m.className="";LF.sayU=0}
+
+// ---- Rent coins: income piles up over each building. Tapping collects it with a bonus and builds a combo. ----
+function earn(i,a){const l=lots[i];if(!l)return;l.bank=(l.bank||0)+a*(LF.rush>0?2:1);l.bn=(l.bn||0)+1;
+ if(l.bn>=4)lfCollect(i,false);
+ else if(meta&&!meta.tips.lfcoin&&!tutOn&&say("Rent coins! 🪙 <b>Tap them</b> for a bonus. Tap a few in a row for a <b>combo</b>!","wow",5500,3)){meta.tips.lfcoin=1;saveMeta()}}
+const LFM=[1,1.25,1.5,2];
+function lfCollect(i,tap){const l=lots[i];if(!l)return;const b=l.bank||0;l.bank=0;l.bn=0;if(b<=0)return;let m=1,tier=0;
+ if(tap){const now=performance.now();if(now-LF.ct<2500)LF.combo++;else{LF.combo=1;LF.c2=0}LF.ct=now;tier=LF.combo>=8?3:LF.combo>=5?2:LF.combo>=3?1:0;m=1.1*LFM[tier]}
+ const g=Math.round(b*m);money+=g;
+ if(!tap){pop(i,"+"+fmt(g));return}
+ pop(i,"+"+fmt(g)+(tier?" ×"+LFM[tier]:""),tier>0);lfCoins(els[i]&&els[i]._lfc||els[i],Math.min(9,3+tier*2));
+ const p=Math.min(LF.combo,14);tone(620+p*55,.07,"square",.035);tone(930+p*75,.1,"square",.03,.05);buzz(tier>=2?25:12);flash();qInc("collect");lfComboUI(tier)}
+function lfComboUI(tier){const c=$("lfcb");if(!c)return;if(LF.combo<2){c.classList.remove("on");return}
+ const was=c._tier||0;c.innerHTML="🔥 "+LF.combo+" COMBO"+(tier?" ×"+LFM[tier]:"")+"<i></i>";c.classList.add("on");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");c._tier=tier;
+ if(tier>was){[523,659,784].forEach((f,k)=>tone(f*(1+tier*.12),.1,"triangle",.07,k*.06));if(tier>=2){const sc=$("scene");sc.classList.remove("lf-shake");void sc.offsetWidth;sc.classList.add("lf-shake")}
+  if(tier>=3){if(!LF.c2){LF.c2=1;qInc("combo")}say(lfPick(["ON FIRE! 🔥 Double rent combo!","Whoa, ×2 combo! Keep tapping! 🔥","You're a rent-collecting machine! 🔥"]),"wow",2600,2)}}}
+// Coins (or stars) fly from an element into the money counter.
+function lfFly(from,to,n,cls,txt){if(!from||!to)return;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width&&!a.height)return;
+ const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width/2,y1=b.top+b.height/2;
+ for(let k=0;k<n;k++){const c=document.createElement("span");c.className=cls;if(txt)c.textContent=txt;c.style.left=x0+"px";c.style.top=y0+"px";document.body.appendChild(c);
+  const jx=(Math.random()-.5)*60,jy=-20-Math.random()*40;
+  const an=c.animate([{transform:"translate(0,0) scale(.6)"},{transform:"translate("+jx+"px,"+jy+"px) scale(1.15)",offset:.3},{transform:"translate("+(x1-x0)+"px,"+(y1-y0)+"px) scale(.5)"}],{duration:620+k*70,easing:"cubic-bezier(.45,0,.75,1)"});
+  an.onfinish=()=>c.remove();setTimeout(()=>c.remove(),1600)}}
+const lfCoins=(from,n)=>lfFly(from,$("money"),n,"lf-fc");
+
+// ---- Mystery gifts parachute onto the street. Tap before they float away. ----
+const LFG='<svg viewBox="0 0 60 80"><path d="M5 27Q30-8 55 27Q49 22 42.5 27Q36 22 30 27Q24 22 17.5 27Q11 22 5 27Z" fill="#ff5252" stroke="'+LFO+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3Q22 14 17.5 27M30 3Q38 14 42.5 27" stroke="#fff" stroke-width="3" fill="none"/><path d="M7 27L21 48M53 27L39 48M30 27V46" stroke="'+LFO+'" stroke-width="1.5"/><rect x="15" y="51" width="30" height="25" rx="3" fill="#7c4dff" stroke="'+LFO+'" stroke-width="2.5"/><rect x="27" y="51" width="6" height="25" fill="#ffd54f" stroke="'+LFO+'" stroke-width="1.5"/><rect x="13" y="46" width="34" height="8" rx="2" fill="#9575cd" stroke="'+LFO+'" stroke-width="2.5"/><ellipse cx="24" cy="43" rx="6" ry="4" fill="#ffd54f" stroke="'+LFO+'" stroke-width="2"/><ellipse cx="36" cy="43" rx="6" ry="4" fill="#ffd54f" stroke="'+LFO+'" stroke-width="2"/><text x="21" y="72" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif">?</text><text x="35" y="72" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif">?</text></svg>';
+function lfGiftClear(){if(LF.gift&&LF.gift.el)LF.gift.el.remove();LF.gift=null}
+function lfSpawnGift(){const sc=$("scene");if(!sc)return;lfGiftClear();const g=document.createElement("div");g.className="lf-gift";g.innerHTML=LFG;
+ g.style.left=(10+Math.random()*78)+"%";g.style.top=Math.max(4,Math.random()*(sc.clientHeight-110))+"px";
+ g.onclick=e=>{e.stopPropagation();lfOpenGift()};sc.appendChild(g);LF.gift={el:g,t:11};setTimeout(()=>{if(g.isConnected)g.classList.add("landed")},2200);
+ tone(880,.12,"sine",.05);tone(1175,.16,"sine",.05,.12);say("Special delivery! 🎁 <b>Tap the gift</b> before it floats away!","wow",4200,2)}
+function lfOpenGift(){const G=LF.gift;if(!G||!run||paused)return;const g=G.el;LF.gift=null;g.classList.add("bye");setTimeout(()=>g.remove(),700);
+ const r=Math.random();let t;const work=lots.filter(l=>["working","reno_working","clearing"].includes(l.st));
+ if(r<.5||(r>=.72&&r<.92&&!work.length)){const c=Math.round((70+lv*14)*(1+Math.random())/5)*5;money+=c;t="💵 Cash gift: +"+fmt(c)+"!";lfCoins(g,8);flash()}
+ else if(r<.72){LF.rush=20;t="💸 Rent Rush! All rent is doubled for 20 seconds!"}
+ else if(r<.92){work.forEach(l=>{if(l.st==="working")l.p=Math.min(.98,l.p+.5);else if(l.st==="reno_working")l.rp=Math.min(.98,l.rp+.5);else l.cp=Math.min(.98,l.cp+.5)});t="⚡ Builder boost! Every build jumped 50% closer to done!"}
+ else{meta.stars++;saveMeta();t="⭐ A bonus star! You have "+meta.stars+" ⭐.";lfFly(g,$("lvl"),3,"lf-fs","⭐")}
+ const sc=$("scene"),gr=g.getBoundingClientRect(),sr=sc.getBoundingClientRect();
+ for(let k=0;k<20;k++){const c=document.createElement("span");c.className="cf";c.style.cssText="--x:"+((Math.random()-.5)*140)+"px;--y:"+(-30-Math.random()*60)+"px;left:"+(gr.left-sr.left+gr.width/2)+"px;top:"+(gr.top-sr.top+gr.height/2)+"px;background:hsl("+Math.random()*360+",85%,60%)";sc.appendChild(c);setTimeout(()=>c.remove(),900)}
+ sfx.sell();buzz(35);toast(t);say(t,"wow",3800,3);qInc("gift")}
+
+// ---- Daily quests and the weekly ladder ----
+const LFQ={flip:{ic:"🏷️",n:[2,3,4],t:n=>"Flip "+n+" houses",st:"flips"},build:{ic:"🏗️",n:[3,4,6],t:n=>"Start "+n+" buildings",st:"built"},collect:{ic:"🪙",n:[10,15,25],t:n=>"Tap-collect rent "+n+" times"},combo:{ic:"🔥",n:[1],t:()=>"Hit a ×2 rent combo"},gift:{ic:"🎁",n:[1,2],t:n=>n>1?"Open "+n+" mystery gifts":"Open a mystery gift"},level:{ic:"🏁",n:[1,2],t:n=>n>1?"Clear "+n+" levels":"Clear a level"},gold:{ic:"✨",n:[1],t:()=>"Buy a golden lot"},lucky:{ic:"🍀",n:[1],t:()=>"Sell to a lucky buyer"}};
+const LFW=[[5,3],[10,5],[15,8]];
+const lfWeek=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4-3*864e5)/6048e5);
+function lfQEnsure(){if(!meta)return;const d=dayStr();if(!meta.q||meta.q.day!==d){const ks=Object.keys(LFQ).sort(()=>Math.random()-.5).slice(0,3);meta.q={day:d,ch:0,l:ks.map((k,x)=>{const Q=LFQ[k];return{k,n:lfPick(Q.n),c:0,b:Q.st?meta.st[Q.st]||0:0,r:[1,1,2][x],d:0,cl:0}})};saveMeta()}
+ const w=lfWeek();if(!meta.wk||meta.wk.w!==w){meta.wk={w,n:0,got:[]};saveMeta()}}
+const lfQP=q=>LFQ[q.k].st?(meta.st[LFQ[q.k].st]||0)-q.b:q.c;
+function qInc(k,n){if(!meta)return;lfQEnsure();meta.q.l.forEach(q=>{if(q.k===k&&!q.d)q.c+=(n||1)});lfQCheck()}
+function lfQCheck(){if(!meta)return;lfQEnsure();let ch=false;meta.q.l.forEach(q=>{if(!q.d&&lfQP(q)>=q.n){q.d=1;ch=true;toast("📋 Quest complete: "+LFQ[q.k].t(q.n)+"! Claim +"+q.r+" ⭐");sfx.done();say("Quest complete! ✅ Claim your stars in the <b>📋</b> menu.","wow",4000,2)}});if(ch)saveMeta()}
+function lfReady(){if(!meta||!meta.q)return 0;const l=meta.q.l;return l.filter(q=>q.d&&!q.cl).length+(l.every(q=>q.cl)&&!meta.q.ch?1:0)+LFW.filter(([t])=>meta.wk.n>=t&&!meta.wk.got.includes(t)).length}
+function lfOpen(h){const x=$("lfx");if(run&&!paused){paused=true;$("scene").classList.add("pz");LF.pz=1}x.innerHTML='<div class="box">'+h+"</div>";x.style.display="flex";lfHush()}
+function lfClose(){$("lfx").style.display="none";if(LF.pz){LF.pz=0;paused=false;$("scene").classList.remove("pz");last=performance.now()}if(!run)menuRw()}
+function lfQuests(){lfQEnsure();const q=meta.q,w=meta.wk,all=q.l.every(x=>x.cl),hrs=Math.max(1,Math.ceil((new Date(new Date().toDateString()).getTime()+864e5-Date.now())/36e5));
+ let h='<button class="sx" data-lf="close" aria-label="Close">✕</button><h2 class="lf-t">📋 Daily Quests</h2>'+lfSayBox("Three new quests every day! Finish all three to unlock the <b>Daily Chest</b>. New quests in "+hrs+"h.","happy");
+ q.l.forEach((x,k)=>{const Q=LFQ[x.k],p=Math.min(lfQP(x),x.n);h+='<div class="lf-q'+(x.d?" dn":"")+'"><span class="ic">'+Q.ic+'</span><div class="tx"><b>'+Q.t(x.n)+'</b><small>'+p+"/"+x.n+" · +"+x.r+' ⭐</small><div class="lf-bar"><i style="width:'+Math.round(p/x.n*100)+'%"></i></div></div>'+(x.cl?'<span style="font-size:22px">✅</span>':'<button class="lf-cl" data-lf="q'+k+'"'+(x.d?"":" disabled")+">Claim</button>")+"</div>"});
+ h+='<div class="lf-q'+(all&&!q.ch?" dn":"")+'"><span class="ic">🎁</span><div class="tx"><b>Daily Chest</b><small>Claim all 3 quests · 2–4 ⭐</small></div>'+(q.ch?'<span style="font-size:22px">✅</span>':'<button class="lf-cl" data-lf="dc"'+(all?"":" disabled")+">Open</button>")+"</div>";
+ const nx=LFW.find(([t])=>!w.got.includes(t));h+='<div class="lf-sec">🏆 Weekly Ladder · '+w.n+" quest"+(w.n===1?"":"s")+" done this week</div>";
+ h+='<div class="lf-bar"><i style="width:'+Math.min(100,Math.round(w.n/15*100))+'%"></i><em>'+w.n+" / 15</em></div>";
+ LFW.forEach(([t,r])=>{const got=w.got.includes(t),ok=w.n>=t;h+='<div class="lf-q'+(ok&&!got?" dn":"")+'"><span class="ic">'+(t===15?"👑":t===10?"💎":"🎁")+'</span><div class="tx"><b>'+t+" quests</b><small>Weekly chest · "+r+' ⭐</small></div>'+(got?'<span style="font-size:22px">✅</span>':'<button class="lf-cl" data-lf="w'+t+'"'+(ok?"":" disabled")+">Open</button>")+"</div>"});
+ if(!nx)h+='<div class="sub">You cleared the whole ladder this week. Legendary! 👑</div>';
+ h+='<div class="lf-row"><button class="mbtn line" data-lf="album">📒 Sticker Book</button><button class="mbtn" data-lf="close">Done</button></div>';lfOpen(h)}
+
+// ---- Sticker book: one sticker per building type, plus rare home variants ----
+const lfStkIds=()=>Object.keys(S).sort((a,b)=>S[a].unlock-S[b].unlock).concat(LFR.map(r=>"r:"+r.k));
+function lfSticker(id){if(!meta||meta.col[id])return;meta.col[id]=1;saveMeta();const r=id.startsWith("r:")&&LFR.find(x=>"r:"+x.k===id),nm=r?r.ic+" "+r.n+" Home":S[id].ic+" "+S[id].n;toast("📒 New sticker: "+nm+"!");tone(1047,.1,"triangle",.06);tone(1568,.18,"triangle",.06,.09);if(!r)say("New sticker for your book! 📒 "+nm,"happy",3000,1)}
+function lfAlbum(){const ids=lfStkIds(),have=ids.filter(k=>meta.col[k]).length,cl=Math.floor(have/6)-(meta.colr||0);
+ let h='<button class="sx" data-lf="close" aria-label="Close">✕</button><h2 class="lf-t">📒 Sticker Book</h2>'+lfSayBox("Build every kind of building to fill your book! Rare homes pop up by pure luck. Every 6 stickers earns <b>+2 ⭐</b>.","wink");
+ h+='<div class="lf-bar"><i style="width:'+Math.round(have/ids.length*100)+'%"></i><em>'+have+" / "+ids.length+" stickers</em></div>";
+ if(cl>0)h+='<button class="lf-cl" data-lf="colr">Claim +'+cl*2+" ⭐</button>";
+ const mx=Math.max(lv,(getProg()||{}).lv||1),card=(k,x)=>{const r=k.startsWith("r:")&&LFR.find(z=>"r:"+z.k===k),own=meta.col[k],e=r?r.ic:S[k].ic,n=r?r.n:S[k].n;return '<div class="lf-stk'+(own?"":" lk")+'" style="--r:'+((x*37)%7-3)+'deg"><span class="e">'+e+"</span><small>"+(own?n:r?"Rare ???":S[k].unlock<=mx?"Not built yet":"🔒 Lv "+S[k].unlock)+"</small></div>"};
+ h+='<div class="lf-sec">🏘️ Buildings</div><div class="lf-grid">'+ids.filter(k=>!k.startsWith("r:")).map(card).join("")+"</div>";
+ h+='<div class="lf-sec">🌟 Rare Homes (+20% value)</div><div class="lf-grid">'+ids.filter(k=>k.startsWith("r:")).map(card).join("")+"</div>";
+ h+='<div class="lf-row"><button class="mbtn line" data-lf="quests">📋 Quests</button><button class="mbtn" data-lf="close">Done</button></div>';lfOpen(h)}
+
+// ---- Chests: tap three times to crack them open ----
+function lfChest(amt,title,sub,onOpen){const c=$("lfc");c.innerHTML='<div class="lf-cbox"><div class="ray"></div><h2>'+title+'</h2><div style="opacity:.85">'+sub+'</div><button class="lf-chest" aria-label="Open chest">🎁</button><div class="lf-tap" style="font-weight:800">Tap to open! (3)</div></div>';c.style.display="flex";
+ const ch=c.querySelector(".lf-chest"),tp=c.querySelector(".lf-tap");let n=0;
+ ch.onclick=()=>{n++;tone(440+n*160,.12,"square",.05);buzz(15+n*10);if(n<3){tp.textContent="Tap to open! ("+(3-n)+")";ch.style.animationDuration=(.5-n*.15)+"s";return}
+  ch.onclick=null;ch.classList.add("open");ch.textContent="🌟";ch.style.animation="";tp.outerHTML='<div class="lf-amt">+'+amt+" ⭐</div>";sfx.win();buzz(60);
+  const r=ch.getBoundingClientRect();for(let k=0;k<14;k++){const s=document.createElement("span");s.className="lf-fs";s.textContent="⭐";s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";document.body.appendChild(s);const a=k/14*Math.PI*2,d=110+Math.random()*60;s.animate([{transform:"scale(.3)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+Math.sin(a)*d+"px) scale(1.2)",opacity:0}],{duration:900,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish=()=>s.remove()}
+  if(onOpen)onOpen();const b=document.createElement("button");b.className="mbtn gold";b.textContent="Awesome!";b.style.minWidth="200px";b.onclick=()=>{c.style.display="none";if($("lfx").style.display==="flex"&&$("lfx").innerHTML.includes("Daily Quests"))lfQuests();if(!run)menuRw()};c.querySelector(".lf-cbox").appendChild(b)}}
+
+$("lfx")||document.body.insertAdjacentHTML("beforeend",'<div id="lfx" style="display:none"></div><div id="lfc" style="display:none"></div>');
+document.body.insertAdjacentHTML("beforeend",'<div id="lfm"><div class="lf-av"></div><div class="lf-bub"></div></div><div id="lfcb"></div>');
+$("lfm").onclick=lfHush;
+$("lfx").onclick=e=>{const b=e.target.closest("[data-lf]");if(!b||b.disabled)return;const a=b.dataset.lf;
+ if(a==="close")return lfClose();if(a==="album")return lfAlbum();if(a==="quests")return lfQuests();
+ if(a==="colr"){const cl=Math.floor(lfStkIds().filter(k=>meta.col[k]).length/6)-(meta.colr||0);if(cl<=0)return;meta.colr=(meta.colr||0)+cl;meta.stars+=cl*2;saveMeta();sfx.coin();lfFly(b,run?$("lvl"):b,cl*2,"lf-fs","⭐");return lfAlbum()}
+ if(a[0]==="q"){const q=meta.q.l[+a.slice(1)];if(!q||!q.d||q.cl)return;q.cl=1;meta.stars+=q.r;meta.wk.n++;saveMeta();sfx.coin();buzz(20);lfFly(b,run?$("lvl"):b,q.r+1,"lf-fs","⭐");toast("+"+q.r+" ⭐ · "+meta.stars+" ⭐ total");return lfQuests()}
+ if(a==="dc"){if(meta.q.ch||!meta.q.l.every(q=>q.cl))return;meta.q.ch=1;saveMeta();const amt=2+Math.floor(Math.random()*3);return lfChest(amt,"Daily Chest!","All three quests done today",()=>{meta.stars+=amt;saveMeta()})}
+ if(a[0]==="w"){const t=+a.slice(1),r=(LFW.find(x=>x[0]===t)||[0,0])[1];if(meta.wk.got.includes(t)||meta.wk.n<t)return;meta.wk.got.push(t);saveMeta();return lfChest(r,t===15?"Royal Weekly Chest!":"Weekly Chest!",t+" quests this week",()=>{meta.stars+=r;saveMeta()})}};
+
+// ---- Welcome back: tenants keep paying (at a reduced rate) into a capped rent vault while you're away ----
+const lfRate=()=>lots.reduce((a,l,i)=>a+(l.st==="rented"?rentOf(i)/3:0)+(l.hs&&S[l.hs].rev&&l.st==="ready"?S[l.hs].rev/3:0),0);
+const lfDur=s=>s>=3600?Math.floor(s/3600)+"h "+Math.floor(s%3600/60)+"m":Math.max(1,Math.floor(s/60))+"m";
+function lfWelcome(){const d=meta&&meta.idle;if(!d||!d.r)return;const away=(Date.now()-d.t)/1000;if(away<90)return;let sv=null;const key="lot_flip_save_v2_"+d.m;try{sv=JSON.parse(store.get(key))}catch(e){}if(!sv||!sv.goal)return;
+ const cap=Math.max(100,Math.round(sv.goal*.3/10)*10),amt=Math.min(cap,Math.round(d.r*away*.25));if(amt<10)return;const full=amt>=cap;
+ let h='<h2 class="lf-t">🏠 Welcome Back!</h2>'+lfSayBox("You were gone <b>"+lfDur(away)+"</b>. Your tenants kept paying rent into your vault!","wow");
+ h+='<div class="lf-wb"><div class="big">+'+fmt(amt)+'</div><div class="lf-bar"><i style="width:0"></i><em>Rent vault '+fmt(amt)+" / "+fmt(cap)+"</em></div>"+(full?'<div class="sub">🔒 Your vault filled up! Come back sooner to never miss rent.</div>':'')+'<div class="sub">Goes to your saved '+(d.m==="timed"?"Timed":"Relaxed")+" game, Level "+sv.lv+".</div></div>";
+ h+='<button class="mbtn gold" id="lfwc">💰 Collect</button>';
+ const x=$("lfx");x.innerHTML='<div class="box">'+h+"</div>";x.style.display="flex";setTimeout(()=>{const i=x.querySelector(".lf-bar i");if(i)i.style.width=Math.round(amt/cap*100)+"%"},80);
+ $("lfwc").onclick=()=>{try{sv.money=(sv.money||0)+amt;store.set(key,JSON.stringify(sv))}catch(e){}meta.idle.t=Date.now();saveMeta();lfFly($("lfwc"),$("bc"),10,"lf-fc");sfx.sell();buzz(40);
+  setTimeout(()=>{x.style.display="none";if(d.m!==mode)setMode(d.m);updMenu();toast("💰 "+fmt(amt)+" added to your saved game. Tap Continue!")},500)}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){LF.hid=Date.now();return}if(!LF.hid)return;const away=(Date.now()-LF.hid)/1000;LF.hid=0;if(!run||lvDone||away<60)return;
+ const amt=Math.min(Math.round(goal*.3),Math.round(lfRate()*away*.25));if(amt<10)return;money+=amt;if(meta&&meta.idle){meta.idle.t=Date.now();saveMeta()}flash();toast("🏠 Welcome back! Tenants paid "+fmt(amt)+" while you were away.");setTimeout(()=>say("Welcome back! Your tenants paid <b>"+fmt(amt)+"</b> while you were gone. 🏠","wow",5000,3),400)});
+
+// ---- Per-frame upkeep: timers, coin bubbles, rare homes, stickers, golden lots ----
+function lfTick(now){const dt=Math.min(.1,(now-(LF.lt||now))/1000);LF.lt=now;if(!meta)return;
+ const live=run&&!paused;
+ if(!live&&LF.sayU&&!LF.pz)lfHush();
+ if(LF.combo&&performance.now()-LF.ct>2500){LF.combo=0;LF.c2=0;const c=$("lfcb");if(c){c.classList.remove("on");c._tier=0}}
+ else if(LF.combo>=2){const i=document.querySelector("#lfcb i");if(i)i.style.transform="scaleX("+Math.max(0,1-(performance.now()-LF.ct)/2500).toFixed(3)+")"}
+ if(live){
+  if(LF.rush>0){LF.rush-=dt;$("evt").textContent="💸 Rent Rush! Double rent · "+Math.ceil(LF.rush)+"s"}
+  if(!tutOn){LF.giftT-=dt;if(LF.giftT<=0){LF.giftT=50+Math.random()*45;lfSpawnGift()}
+   LF.goldT-=dt;if(LF.goldT<=0){LF.goldT=40+Math.random()*40;const c=lots.map((l,i)=>i).filter(i=>lots[i].st==="empty"&&!lots[i].gold);if(c.length){const i=lfPick(c);lots[i].gold=15;sfx.offer();say("Ooh, a <b>golden lot</b>! ✨ Buy Lot "+(i+1)+" fast. There's treasure buried there!","wow",4500,2)}}}
+  if(LF.gift){LF.gift.t-=dt;if(LF.gift.t<=0){const g=LF.gift.el;LF.gift=null;g.classList.add("bye");setTimeout(()=>g.remove(),700)}}
+  if(mode==="timed"&&!lvDone&&!LF.low&&timeVal>0&&timeVal<=20){LF.low=true;say("⏰ Only <b>20 seconds</b> left! Sell, sell, sell!","sad",4000,3)}
+  LF.qt-=dt;if(LF.qt<=0){LF.qt=1;lfQCheck();const n=lfReady(),b=$("lfqn");if(b&&b._n!==n){b._n=n;b.textContent=n;b.classList.toggle("on",n>0)}}}
+ if(!els.length)return;
+ lots.forEach((l,i)=>{const e=els[i];if(!e||!l)return;const p=LF.ps[i];
+  if(p!==l.st){if(live&&p==="working"&&l.st==="rented"&&l.hs&&S[l.hs].cat==="h"&&!l.rare&&!tutOn&&Math.random()<.06){const r=lfPick(LFR);l.rare=r.k;confetti(i,18);sfx.win();buzz(50);toast("🌟 RARE "+r.n+" "+S[l.hs].n+"! +20% value and rent.");say("Whoa! A <b>RARE "+r.ic+" "+r.n+" "+S[l.hs].n+"</b>! It's worth 20% more!","wow",5000,3);lfSticker("r:"+r.k)}LF.ps[i]=l.st}
+  if(l.gold>0){if(l.st!=="empty")l.gold=0;else if(live)l.gold-=dt}
+  if(l.rare&&!l.hs)l.rare=null;
+  if(l.hs&&S[l.hs]&&["rented","ready","listed"].includes(l.st)&&!meta.col[l.hs])lfSticker(l.hs);
+  if((l.bank||0)>0&&!["rented","ready"].includes(l.st))lfCollect(i,false);
+  const rc=l.rare&&l.hs?"lf-r-"+l.rare:"";if(e._rc!==rc){if(e._rc)e.classList.remove(e._rc);if(rc)e.classList.add(rc);e._rc=rc;if(e._lfr)e._lfr.textContent=rc?(LFR.find(x=>x.k===l.rare)||{}).ic||"":""}
+  const g=l.gold>0;if(e._g!==g){e._g=g;e.classList.toggle("lf-gold",g)}
+  const lk=!!(l.offer&&l.offer.lucky);if(e._lk!==lk){e._lk=lk;e.classList.toggle("lf-lucky",lk)}
+  const c=e._lfc;if(c){const b=l.bank>0?Math.round(l.bank):0;if(c._v!==b){c._v=b;c.classList.toggle("on",b>0);if(b>0){c.textContent=fmt(b);c.dataset.s=Math.min(3,l.bn||1)}}}})}
+
+// ---- Hooks into the core game ----
+{const _b=build;build=function(){_b();LF.ps=[];els.forEach((e,i)=>{const c=document.createElement("button");c.type="button";c.className="lf-coin";c.setAttribute("aria-label","Collect rent");c.onclick=ev=>{ev.stopPropagation();if(run&&!paused)lfCollect(i,true)};e.appendChild(c);e._lfc=c;
+  const g=document.createElement("span");g.className="lf-gt";g.textContent="✨ GOLDEN LOT";e.appendChild(g);const r=document.createElement("span");r.className="lf-rb";e.appendChild(r);e._lfr=r})}}
+{const _t=tick;tick=function(now){_t(now);try{lfTick(now)}catch(e){reportErr(e)}}}
+{const _v=val;val=function(i){const v=_v(i),l=lots[i];return l&&l.rare&&l.hs&&S[l.hs]&&S[l.hs].cat==="h"?Math.round(v*1.2):v}}
+{const _so=spawnOffer;spawnOffer=function(i){_so(i);const l=lots[i];if(l&&l.offer&&!tutOn&&Math.random()<.1){l.offer.price=Math.round(l.offer.price*1.5);l.offer.lucky=1;toast("🍀 LUCKY BUYER on Lot "+(i+1)+": "+fmt(l.offer.price)+"!");say("🍀 A <b>lucky buyer</b> on Lot "+(i+1)+" is paying way over value. Grab it!","wow",4500,2);if(sel===i)sheet(i)}}}
+{const _ro=resolveOffer;resolveOffer=function(i,acc){const l=lots[i],lucky=!!(l&&l.offer&&l.offer.lucky);_ro(i,acc);if(acc&&l&&l.st==="sold"){lfCoins(els[i],7);if(lucky)qInc("lucky");if(Math.random()<.35)say(lfPick(["Ka-ching! 💰","SOLD! What a flip!","Cha-ching! Another happy buyer! 🏡","That's how it's done! 💪"]),"wow",2400,1)}}}
+{const _bo=$("buyok").onclick;$("buyok").onclick=function(){const i=buyIdx,l=lots[i],g=!!(l&&l.gold>0&&l.st==="empty");_bo();if(!l||l.st!=="owned")return;buzz(15);
+  if(g){l.gold=0;const t=Math.round((l.land*(1.3+Math.random()*1.2)+lv*8)/5)*5;money+=t;pop(i,"+"+fmt(t)+" 💎",1);lfCoins(els[i],9);sfx.sell();buzz(45);flash();qInc("gold");toast("💎 Buried treasure on Lot "+(i+1)+"! +"+fmt(t));say("💎 <b>Buried treasure!</b> +"+fmt(t)+". Lucky you!","wow",3800,3)}}}
+{const _sl=startLevel;startLevel=function(){LF.head=LF.head||0;const hs=LF.head;LF.head=0;_sl();LF.low=false;LF.combo=0;LF.rush=0;lfGiftClear();LF.giftT=25+Math.random()*25;LF.goldT=20+Math.random()*25;lfHush();if(hs){money+=hs;toast("🚀 Head start: +"+fmt(hs))}}}
+{const _ls=levelSplash;levelSplash=function(){_ls();const first=lv===1&&!(meta&&meta.tips.lfhi);if(first&&meta){meta.tips.lfhi=1;saveMeta()}
+  const t=first?"Hi, I'm <b>Flip</b>, your realty sidekick! Let's build your first neighborhood. 🏡":twist?"Heads up: <b>"+twist.n+"</b> on this level. Stay sharp and you'll be fine!":lv%10===1?"A whole new world! Let's show "+W().n+" how it's done. "+W().ic:lfPick(["Level "+lv+"! Let's flip some houses! 🏠","New street, new deals. Let's make some money!","I've got a good feeling about this block!","Buy low, build fast, sell high. You've got this!","Tap rent coins quickly in a row for a <b>combo</b>! 🔥","Watch the sky for <b>mystery gifts</b>! 🎁","<b>Golden lots</b> hide buried treasure. Grab them fast! ✨","Finish your 📋 quests for bonus ⭐ every day!"]);
+  $("lsm").insertAdjacentHTML("afterbegin",lfSayBox(t,twist?"sad":first?"wow":"wink"))}}
+{const _wi=maybeWorldIntro;maybeWorldIntro=function(){const r=_wi();if(r)$("wim").insertAdjacentHTML("afterbegin",lfSayBox("Pack your bags! Welcome to <b>"+W().n+"</b>. New homes, new rules, new money! "+W().ic,"wow"));return r}}
+{const _sn=snap;snap=function(){const r=_sn();try{if(run&&meta){const rt=lfRate();meta.idle=rt>0?{m:mode,r:rt,t:Date.now(),lv}:null;saveMeta()}}catch(e){}return r}}
+{const _ce=celebrate;celebrate=function(){_ce();const u=document.createElement("div");u.id="lflu";u.innerHTML='<div class="ry"></div><b>'+(lv>=100?"YOU WIN!":"LEVEL CLEAR!")+"<small>Level "+lv+" complete</small></b>";$("lflu")&&$("lflu").remove();document.body.appendChild(u);setTimeout(()=>u.remove(),1800);LF.combo=0;lfComboUI(0);lfHush()}}
+{const _eg=endGame;endGame=function(win){const L=lv,hc=!!(meta&&meta.chest[L]),M=money,G=goal,od=!!(objective&&objective.done);lfGiftClear();lfHush();LF.combo=0;lfComboUI(0);_eg(win);
+  try{if(meta){meta.idle=null;saveMeta()}if(win){qInc("level");lfStars();if(!hc&&meta.chest[L]){const m=($("endbox").textContent.match(/Chest \+(\d+)/)||[])[1];if(m)setTimeout(()=>lfChest(+m,"Milestone Chest!","Level "+L+" milestone reward"),1500)}}else lfNearMiss(M,G,od)}catch(e){reportErr(e)}}}
+function lfStars(){const sd=$("endbox").querySelector(".stars");if(!sd)return;const ch=[...sd.textContent];sd.innerHTML=ch.map((c,k)=>'<span class="lf-st" style="animation-delay:'+(.25+k*.4)+'s">'+c+"</span>").join("");ch.forEach((c,k)=>{if(c==="⭐")tone(660+k*220,.18,"triangle",.08,.25+k*.4)})}
+function lfNearMiss(M,G,od){const box=$("endbox"),h2=box.querySelector("h2"),nx=$("nx");if(!h2||!nx)return;const pct=Math.min(100,Math.round(M/G*100)),short=Math.max(0,G-M);
+ const hs=Math.max(50,Math.min(Math.round(Math.max(short,G*.1)*.5/10)*10,150+lv*15));
+ const msg=short>0?(pct>=80?"Sooo close! ":pct>=50?"Not bad at all! ":"Tough street! ")+"You were just <b>"+fmt(short)+"</b> short"+(od?"":" and still needed the building goal")+".":"You had the cash! The building goal just needed a little more time.";
+ const d=document.createElement("div");d.className="lf-nm";d.innerHTML=lfSayBox(msg+" Let's run it back with a head start!","sad")+'<div class="lf-bar"><i style="width:0"></i><em>'+pct+"% of "+fmt(G)+"</em></div>";h2.after(d);setTimeout(()=>{const i=d.querySelector(".lf-bar i");if(i)i.style.width=pct+"%"},80);
+ nx.textContent="🔁 Retry with +"+fmt(hs)+" head start";nx.onclick=()=>{LF.head=hs;startLevel()}}
+{const _lm=loadMeta;loadMeta=function(){_lm();meta.col=meta.col||{};meta.colr=meta.colr||0;meta.tips=meta.tips||{}}}
+{const _mr=menuRw;menuRw=function(){_mr();if(!meta||!$("lfmq"))return;lfQEnsure();const n=lfReady(),have=lfStkIds().filter(k=>meta.col[k]).length;$("lfmq").innerHTML="📋 Quests"+(n?' <span style="background:#e53935;border-radius:9px;padding:0 6px;margin-left:4px">'+n+"</span>":"");$("lfma").textContent="📒 Stickers "+have+"/"+lfStkIds().length}}
+function lfInit(){document.documentElement.style.setProperty("--lfhead",'url("data:image/svg+xml,'+encodeURIComponent(lfSvg("happy"))+'")');
+ if(!$("lfqb")){$("snd").insertAdjacentHTML("beforebegin",'<button class="pbtn lf-qb" id="lfqb" style="min-height:32px;padding:0 8px" aria-label="Daily quests">📋<i id="lfqn"></i></button>');$("lfqb").onclick=()=>{if(run&&!paused)lfQuests()}}
+ if(!$("lfmq")){$("brw").insertAdjacentHTML("afterend",'<div class="lf-row"><button class="mbtn line" id="lfmq">📋 Quests</button><button class="mbtn line" id="lfma">📒 Stickers</button></div>');$("lfmq").onclick=lfQuests;$("lfma").onclick=lfAlbum}
+ lfQEnsure();menuRw();lfWelcome()}
+
+function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";$("snd").textContent=snd?"🔊":"🔇"},migrate,loadMeta,applyTheme,()=>setMode(mode),lfInit].forEach(f=>{try{f()}catch(e){reportErr(e)}})}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
 </script>
 </body>

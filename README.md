@@ -10,6 +10,16 @@ A fast-paced web-based neighborhood real estate and property management strategy
 - **Dual Gameplay Modes:** Choose between Timed Campaign Mode or Relaxed Goal Mode.
 - **Clean Responsive UI:** Vector SVG rendering, dual opposing traffic lanes, and top status ribbon HUD.
 
+## 🦺 Flip & Keep-Playing Features
+- **Flip, your realty sidekick:** A cartoon hard-hat realtor who guides the tutorial, cheers on level starts, and reacts to combos, gifts, rare homes and close calls.
+- **Tap-to-collect rent:** Rent coins pile up over each building. Tap them for a +10% bonus; chain taps for a combo up to ×2. Coins auto-collect after a few payouts.
+- **Surprises:** Parachuting mystery gifts, golden lots with buried treasure, lucky buyers paying 1.5×, and rare home variants (+20% value).
+- **Daily quests & weekly ladder:** Three new quests each day, a Daily Chest, and weekly chests at 5, 10 and 15 quests.
+- **Sticker book:** Collect a sticker for every building type and rare home. Every 6 stickers earns +2 ⭐.
+- **Welcome-back rent vault:** Tenants keep paying (at a reduced rate, capped) while you're away.
+- **Near-miss retries:** Lose by a little? Retry with a head start.
+- **Reward reveals:** Level-clear burst, stars that pop in one by one, and tap-to-open chests.
+
 ## 🌐 Hosting Instructions
 
 ### Option 1: GitHub Pages (Recommended)
