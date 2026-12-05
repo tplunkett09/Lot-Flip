@@ -814,6 +814,48 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 .ltw{right:-4px}.llm{left:-4px}
 .wlegend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 10px 10px;font:700 10px system-ui;color:var(--mut)}
 .wnext{text-align:center;font:800 12px system-ui;color:var(--mut);padding:10px;border:1.5px dashed rgba(255,255,255,.12);border-radius:14px}
+/* ===== In-game screens: start, complete, results, world intro ===== */
+.msp{display:inline-block;width:10px}
+.gscr .box{max-width:400px;max-height:92vh;overflow-y:auto}
+.gscr .box>*{flex-shrink:0}
+.gscr .msign{padding-top:16px}.gscr .msign h2{font-size:28px!important;gap:2px}
+#ls .box,#wi .box{border-color:color-mix(in srgb,var(--wc,#4d8837) 70%,#2e4a24)}
+#lsm,#wim{display:flex;flex-direction:column;gap:7px;text-align:left}
+.lsrib{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--wc) 35%,transparent),rgba(255,255,255,.03));border:1.5px solid color-mix(in srgb,var(--wc) 50%,transparent);margin-top:8px}
+.lswi,.wiic{flex:0 0 42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--wc) 60%,#fff),var(--wc));box-shadow:0 3px 10px color-mix(in srgb,var(--wc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
+.lsrib>span:nth-child(2){flex:1;display:flex;flex-direction:column}.lsrib small{font:800 10.5px system-ui;color:color-mix(in srgb,var(--wc) 40%,#fff);text-transform:uppercase;letter-spacing:.3px}.lsrib b{font-size:16px}
+.lsbest{font:800 11px system-ui;color:#ffd54f;background:rgba(0,0,0,.25);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.gcard{--g:#78909c;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--g) 20%,transparent),rgba(255,255,255,.03) 75%);border:1.5px solid color-mix(in srgb,var(--g) 40%,rgba(255,255,255,.06))}
+.gic{flex:0 0 38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--g) 60%,#fff),var(--g));box-shadow:0 2px 8px color-mix(in srgb,var(--g) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.gbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:13.5px;line-height:1.3}
+.gbd small{font:800 10px system-ui;text-transform:uppercase;letter-spacing:.4px;color:color-mix(in srgb,var(--g) 45%,#fff)}
+.gbd b{color:#fff}
+.gcard.k-main{--g:#ffb300;border-width:2px;border-color:rgba(255,202,40,.7);box-shadow:0 0 12px rgba(255,179,0,.18)}.gcard.k-main .gbd{font-weight:800}
+.gcard.k-time{--g:#29b6f6}.gcard.k-bon{--g:#ab47bc}.gcard.k-par{--g:#ff7043}.gcard.k-tw{--g:#e53935}.gcard.k-fly{--g:#00bcd4}.gcard.k-new{--g:var(--wc,#66bb6a)}
+.mbtn.gbig{min-height:54px;font-size:18px;margin-top:4px;color:#3e2723;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.wihero{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 12px 12px;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--wc) 55%,transparent),color-mix(in srgb,var(--wc) 12%,transparent) 70%);border:2px solid color-mix(in srgb,var(--wc) 60%,transparent);margin-top:8px}
+.wihero .wiic{width:62px;height:62px;flex:none;font-size:34px;border-radius:18px;animation:mgift 2.4s ease-in-out infinite}
+.wihero b{font-size:22px;color:#fff;margin-top:4px}.wihero small{font:800 11px system-ui;color:color-mix(in srgb,var(--wc) 35%,#fff);text-transform:uppercase;letter-spacing:.4px}
+.wihero p{margin:4px 0 0!important;font-size:13px;color:#e8f5e9;opacity:.9}
+.wihero.sm{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:10px;padding:10px;margin-top:0}.wihero.sm .wiic{width:44px;height:44px;font-size:24px;border-radius:13px}.wihero.sm b{font-size:16px;margin:0}
+.bstars{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:4px 0 2px}
+.bst{width:52px;height:52px;fill:#37474f;stroke:#263238;stroke-width:1.6;opacity:.7;animation:bstin .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:var(--d)}
+.bst:nth-child(2){width:64px;height:64px;margin-bottom:6px}
+.bst.on{fill:#ffc107;stroke:#bf360c;opacity:1;filter:drop-shadow(0 0 8px rgba(255,193,7,.6)) drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+@keyframes bstin{from{transform:scale(0) rotate(-60deg);opacity:0}}
+.lcd{text-align:left;font-size:13.5px;line-height:1.4;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08)}
+.lcd .rwsec{margin:0 0 4px}
+.estat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.estat span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;border-radius:12px;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.08)}
+.estat i{font-style:normal;font-size:17px}.estat b{font:900 14px system-ui;color:#fff}.estat small{font:700 9.5px system-ui;color:var(--mut);text-transform:uppercase}
+.estat .ok{border-color:rgba(102,187,106,.6);background:rgba(76,175,80,.16)}.estat .ok b{color:#a5d6a7}
+.estat .no b{color:#ef9a9a}
+.egain .rwwt b{font-size:28px}
+.erow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.etile{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;justify-content:center;border-radius:14px;font:800 12px system-ui;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.03));border:1.5px solid color-mix(in srgb,var(--c) 40%,rgba(255,255,255,.06));transition:transform .1s}
+.etile span{font-size:20px}.etile:active{transform:scale(.94)}
+#lc .box{gap:10px}
+#lsgo,#wigo{position:sticky;bottom:-14px;z-index:3;box-shadow:0 -10px 18px 8px rgba(28,41,25,.95),0 4px 14px rgba(251,140,0,.35),inset 0 1px 0 rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
@@ -857,20 +899,20 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
   <div class="mdock"><button class="mtile" id="bs" style="--c:#29b6f6"><span class="ti">💾</span><b>Save</b><small>Keep progress</small></button><button class="mtile" id="brs" style="--c:#ff9800"><span class="ti">🔄</span><b>Restart</b><small>This level</small></button><button class="mtile" id="bm" style="--c:#66bb6a"><span class="ti">🏠</span><b>Menu</b><small>Main menu</small></button></div>
 </div></div>
 
-<div class="ov" id="end" style="display:none"><div class="box" id="endbox"></div></div>
-<div class="ov" id="lc" style="display:none;background:rgba(0,0,0,.55)"><div class="box"><h2 id="lch">🎉 Level Complete!</h2><div class="stars" id="lcs"></div><p id="lcd"></p><button class="mbtn race" id="lcr" style="display:none">⏱ Race for ⭐⭐⭐</button><button class="mbtn" id="lcn">▶ Next Level</button><button class="mbtn line" id="lck">🏗️ Keep Building</button></div></div>
+<div class="ov rww gscr" id="end" style="display:none"><div class="box" id="endbox"></div></div>
+<div class="ov rww gscr" id="lc" style="display:none"><div class="box"><div id="lch"></div><div id="lcs"></div><div class="lcd" id="lcd"></div><button class="mbtn race" id="lcr" style="display:none">⏱ Race for ⭐⭐⭐</button><button class="mbtn" id="lcn">▶ Next Level</button><button class="mbtn line" id="lck">🏗️ Keep Building</button></div></div>
 <div class="ov" id="buy" style="display:none;background:rgba(0,0,0,.6)"><div class="box"><button class="sx" id="buyx" aria-label="Cancel">✕</button><h2 id="buyt"></h2><p id="buyd"></p><button class="mbtn" id="buyok"></button></div></div>
 <button class="mbtn" id="nxt" style="display:none;position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;padding:0 16px;box-shadow:0 4px 14px rgba(0,0,0,.5)">✅ Next Level ▶</button>
 
-<div class="ov" id="ls" style="display:none;background:rgba(0,0,0,.6)"><div class="box">
-  <div id="lsw" style="font-size:13px;font-weight:800;opacity:.75"></div><h2 id="lst" style="margin:2px 0 8px"></h2>
-  <div id="lsm" style="text-align:left;display:flex;flex-direction:column;gap:6px"></div>
-  <button class="mbtn" id="lsgo" style="margin-top:10px">▶ Start</button>
+<div class="ov rww gscr" id="ls" style="display:none"><div class="box">
+  <div id="lshd"></div>
+  <div id="lsm"></div>
+  <button class="mbtn gold gbig" id="lsgo">▶ Start Level</button>
 </div></div>
-<div class="ov" id="wi" style="display:none"><div class="box">
-  <h2 id="wit"></h2><p id="wid"></p>
-  <div id="wim" style="text-align:left;display:flex;flex-direction:column;gap:6px"></div>
-  <button class="mbtn" id="wigo">Let's go!</button>
+<div class="ov rww gscr" id="wi" style="display:none"><div class="box">
+  <div id="wit"></div><div id="wid"></div>
+  <div id="wim"></div>
+  <button class="mbtn gold gbig" id="wigo">Let's go! ▶</button>
 </div></div>
 
 <div class="ov rww lvw" id="lvs" style="display:none"><div class="box">
@@ -1111,26 +1153,35 @@ function parBase(){const o=objective;let a=0;
   if(o){if(o.t==="finale")a=o.parts.reduce((x,p)=>x+(p.t==="build"?S[p.k].cost/40:20*p.n),0);else if(o.t==="build"&&S[o.k])a=S[o.k].cost/40;else if(o.t==="flip")a=(o.min?25:15)*o.n;else if(o.t==="reno")a=6*o.n;else if(o.t==="clear"||o.t==="permit")a=10*o.n;else if(o.t==="worth")a=20*o.n;else if(o.t==="power")a=15*o.n}
   const m=twist&&twist.k==="recession"?1.25:twist&&twist.k==="rush"?1.15:1;
   return Math.round((115+lv*1.6+a)*m/5)*5}
-function levelSplash(){const np=t=>t.replace(/ \(\d+\/\d+\)/g,""),it=[["💰","Reach "+fmt(goal)+" in cash"],["🏗️",np(objLong())]];
-  if(mode==="timed")it.push(["⏱","Time limit: "+Math.floor(total/60)+":"+String(total%60).padStart(2,"0")]);
-  if(bonus)it.push(["",np(bonLong())]);{const pr=parT();it.push(["⭐","Finish within "+Math.floor(pr/60)+":"+String(pr%60).padStart(2,"0")+" for an extra star"])}
-  if(twist)it.push([twist.ic,"TWIST · "+twist.n+": "+twist.d]);
-  if(lv===10)it.splice(2,0,["✈️","Open the Airport (it needs 2 side-by-side lots in the same row) to fly beyond the suburbs. It unlocks the Beach and every world after it."]);
-  $("lsw").textContent=W().ic+" World "+(worldOf(lv)+1)+": "+W().n;$("lst").textContent="Level "+lv;
-  $("lsm").innerHTML=it.map((x,q)=>'<div class="opt" style="min-height:0;flex-direction:row;align-items:center;gap:8px'+(q<2?';border-color:var(--gold)':'')+'"><b style="font-size:18px">'+x[0]+'</b><span'+(q<2?' style="font-weight:800"':'')+'>'+x[1]+'</span></div>').join("")+'<div style="font-size:12px;opacity:.7;text-align:center">The gold items complete the level.</div>';
-  paused=true;$("scene").classList.add("pz");$("ls").style.display="flex"}
+// Shared look for in-game screens (start, complete, results, world intro)
+function signH(word,tag,gFrom){return '<div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2>'+[...word].map((c,i)=>c===" "?'<span class="msp"></span>':'<span class="mlt'+(i>=gFrom?" g":"")+'" style="--i:'+i+'">'+c+'</span>').join("")+'</h2>'+(tag?'<div class="mtag">'+tag+'</div>':'')+'</div></div></div>'}
+const STARP="M20 2l5.3 11.2 12.2 1.5-9 8.5 2.3 12.1L20 29.4 9.2 35.3l2.3-12.1-9-8.5 12.2-1.5z";
+function starsH(n){return '<div class="bstars">'+[0,1,2].map(i=>'<svg viewBox="0 0 40 40" class="bst'+(i<n?" on":"")+'" style="--d:'+(i*.18+.25)+'s"><path d="'+STARP+'" stroke-linejoin="round"/>'+(i<n?'<path d="M20 7l3.6 7.6 6 .8" fill="none" stroke="#fff8e1" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>':'')+'</svg>').join("")+'</div>'}
+const wc=()=>WCOL[W().k]||"#4caf50";
+function gCard(ic,txt,kind,lab){return '<div class="gcard '+kind+'"><span class="gic">'+ic+'</span><span class="gbd">'+(lab?'<small>'+lab+'</small>':'')+'<span>'+txt+'</span></span></div>'}
+function levelSplash(){const np=t=>t.replace(/ \(\d+\/\d+\)/g,""),wn=worldOf(lv)+1;
+  let g=gCard("💰","Reach <b>"+fmt(goal)+"</b> in cash","k-main","Goal 1")+gCard("🏗️",np(objLong()),"k-main","Goal 2"),x="";
+  if(lv===10)g+=gCard("✈️","Open the Airport (it needs 2 side-by-side lots in the same row) to fly beyond the suburbs. It unlocks the Beach and every world after it.","k-fly","Big step");
+  if(mode==="timed")x+=gCard("⏱","Time limit: <b>"+Math.floor(total/60)+":"+String(total%60).padStart(2,"0")+"</b>","k-time","Timed mode");
+  if(bonus)x+=gCard("🎯",np(bonLong()).replace(/^⭐\s*Bonus:\s*/,""),"k-bon","Bonus star");
+  {const pr=parT();x+=gCard("⚡","Finish within <b>"+Math.floor(pr/60)+":"+String(pr%60).padStart(2,"0")+"</b>","k-par","Speed star")}
+  if(twist)x+=gCard(twist.ic,"<b>"+twist.n+":</b> "+twist.d,"k-tw","Twist");
+  const sb=$("ls").querySelector(".box");sb.style.setProperty("--wc",wc());
+  $("lshd").innerHTML=signH("LEVEL "+lv,W().ic+" World "+wn+" · "+W().n,6)+'<div class="lsrib"><span class="lswi">'+W().ic+'</span><span><small>World '+wn+' of 10</small><b>'+W().n+'</b></span><span class="lsbest">'+((best&&best[lv])?"Best "+"★".repeat(best[lv])+"☆".repeat(3-best[lv]):"New level")+'</span></div>';
+  $("lsm").innerHTML='<div class="rwsec">🏁 To clear the level</div>'+g+'<div class="rwsec">⭐ Extra stars & rules</div>'+x;
+  paused=true;$("scene").classList.add("pz");$("ls").style.display="flex";sb.scrollTop=0}
 $("lsgo").onclick=()=>{$("ls").style.display="none";paused=false;$("scene").classList.remove("pz");last=performance.now();if(lv===4)toast("🏘️ New row of lots unlocked!")};
 function maybeWorldIntro(){const w=worldOf(lv),d=WORLDS[w],key=w+(d.ready?"r":"");if(!w||meta.ws[key])return false;meta.ws[key]=1;saveMeta();
-  $("wit").textContent=d.ic+" World "+(w+1)+": "+d.n;$("wid").textContent="Levels "+(w*10+1)+"–"+(w*10+10)+" · "+d.d;
-  $("wim").innerHTML=(w===1?["✈️ Your Suburbs airport is open. You just flew in to start flipping somewhere new!"]:[]).concat(d.m||["🎨 New scenery for this world","🚧 Themed homes and special rules for this world are coming in a future update"]).map(x=>'<div class="opt" style="min-height:0">'+x+'</div>').join("");
+  $("wi").querySelector(".box").style.setProperty("--wc",WCOL[d.k]||"#4caf50");$("wit").innerHTML=signH("WORLD "+(w+1),"New world unlocked",6);$("wid").innerHTML='<div class="wihero"><span class="wiic">'+d.ic+'</span><b>'+d.n+'</b><small>Levels '+(w*10+1)+'–'+(w*10+10)+'</small><p>'+d.d+'</p></div>';
+  $("wim").innerHTML='<div class="rwsec">✨ What’s new here</div>'+(w===1?["✈️ Your Suburbs airport is open. You just flew in to start flipping somewhere new!"]:[]).concat(d.m||["🎨 New scenery for this world","🚧 Themed homes and special rules for this world are coming in a future update"]).map(x=>{const m=x.match(/^(\S+)\s+(.*)$/);return gCard(m?m[1]:"✨",m?m[2]:x,"k-new","")}).join("");
   paused=true;$("scene").classList.add("pz");$("wi").style.display="flex";if(w===1)flyBy();return true}
 function flyBy(){const p=document.createElement("div");p.className="flyby";p.innerHTML='<svg viewBox="0 0 80 30" width="120" height="45"><path d="M2 15h6" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M0 18h10" stroke="#fff" stroke-width="1.4" opacity=".5"/><path d="M12 16q0-4 6-4h44q10 0 14 4q-4 4-14 4H18q-6 0-6-4z" fill="#eceff1" stroke="#455a64"/><path d="M36 12l-8-10h6l14 10zM36 20l-8 10h6l14-10z" fill="#1565c0" stroke="#0d47a1" stroke-width=".6"/><path d="M14 12l-4-7h4l6 7z" fill="#e53935"/>'+[26,32,38,44,50,56,62].map(x=>'<circle cx="'+x+'" cy="15" r="1.3" fill="#64b5f6"/>').join("")+'<path d="M70 13q4 1 5 3h-6z" fill="#263238"/></svg>';document.body.appendChild(p);setTimeout(()=>p.remove(),4200)}
 $("wigo").onclick=()=>{$("wi").style.display="none";levelSplash()};
 
-function celebrate(){lvDone=true;doneAt=elapsed;sfx.win();buzz(60);fireworks();snap();$("lch").textContent=lv>=100?"🏆 You finished Lot Flip!":lv===10&&readyOf("airport")?"✈️ Airport Open!":"🎉 Level Complete!";if(lv===10&&readyOf("airport"))setTimeout(flyBy,500);if(lv>=100){setTimeout(fireworks,1200);setTimeout(fireworks,2400);setTimeout(quake,300);if(readyOf("spaceport")){ev.k="launch";ev.t=12;fxLayers()}}
+function celebrate(){lvDone=true;doneAt=elapsed;sfx.win();buzz(60);fireworks();snap();$("lch").innerHTML=lv>=100?signH("YOU WIN!","You finished Lot Flip! 🏆",4):lv===10&&readyOf("airport")?signH("AIRPORT","Open for takeoff ✈️",3):signH("CLEARED!","Level "+lv+" complete 🎉",4);if(lv===10&&readyOf("airport"))setTimeout(flyBy,500);if(lv>=100){setTimeout(fireworks,1200);setTimeout(fireworks,2400);setTimeout(quake,300);if(readyOf("spaceport")){ev.k="launch";ev.t=12;fxLayers()}}
   setTimeout(()=>{if(!run||!lvDone)return;closeSheet();$("buy").style.display="none";const par=parT(),st=starCount(),cr=canRace();
    $("lcr").style.display=cr?"":"none";$("lck").style.display=cr?"none":"";$("lcn").classList.toggle("line",cr);
-   $("lcs").textContent="⭐".repeat(st)+"☆".repeat(3-st);$("lcd").textContent=cr?"Main goals done in "+Math.round(doneAt)+"s! ⏱ "+Math.ceil(par-elapsed)+"s left on the star clock. Finish the bonus before it runs out to earn all 3 stars. "+bonLong().replace(/^⭐ Bonus: /,"⭐ ").replace(/ → .*$/,""):"Finished in "+Math.round(doneAt)+"s."+(bonus&&!bonus.done?" You can still finish the ⭐ bonus before moving on.":"")+(lv>=100?" You beat all 100 levels! Continue to earn your prestige rank and play again.":lv===10?" Flights are boarding: the Beach and every world past the suburbs are now open.":" Stay to finish your builds, or head to the next level.");$("lcn").textContent=lv>=100?"🌟 Continue":lv===10?"✈️ Fly to the Beach":"▶ Next Level";
+   $("lcs").innerHTML=starsH(st);$("lcd").textContent=cr?"Main goals done in "+Math.round(doneAt)+"s! ⏱ "+Math.ceil(par-elapsed)+"s left on the star clock. Finish the bonus before it runs out to earn all 3 stars. "+bonLong().replace(/^⭐ Bonus: /,"⭐ ").replace(/ → .*$/,""):"Finished in "+Math.round(doneAt)+"s."+(bonus&&!bonus.done?" You can still finish the ⭐ bonus before moving on.":"")+(lv>=100?" You beat all 100 levels! Continue to earn your prestige rank and play again.":lv===10?" Flights are boarding: the Beach and every world past the suburbs are now open.":" Stay to finish your builds, or head to the next level.");$("lcn").textContent=lv>=100?"🌟 Continue":lv===10?"✈️ Fly to the Beach":"▶ Next Level";
    paused=true;$("scene").classList.add("pz");$("lc").style.display="flex"},1400)}
 function fireworks(){let f=$("fw");if(!f){f=document.createElement("div");f.id="fw";document.body.appendChild(f)}
   for(let b=0;b<8;b++)setTimeout(()=>{const x=8+Math.random()*84,y=10+Math.random()*45,h=Math.random()*360;tone(260+Math.random()*420,.25,"triangle",.04,0,90);noise(.12,.05);
@@ -1144,7 +1195,7 @@ function starCount(){const par=parT(),fin=Math.max(doneAt??elapsed,bonus&&bonus.
 const canRace=()=>!!(bonus&&!bonus.done&&elapsed<parT());
 $("lcr").onclick=()=>{$("lc").style.display="none";paused=false;$("scene").classList.remove("pz");last=performance.now();race=true;$("nxt").style.display="block";sfx.offer();toast("⏱ Go! Finish the ⭐ bonus in "+Math.ceil(parT()-elapsed)+"s for the third star.")};
 function raceEnd(win){race=false;if(!run)return;closeSheet();$("buy").style.display="none";if(win){sfx.win();buzz(60);fireworks()}else{sfx.lose();buzz(40)}snap();
-  const st=starCount();$("lch").textContent=win?"🌟 Three Stars!":"⏱ Time's Up!";$("lcs").textContent="⭐".repeat(st)+"☆".repeat(3-st);
+  const st=starCount();$("lch").innerHTML=win?signH("3 STARS!","Race won 🌟",2):signH("TIME'S UP","Star clock ran out ⏱",99);$("lcs").innerHTML=starsH(st);
   $("lcd").textContent=win?"You beat the star clock with "+Math.max(0,Math.ceil(parT()-elapsed))+"s to spare. Perfect level!":"The star clock ran out before the ⭐ bonus was done. You keep "+st+" stars. Finishing the bonus now still swaps in the bonus star, but the total stays at "+st+".";
   $("lcr").style.display="none";$("lck").style.display="";$("lcn").classList.remove("line");$("lcn").textContent=lv>=100?"🌟 Continue":lv===10?"✈️ Fly to the Beach":"▶ Next Level";
   paused=true;$("scene").classList.add("pz");$("lc").style.display="flex"}
@@ -1383,12 +1434,14 @@ function endGame(win){
   closeSheet();store.del(KEY);setProg(win?lv+1:lv);let h;win?sfx.win():sfx.lose();
   const fin=win&&lv>=100;
   if(win){race=false;const fe=Math.max(doneAt??elapsed,bonus&&bonus.done&&bonus.at!=null?bonus.at:0),st=starCount();const prev=best[lv]||0;best[lv]=Math.max(prev,st);const gain=Math.max(0,st-prev)+(meta.hard?2:0)+(twist&&!prev?2:0);let chest=0;if(lv%5===0&&!meta.chest[lv]){meta.chest[lv]=1;chest=3+Math.floor(Math.random()*6)}if(!prev)meta.st.cleared++;if(st>=3)meta.st.three++;if(meta.hard)meta.st.hard++;if(twist)meta.st.tw++;meta.stars+=gain+chest;if(fin&&meta.pr>=10)meta.legend=1;checkAch();store.set(BKEY,JSON.stringify(best));
-    h='<h2>🎉 Level '+lv+' Complete!</h2><div class="stars">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div><p>Finished in '+Math.round(fe)+'s · Bonus '+(bonus&&bonus.done?"✔ done":"✘ missed")+'<br>⭐ for clearing · ⭐ for bonus · ⭐ for beating '+(parT())+'s<br>Best: '+best[lv]+"/3</p><p>+"+gain+" ⭐ earned"+(chest?" · 🎁 Chest +"+chest+" ⭐":"")+(meta.hard?" · 💀 Hard bonus":"")+(twist&&!prev?" · "+twist.ic+" Twist +2 ⭐":"")+" · Total "+meta.stars+" ⭐</p>";
-    if(win&&lv%10===0&&!fin)h+='<p>🗺️ <b>'+W().ic+' '+W().n+' complete!</b> Next stop: '+W(lv+1).ic+' '+W(lv+1).n+'.</p>';
-    if(fin)h+=meta.pr>=10?'<p>🏆 <b>Prestige 10 conquered. You are a Lot Flip Legend!</b> Thanks for playing every world.</p>':'<p>🌟 <b>All 10 worlds cleared!</b> Prestige from the Main Menu to start again at Rank '+(meta.pr+1)+'/10 for +10 ⭐. Each rank raises goals and trims your cash and time.</p>'}
-  else h='<h2>⏰ Time’s Up</h2><p>You made '+fmt(money)+' of '+fmt(goal)+'.<br>Building goal: '+(objective&&objective.done?'complete':objLong().replace(/^./,c=>c.toLowerCase()))+'.</p>';
-  const nxt=fin?"🏠 Main Menu":win?(lv%10===0?"▶ Next World: "+W(lv+1).ic+" "+W(lv+1).n:"Next Level"):"Retry Level "+lv;
-  h+='<button class="mbtn" id="nx">'+nxt+'</button><button class="mbtn gold" id="er">⭐ Rewards & Upgrades</button><button class="mbtn blue" id="el">🗺️ Levels</button><button class="mbtn line" id="em">🏠 Main Menu</button>';
+    const bd=bonus&&bonus.done,pk=fe<=parT();
+    h=signH("LEVEL "+lv,fin?"All 100 levels cleared! 🏆":"Complete! 🎉",6)+starsH(st)+'<div class="estat"><span><i>⏱</i><b>'+Math.round(fe)+'s</b><small>time</small></span><span class="'+(bd?"ok":"no")+'"><i>🎯</i><b>'+(bd?"Done":"Missed")+'</b><small>bonus</small></span><span class="'+(pk?"ok":"no")+'"><i>⚡</i><b>'+parT()+'s</b><small>par</small></span><span><i>🏆</i><b>'+best[lv]+'/3</b><small>best</small></span></div>';
+    h+='<div class="rwwal egain"><div class="rwst"><svg viewBox="0 0 40 40" class="rwss"><path d="'+STARP+'" fill="#ffb300" stroke="#bf360c" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="rwwt"><b>+'+(gain+chest)+'</b><small>stars earned · total '+meta.stars+'</small></div><div class="rwchips">'+(Math.max(0,st-prev)?'<span>⭐ +'+Math.max(0,st-prev)+' new</span>':'<span>Beat '+prev+'★ for more</span>')+(chest?'<span>🎁 Chest +'+chest+'</span>':'')+(meta.hard?'<span>💀 Hard +2</span>':'')+(twist&&!prev?'<span>'+twist.ic+' Twist +2</span>':'')+'</div></div>';
+    if(win&&lv%10===0&&!fin)h+='<div class="wihero sm" style="--wc:'+(WCOL[W(lv+1).k]||"#4caf50")+'"><span class="wiic">'+W(lv+1).ic+'</span><small>'+W().ic+' '+W().n+' complete!</small><b>Next: '+W(lv+1).n+'</b></div>';
+    if(fin)h+='<div class="lcd">'+(meta.pr>=10?'🏆 <b>Prestige 10 conquered. You are a Lot Flip Legend!</b> Thanks for playing every world.':'🌟 <b>All 10 worlds cleared!</b> Prestige from the Main Menu to start again at Rank '+(meta.pr+1)+'/10 for +10 ⭐. Each rank raises goals and trims your cash and time.')+'</div>'}
+  else{const pc=Math.max(0,Math.min(100,Math.round(money/goal*100)));h=signH("TIME'S UP","Level "+lv+" · so close!",99)+'<div class="lcd"><div class="rwsec">💰 Cash goal</div><span class="rwbar big"><i style="width:'+pc+'%"></i><span>'+fmt(money)+' of '+fmt(goal)+'</span></span><div class="rwsec" style="margin-top:8px">🏗️ Building goal</div><div>'+(objective&&objective.done?'✔ Complete':objLong())+'</div></div>'}
+  const nxt=fin?"🏠 Main Menu":win?(lv%10===0?"▶ Next World: "+W(lv+1).ic+" "+W(lv+1).n:"▶ Next Level"):"🔁 Retry Level "+lv;
+  h+='<button class="mbtn gold gbig" id="nx">'+nxt+'</button><div class="erow"><button class="etile" id="er" style="--c:#ffb300"><span>⭐</span>Rewards</button><button class="etile" id="el" style="--c:#29b6f6"><span>🗺️</span>Levels</button><button class="etile" id="em" style="--c:#8bc34a"><span>🏠</span>Menu</button></div>';
   $("endbox").innerHTML='<button class="sx" id="ec" aria-label="Main menu">✕</button>'+h;$("end").style.display="flex";
   $("nx").onclick=()=>{if(fin)return $("em").onclick();if(win)lv++;startLevel()};$("el").onclick=()=>showLevels("end");$("er").onclick=()=>showRw("end");
   $("em").onclick=()=>{$("end").style.display="none";$("ov").style.display="flex";updMenu()};$("ec").onclick=$("em").onclick;
