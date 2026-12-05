@@ -667,12 +667,11 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 #bhd:not(.active){--c:#78909c!important}
 
 /* ===== Rewards screen ===== */
-#rw.rww{background:radial-gradient(ellipse at 50% 0%,rgba(255,213,79,.18),transparent 60%),rgba(12,30,12,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.ov.rww{background:radial-gradient(ellipse at 50% 0%,rgba(255,213,79,.18),transparent 60%),rgba(12,30,12,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .rww .box{background:linear-gradient(180deg,rgba(43,62,38,.98),rgba(28,41,25,.98));border:3px solid #4d8837;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);gap:10px;padding:14px 14px 16px;max-width:430px}
 .rww .msign{padding-top:18px;margin-bottom:0}
 .rww .msign .board{padding:6px 14px 7px}
 .rww .msign h2{font-size:30px!important;gap:3px}
-.rww .msign h2 .mlt:nth-child(n+4){color:#66bb6a}
 .rwwal{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#ffe082,#ffb300 55%,#fb8c00);border:2px solid #5d4037;box-shadow:0 4px 0 #3e2723,0 8px 16px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.5);color:#4e2a00;position:relative;overflow:hidden}
 .rwwal::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:mshine 4s ease-in-out 1s infinite;pointer-events:none}
 .rwst{grid-row:1/3;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffde7,#ffe082 60%,#ffca28);box-shadow:inset 0 -3px 0 rgba(230,81,0,.25),0 2px 4px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
@@ -763,6 +762,50 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 .chest.open{background:rgba(255,202,40,.1);border-color:rgba(255,202,40,.35)}.chest.open svg{filter:drop-shadow(0 0 4px rgba(255,213,79,.6))}.chest.open small{color:#ffd54f}
 .chest.next{border-color:#ffca28;background:rgba(255,202,40,.08)}.chest.next svg{filter:none;animation:mgift 2s ease-in-out infinite}.chest.next small{color:#fff}
 @media(prefers-reduced-motion:reduce){.rww *,.rww *::after{animation:none!important}}
+
+/* ===== Worlds & Levels screen ===== */
+.lvsum{background:linear-gradient(135deg,#81d4fa,#29b6f6 55%,#0288d1);color:#06324d}
+.lvsum .rwst{background:radial-gradient(circle at 40% 35%,#ffffff,#b3e5fc 70%)}
+.lvglobe{font-size:28px;animation:rwspin 5s ease-in-out infinite;display:inline-block}
+.lvsum .rwwt b{color:#06324d}.lvsum .rwwt b em{font-style:normal;font-size:16px;opacity:.65;margin-left:2px}
+.lvsum .rwchips span{background:rgba(6,50,77,.13);border-color:rgba(6,50,77,.2)}
+.lvall{grid-column:1/3;display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.lvall .rwbar{margin:0;height:16px;border-radius:8px}.lvall .rwbar i{background:linear-gradient(180deg,#fff59d,#ffb300)}.lvall .rwbar span{line-height:16px;font-size:10.5px}
+.lvall small{font:700 11px system-ui;opacity:.85}.lvall .lvwarn{color:#7f0000;font-weight:800}
+#lgrid{display:flex;flex-direction:column;gap:8px;text-align:left}
+.wcard{border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.02) 90px);border:1.5px solid color-mix(in srgb,var(--c) 40%,rgba(255,255,255,.06));overflow:hidden}
+.wcard>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px;cursor:pointer;min-height:64px}
+.wcard>summary::-webkit-details-marker{display:none}
+.wic{flex:0 0 46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 60%,#fff),var(--c));box-shadow:0 3px 10px color-mix(in srgb,var(--c) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.15)}
+.wbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wbd small{font:800 10.5px system-ui;color:color-mix(in srgb,var(--c) 45%,#fff);letter-spacing:.3px;text-transform:uppercase}
+.wbd small i{font-style:normal;color:#ffd54f}
+.wbd b{font-size:16px;color:#fff}
+.wbar{display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.3);overflow:hidden;margin-top:2px}
+.wbar i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.wst{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.wst b{font:900 18px system-ui;color:#ffd54f}.wst small{font:700 10px system-ui;color:var(--mut)}
+.wchev{color:var(--mut);font-size:14px;transition:transform .25s}
+.wcard[open] .wchev{transform:rotate(180deg)}
+.wcard.now{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent),0 0 18px color-mix(in srgb,var(--c) 30%,transparent)}
+.wcard.done .wst b{color:#a5d6a7}
+.wdesc{margin:-4px 12px 6px 66px!important;font-size:11.5px!important;color:var(--mut);line-height:1.3}
+.lgrid2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 10px 10px;animation:mup .3s ease-out both}
+.lt2{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:4px 0;border-radius:12px;font:inherit;color:var(--text);background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.08);transition:transform .1s}
+.lt2:not(:disabled):active{transform:scale(.92)}
+.lt2 b{font:900 18px/1 system-ui;color:#fff}
+.lst{display:flex;gap:0;line-height:1}.lst i{font-style:normal;font-size:11px;color:rgba(255,255,255,.2)}.lst i.on{color:#ffca28;text-shadow:0 0 4px rgba(255,202,40,.6)}
+.lt2 small{font:800 9.5px system-ui;color:var(--mut)}
+.lt2.clr{background:color-mix(in srgb,var(--c) 22%,rgba(0,0,0,.2));border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.lt2.s3{background:linear-gradient(180deg,rgba(255,213,79,.25),rgba(255,160,0,.12));border-color:rgba(255,202,40,.7)}
+.lt2.cur{background:linear-gradient(180deg,#ffe082,#ffa000);border-color:#fff3c4;box-shadow:0 0 14px rgba(255,179,0,.55);animation:mbreath 1.6s ease-in-out infinite}
+.lt2.cur b{color:#3e2723}.lt2.cur small{color:#5d4037}.lt2.cur .lst i{color:rgba(62,39,35,.25)}.lt2.cur .lst i.on{color:#bf360c;text-shadow:none}
+.lt2:disabled{opacity:.45}.lt2:disabled b{font-size:14px;color:var(--mut)}.llk{font-size:13px}
+.lt2.lm{border-style:dashed;border-color:color-mix(in srgb,var(--c) 70%,#fff)}
+.ltw,.llm{position:absolute;top:-6px;font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1c2a19;box-shadow:0 0 0 1.5px rgba(255,255,255,.15)}
+.ltw{right:-4px}.llm{left:-4px}
+.wlegend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 10px 10px;font:700 10px system-ui;color:var(--mut)}
+.wnext{text-align:center;font:800 12px system-ui;color:var(--mut);padding:10px;border:1.5px dashed rgba(255,255,255,.12);border-radius:14px}
 </style>
 </head>
 <body>
@@ -797,7 +840,7 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 
 <div class="ov pzw" id="pz" style="display:none"><div class="box">
   <button class="sx" id="pzc" aria-label="Resume">✕</button>
-  <div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="pzic"><i></i><i></i></span><span class="mlt" style="--i:0">P</span><span class="mlt" style="--i:1">A</span><span class="mlt" style="--i:2">U</span><span class="mlt" style="--i:3">S</span><span class="mlt" style="--i:4">E</span><span class="mlt" style="--i:5">D</span></h2><div class="mtag" id="pzi">Take a breather</div></div></div></div>
+  <div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="pzic"><i></i><i></i></span><span class="mlt" style="--i:0">P</span><span class="mlt" style="--i:1">A</span><span class="mlt" style="--i:2">U</span><span class="mlt" style="--i:3">S</span><span class="mlt" style="--i:4">E</span><span class="mlt g" style="--i:5">D</span></h2><div class="mtag" id="pzi">Take a breather</div></div></div></div>
   <p class="pzf"><span class="zz">z</span><span class="zz">z</span><span class="zz">z</span> Timers and construction are frozen.</p>
   <button class="pbig" id="br"><span class="pi">▶</span><span class="pt"><b>Resume</b><small>Back to building</small></span></button>
   <div class="mdock"><button class="mtile" id="bs" style="--c:#29b6f6"><span class="ti">💾</span><b>Save</b><small>Keep progress</small></button><button class="mtile" id="brs" style="--c:#ff9800"><span class="ti">🔄</span><b>Restart</b><small>This level</small></button><button class="mtile" id="bm" style="--c:#66bb6a"><span class="ti">🏠</span><b>Menu</b><small>Main menu</small></button></div>
@@ -819,12 +862,12 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
   <button class="mbtn" id="wigo">Let's go!</button>
 </div></div>
 
-<div class="ov" id="lvs" style="display:none"><div class="box" style="max-height:90vh;overflow-y:auto">
-  <button class="sx" id="lvc" aria-label="Back">✕</button><h2>🗺️ Worlds & Levels</h2><p id="lvsub"></p><div class="lgrid" id="lgrid"></div>
+<div class="ov rww lvw" id="lvs" style="display:none"><div class="box">
+  <button class="sx" id="lvc" aria-label="Back">✕</button><div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="mlt" style="--i:0">L</span><span class="mlt" style="--i:1">E</span><span class="mlt" style="--i:2">V</span><span class="mlt g" style="--i:3">E</span><span class="mlt g" style="--i:4">L</span><span class="mlt g" style="--i:5">S</span></h2><div class="mtag">10 worlds · 100 levels</div></div></div></div><div class="rwwal lvsum" id="lvsub"></div><div id="lgrid"></div>
   <button class="mbtn line" id="lback">← Back</button>
 </div></div>
 
-<div class="ov rww" id="rw" style="display:none"><div class="box"><button class="sx" id="rwc" aria-label="Back">✕</button><div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="mlt" style="--i:0">R</span><span class="mlt" style="--i:1">E</span><span class="mlt" style="--i:2">W</span><span class="mlt" style="--i:3">A</span><span class="mlt" style="--i:4">R</span><span class="mlt" style="--i:5">D</span><span class="mlt" style="--i:6">S</span></h2><div class="mtag">Spend stars · Earn trophies</div></div></div></div><div class="rwwal" id="rwsub"></div><div id="rwb"></div><button class="mbtn line" id="rwx">← Back</button></div></div>
+<div class="ov rww" id="rw" style="display:none"><div class="box"><button class="sx" id="rwc" aria-label="Back">✕</button><div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="mlt" style="--i:0">R</span><span class="mlt" style="--i:1">E</span><span class="mlt" style="--i:2">W</span><span class="mlt g" style="--i:3">A</span><span class="mlt g" style="--i:4">R</span><span class="mlt" style="--i:5">D</span><span class="mlt g" style="--i:6">S</span></h2><div class="mtag">Spend stars · Earn trophies</div></div></div></div><div class="rwwal" id="rwsub"></div><div id="rwb"></div><button class="mbtn line" id="rwx">← Back</button></div></div>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>"$"+Math.round(n);
 const S={
@@ -4946,14 +4989,22 @@ function migrate(){try{const o=store.get("lot_flip_save_v2");if(o){const m=JSON.
   const p=store.get("lot_flip_progress_v1");if(p){const m=JSON.parse(p).mode||"timed";if(!store.get("lot_flip_progress_v1_"+m))store.set("lot_flip_progress_v1_"+m,p);store.del("lot_flip_progress_v1")}
   const b=store.get("lot_flip_best_v1");if(b){if(!store.get("lot_flip_best_v1_timed"))store.set("lot_flip_best_v1_timed",b);store.del("lot_flip_best_v1")}}catch(e){}}
 let lvFrom="menu";
-function showLevels(from){lvFrom=from;const p=getProg(),mx=DEV?100:Math.min(100,p?p.lv:1),g=$("lgrid");g.innerHTML="";
-  $("lvsub").textContent=(mode==="timed"?"⏱️ Timed":"🧘 Relaxed")+(meta.pr?" · Prestige "+meta.pr+"/10":"")+" · 3 stars = reach the goal, finish the bonus, beat the par time."+(store.get(KEY)?" Starting a level replaces your saved game in progress.":"");
-  for(let n=1;n<=Math.min(100,mx+2);n++){
-    if((n-1)%10===0){const w=WORLDS[(n-1)/10],hd=document.createElement("div");hd.className="wh";hd.textContent=w.ic+" World "+((n-1)/10+1)+": "+w.n+(w.ready?"":" · preview");g.appendChild(hd)}
-    const b=document.createElement("button"),ok=n<=mx,st=best[n]||0;b.className="lt"+(ok&&n===mx?" cur":"");b.disabled=!ok;
-    b.innerHTML=ok?"<b>Level "+n+"</b><span>"+"⭐".repeat(st)+"☆".repeat(3-st)+"</span><small>Goal "+fmt(Math.round((1600+n*300)*(twistFor(n)&&twistFor(n).k==="rush"?1.3:1)*(1+.07*meta.pr)))+"</small>":"<b>🔒 "+n+"</b>";
-    b.onclick=()=>{$("lvs").style.display="none";lv=n;startLevel()};g.appendChild(b)}
-  ["ov","end"].forEach(x=>$(x).style.display="none");$("lvs").style.display="flex"}
+const WCOL={suburbs:"#4caf50",beach:"#00bcd4",city:"#7e8ea0",mountain:"#5c6bc0",themepark:"#ec407a",desert:"#ffa726",lake:"#42a5f5",historic:"#a1887f",tropical:"#26a69a",future:"#ab47bc"};
+const kfmt=v=>v>=1e4?"$"+Math.round(v/1e3)+"k":v>=1e3?"$"+(Math.round(v/100)/10)+"k":"$"+v;
+function showLevels(from){lvFrom=from;const p=getProg(),mx=DEV?100:Math.min(100,p?p.lv:1),top=Math.min(100,mx+2),cw=Math.floor((Math.min(mx,100)-1)/10);
+  let tot=0,clr=0;for(let n=1;n<=100;n++){tot+=best[n]||0;if(best[n])clr++}
+  $("lvsub").innerHTML='<div class="rwst"><span class="lvglobe">🗺️</span></div><div class="rwwt"><b>'+tot+'<em>/300</em></b><small>level stars</small></div><div class="rwchips"><span>'+(mode==="timed"?"⏱️ Timed":"🧘 Relaxed")+'</span><span>🏁 Level '+Math.min(mx,100)+'</span>'+(meta.pr?'<span>👑 Rank '+meta.pr+'/10</span>':'')+'</div><div class="lvall"><span class="rwbar"><i style="width:'+clr+'%"></i><span>'+clr+' of 100 levels cleared</span></span><small>⭐⭐⭐ = reach the goal, finish the bonus, beat the par time.</small>'+(store.get(KEY)?'<small class="lvwarn">⚠️ Starting a level replaces your saved game in progress.</small>':'')+'</div>';
+  let h="";
+  for(let wi=0;wi*10<top;wi++){const w=WORLDS[wi],a=wi*10+1,z=Math.min(top,a+9),lmv=w.lm&&w.lm.lv;let ws=0,wc=0;for(let n=a;n<=a+9;n++){ws+=best[n]||0;if(best[n])wc++}
+    h+='<details class="wcard'+(wi===cw?" now":"")+(wc===10?" done":"")+'" style="--c:'+(WCOL[w.k]||"#4caf50")+'"'+(wi===cw?" open":"")+'><summary><span class="wic">'+w.ic+'</span><span class="wbd"><small>World '+(wi+1)+(wi===cw?' · <i>You are here</i>':wc===10?' · ✔ Complete':'')+(w.ready?'':' · preview')+'</small><b>'+w.n+'</b><span class="wbar"><i style="width:'+wc*10+'%"></i></span></span><span class="wst"><b>'+ws+'</b><small>/30 ⭐</small></span><span class="wchev">▾</span></summary>'+(w.d?'<p class="wdesc">'+w.d+'</p>':'')+'<div class="lgrid2">';
+    for(let n=a;n<=z;n++){const ok=n<=mx,st=best[n]||0,tw=twistFor(n),lm=n===lmv,cur=ok&&n===mx&&!DEV||DEV&&n===(p?p.lv:1);
+      const goal=Math.round((1600+n*300)*(tw&&tw.k==="rush"?1.3:1)*(1+.07*meta.pr));
+      h+='<button class="lt2'+(cur?" cur":"")+(ok&&st===3?" s3":ok&&st?" clr":"")+(lm?" lm":"")+'" data-lv="'+n+'"'+(ok?"":" disabled")+'>'+(ok?(tw?'<i class="ltw" title="'+tw.n+'">'+tw.ic+'</i>':'')+(lm?'<i class="llm">🏗️</i>':'')+'<b>'+n+'</b><span class="lst">'+[0,1,2].map(i=>'<i class="'+(i<st?"on":"")+'">★</i>').join("")+'</span><small>'+(cur&&!st?"▶ Play":kfmt(goal))+'</small>':'<span class="llk">🔒</span><b>'+n+'</b>')+'</button>'}
+    h+='</div>'+(lmv&&lmv<=z?'<div class="wlegend"><span>🏗️ Landmark level</span><span>⚡📉💸⛈️ Twist level</span></div>':'')+'</details>'}
+  if(top<100)h+='<div class="wnext">🔒 More worlds unlock as you clear levels</div>';
+  $("lgrid").innerHTML=h;["ov","end"].forEach(x=>$(x).style.display="none");$("lvs").style.display="flex";$("lvs").querySelector(".box").scrollTop=0;
+  const nw=$("lgrid").querySelector(".wcard.now");if(nw&&cw>0)requestAnimationFrame(()=>{const bx=$("lvs").querySelector(".box");bx.scrollTop=Math.max(0,bx.scrollTop+nw.getBoundingClientRect().top-bx.getBoundingClientRect().top-70)})}
+$("lgrid").onclick=e=>{const b=e.target.closest("[data-lv]");if(!b||b.disabled)return;$("lvs").style.display="none";lv=+b.dataset.lv;startLevel()};
 $("lback").onclick=()=>{$("lvs").style.display="none";$(lvFrom==="end"?"end":"ov").style.display="flex"};
 $("bl").onclick=()=>showLevels("menu");
 function devUI(){let b=$("devb");if(!DEV){if(b)b.remove();return}if(b)return;b=document.createElement("button");b.id="devb";b.textContent="🛠 DEV · v"+BUILD;
