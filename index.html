@@ -593,6 +593,14 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 #bhd.active .sw{background:#e53935}#bhd.active .sw::after{transform:translateX(10px)}
 #bhd.active{background:rgba(229,57,53,.16);border-color:rgba(229,57,53,.5)}#bhd.active small{color:#ff8a80}
 #bhd:not(.active) .ti{filter:grayscale(.6) brightness(.8)}
+.mfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px}
+.mchip{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.22);color:#e8f5e9;font:inherit;font-size:12px;font-weight:700;border-radius:999px;min-height:34px;padding:0 12px;cursor:pointer}
+.mchip.on{background:rgba(124,214,95,.25);border-color:#7ed65f}
+#ab .abv{font-size:12px;opacity:.7;margin-bottom:6px}
+#ab .abt{text-align:left;font-size:13px;line-height:1.45}
+#ab .abt h3{font-size:14px;margin:10px 0 4px;color:#c5e1a5}
+#ab .abt p{margin:0 0 6px}
+#ab .abt a{color:#81d4fa}
 .mbanner{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;border:0;font:inherit;color:#fff;text-align:left;background:linear-gradient(90deg,#7b1fa2,#c2185b,#7b1fa2);background-size:200% 100%;animation:mup .45s ease-out both,mgrad 4s linear infinite;box-shadow:0 4px 14px rgba(156,39,176,.45)}
 .mbanner .ti{font-size:22px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
 .mbanner .pt{display:flex;flex-direction:column;line-height:1.15}.mbanner b{font-size:14px}.mbanner small{font-size:11px;opacity:.85}
@@ -836,7 +844,10 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
   <div class="mplay"><button class="pbig gold" id="bc" style="display:none"></button><button class="pbig" id="go"></button></div>
   <div class="mdock"><button class="mtile" id="bl" style="display:none;--c:#29b6f6"><span class="ti">🗺️</span><b>Levels</b><small>Worlds</small></button><button class="mtile" id="brw" style="--c:#ffb300"></button><button class="mtile gift" id="bdr" style="display:none;--c:#ff7043"></button><button class="mtile" id="bhd" style="--c:#e53935"><b>Hard</b></button></div>
   <button class="mbanner" id="bpr" style="display:none"></button>
+  <div class="mfoot"><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
 </div></div>
+
+<div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Lot Flip does not collect, sell or share any personal data.</b> There are no accounts, ads, analytics or tracking.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. Deleting the app deletes it.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>This policy applies to everyone, including children. Questions? Use the support link below.</p><h3>Support</h3><p><a href="https://tplunkett09.github.io/Lot-Flip/support.html" target="_blank" rel="noopener">tplunkett09.github.io/Lot-Flip/support</a><br><a href="https://tplunkett09.github.io/Lot-Flip/privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
 
 <div class="ov pzw" id="pz" style="display:none"><div class="box">
   <button class="sx" id="pzc" aria-label="Resume">✕</button>
@@ -973,6 +984,7 @@ const evText=k=>evText0(k).replace(/\u00ad/g,"");const evText0=k=>festHost[k]&&f
 /* ===== Dev mode: open with ?dev=1 to unlock every level. ?dev=0 (or tapping the menu title 7 times) turns it off. ===== */
 const BUILD="2026.11.23-1";// bump on every published change so dev mode shows which version is loaded
 let DEV=false;try{const q=new URLSearchParams(location.search).get("dev");if(q==="1")localStorage.setItem("lot_flip_dev","1");if(q==="0")localStorage.removeItem("lot_flip_dev");DEV=localStorage.getItem("lot_flip_dev")==="1"}catch(e){}
+if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())DEV=false;
 let KEY,BKEY,PKEY,N=10;let asv=5,traffic={},roadTraffic=[];
 const CP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Preferences;const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){let ok=false;try{localStorage.setItem(k,v);ok=true}catch(e){}if(CP)try{CP.set({key:k,value:v})}catch(e){}return ok||!!CP},del(k){try{localStorage.removeItem(k)}catch(e){}if(CP)try{CP.remove({key:k})}catch(e){}}};
 let goalsOpen=store.get("lot_flip_goals")!=="0";
@@ -1277,7 +1289,7 @@ function tick(now){
     elapsed+=dt;if(mode==="timed")timeVal-=dt;asv-=dt;if(asv<=0){asv=5;autosave()}
     syncOffers();
     if(ev.k){ev.t-=dt;if(ev.k==="storm"&&!ev.hit&&ev.t<=5){ev.hit=true;strike()}if(ev.k==="rocks"&&!ev.hit&&ev.t<=12.5){ev.hit=true;rockslide()}if(ev.k==="volcano"&&!ev.hit&&ev.t<=10){ev.hit=true;ashfall()}if(ev.k==="cruisein"&&ev.t<=0){ev.k="cruise";ev.t=18;toast(evText("cruise"));sfx.coin&&sfx.coin();fxLayers()}if(ev.k==="fireworks"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=1.1;sceneBurst()}}if(ev.k==="party"||ev.k==="market"||ev.k==="parade"||ev.k==="game"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=.7;festFx()}}if(ev.t<=0){toast(ev.k==="storm"?(W().k==="mountain"?"☀️ The blizzard has cleared.":W().k==="desert"?"☀️ The sandstorm has passed.":W().k==="lake"?"🌤️ The floodwater is going down.":W().k==="future"?"💡 The solar storm has passed. Power restored.":W().k==="tropical"?"🌤️ The cyclone has passed.":"☀️ The storm has passed."):ev.k==="snow"?"🌤️ Snow season is over.":ev.k==="rocks"?"🪨 The rockslide has settled.":ev.k==="peak"?"Peak season is over.":ev.k==="heat"?"🌤️ The heat wave has broken.":ev.k==="summer"?"Summer weekend is over.":ev.k==="expo"?"🎪 The Tech Expo has closed.":ev.k==="launch"?"🛰️ Successful launch! A new rocket is on the pad.":ev.k==="blackout"?"💡 Power is back on.":ev.k==="cruise"?"🛳️ The cruise ship has sailed.":ev.k==="luau"?"🌺 The luau is over.":ev.k==="volcano"?"🌋 The volcano has calmed down.":ev.k==="heritage"?"🎭 The Heritage Festival has wrapped up.":ev.k==="tours"?"The walking tours are done.":ev.k==="inspect"?"🔍 The inspector has left.":ev.k==="fishing"?"🏆 The fishing tournament is over.":ev.k==="mosquito"?"The mosquitoes are gone!":ev.k==="roadtrip"?"Road trip season is over.":ev.k==="offseason"?"🎟️ The tourists are back!":ev.k==="expansion"?"🚧 Park expansion complete.":ev.k==="fireworks"?"🎆 What a show!":"Market is back to normal.");ev.k=null;fxLayers()}}
-    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;toast(evText(ev.k));fxLayers();if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<4;q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();showTip("storm","Storms can damage rented houses, cutting their rent in half. Tap a glowing red house to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
+    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;toast(evText(ev.k));fxLayers();if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<4;q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();buzz(20);showTip("storm","Storms can damage rented houses, cutting their rent in half. Tap a glowing red house to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
     updateTraffic(dt);ambient(dt);
     lots.forEach((l,i)=>{
       {const tr=traffic[i];if(tr&&tr.kind==="parked"&&!tr.truck&&tr.leaveIn==null){
@@ -5184,11 +5196,12 @@ function spawnEmerg(kind,quiet){const k0=kind,wk=WORLDS[worldOf(lv)].k;kind=(EMA
  if(snd&&!QV.includes(kind)&&kind!=="cop"&&kind!=="aidcart"&&kind.charAt(0)!=="h"){tone(780,.28,"triangle",.03,0,560);tone(560,.28,"triangle",.03,.3,780)}
  if(!quiet)toast(wk==="future"?(EMSGF[k0]||EMSG[k0]):(EMSG[kind]||EMSG[k0]||EMSG.fire))}
 function repairCost(i){return Math.round(Math.max(80,val(i)*.1)*(1-.2*upT("shield"))*(fireReady()?.75:1))}
-function strike(){const o=$("stm");if(W().k==="desert"||W().k==="lake")noise(1.2,.08);else{if(o){o.classList.remove("bolt");void o.offsetWidth;o.classList.add("bolt")}sfx.rumble()}buzz(60);
+function strike(){const o=$("stm");if(W().k==="desert"||W().k==="lake")noise(1.2,.08);else{if(o){o.classList.remove("bolt");void o.offsetWidth;o.classList.add("bolt")}sfx.rumble()}
  const c=lots.map((l,i)=>i).filter(i=>{const l=lots[i];return l.st==="rented"&&l.hs&&S[l.hs].cat==="h"&&!l.dmg});
  const beach=W().k==="beach"||W().k==="lake"||W().k==="tropical";let n=twist&&twist.k==="storm"||beach?2:1,hit=0;
  // Hurricanes in the beach world target beachfront (top row) homes first.
  while(n--&&c.length){const fr=beach?c.filter(x=>x<5):[],src=fr.length?fr:c,i=src[Math.floor(Math.random()*src.length)];c.splice(c.indexOf(i),1);lots[i].dmg=true;hit++;pop(i,"⚡",1);const e=els[i];e.classList.add("shk");setTimeout(()=>e.classList.remove("shk"),700)}
+ buzz(hit?60:25);for(let q=1;q<hit;q++)setTimeout(()=>buzz(60),q*180);
  if(hit){if(fireReady())queueEmerg("fire",2.5);if(readyOf("hospital"))queueEmerg("amb",5)}toast(hit?(W().k==="future"?"🌞 Solar flare! ":W().k==="beach"?"🌀 Hurricane! ":W().k==="tropical"?"🌀 Cyclone! ":W().k==="mountain"?"🌨️ Blizzard! ":W().k==="desert"?"🌪️ Sandstorm! ":W().k==="lake"?"🌊 Flood! ":"⚡ Lightning! ")+hit+" house"+(hit>1?"s":"")+" damaged (half rent until fixed). Tap to repair."+(fireReady()?" 🚒 Fire crew responding: repairs 25% off.":""):(W().k==="beach"||W().k==="tropical"?"🌀 The storm missed your houses.":"⚡ The storm missed your houses."))}
 // Mountain wildlife: top-down animals (drawn facing right, like the cars) that cross the road,
 // rotated to face the way they walk, with a short pause mid-road to look at traffic.
@@ -5274,11 +5287,11 @@ function loadMeta(){let d=null;try{d=JSON.parse(store.get(MK))}catch(e){}meta=Ob
   Object.keys(COS).forEach(c=>{if(!COS[c][meta.eq[c]])meta.eq[c]=Object.keys(COS[c])[0]})}
 const saveMeta=()=>store.set(MK,JSON.stringify(meta));
 const upT=k=>meta&&!meta.hard?(meta.up[k]||0):0;
-function checkAch(){ACH.forEach(a=>{if(!meta.ach[a.id]&&a.t(meta)){meta.ach[a.id]=1;meta.stars+=a.r;toast("🏆 "+a.n+" · +"+a.r+" ⭐");sfx.coin()}});saveMeta()}
+function checkAch(){ACH.forEach(a=>{if(!meta.ach[a.id]&&a.t(meta)){meta.ach[a.id]=1;meta.stars+=a.r;toast("🏆 "+a.n+" · +"+a.r+" ⭐");sfx.coin()}});saveMeta();gcSoon()}
 const dayStr=o=>new Date(Date.now()-(o||0)*864e5).toLocaleDateString("en-CA");
 const dailyDue=()=>meta.streak.day!==dayStr();
 function dailyAmt(){const n=meta.streak.day===dayStr(1)?meta.streak.n+1:1;return{n,r:[1,1,2,2,3,3,5][(n-1)%7]}}
-function claimDaily(){if(!dailyDue())return;const d=dailyAmt();meta.streak={day:dayStr(),n:d.n};meta.stars+=d.r;checkAch();toast("🎁 Day "+d.n+" streak! +"+d.r+" ⭐");sfx.coin();menuRw()}
+function claimDaily(){if(!dailyDue())return;const d=dailyAmt();meta.streak={day:dayStr(),n:d.n};meta.stars+=d.r;checkAch();toast("🎁 Day "+d.n+" streak! +"+d.r+" ⭐");sfx.coin();menuRw();remindSched()}
 function menuRw(){if(!meta)return;{const n=upAfford()+cosAfford();$("brw").innerHTML='<span class="ti">⭐</span>'+(n?'<i class="bdg g">'+n+'</i>':'')+'<b>Rewards</b><small>'+meta.stars+' ⭐</small>';$("brw").classList.toggle("hot",n>0);const nA=Object.keys(meta.ach).length;$("mst").innerHTML='<span class="ms1"><i>⭐</i>'+meta.stars+'<small>stars</small></span><span class="ms2"><i>🏆</i>'+nA+'/'+ACH.length+'<small>trophies</small></span><span class="ms3"><i>🔥</i>'+(meta.streak.n||0)+'<small>day streak</small></span>'+(meta.pr?'<span class="ms4"><i>👑</i>'+meta.pr+'<small>rank</small></span>':'')}const b=$("bdr"),due=dailyDue();b.style.display=due?"flex":"none";if(due){const d=dailyAmt();b.innerHTML='<span class="ti">🎁</span><i class="bdg">+'+d.r+'</i><b>Daily</b><small>Day '+d.n+'</small>'}{prc=false;const pg=getProg(),ok=!!(pg&&pg.lv>100&&meta.pr<10),b2=$("bpr");b2.style.display=ok?"flex":"none";if(ok)b2.innerHTML='<span class="ti">🔄</span><span class="pt"><b>Prestige → Rank '+(meta.pr+1)+'/10</b><small>+10 ⭐ · tougher run</small></span>'}$("bhd").classList.toggle("active",meta.hard);$("bhd").innerHTML='<span class="ti">💀</span><b>Hard</b><small><i class="sw"></i>'+(meta.hard?"ON":"OFF")+'</small>'}
 // Rewards screen: wallet header, tabs, upgrade cards, cosmetic previews, trophy progress, daily + chest tracker.
 let rwTab="up",rwLast=null;
@@ -5414,7 +5427,44 @@ function objLong(o=objective){if(!o)return"";if(o.t==="finale")return"Grand fina
   if(o.t==="flipk")return"Sell "+o.n+" "+pl(S[o.k].n,o.n)+pr;if(o.t==="buyai")return"Buy "+o.n+" neighbor house"+(o.n>1?"s that go":" that goes")+" for sale"+pr;if(o.t==="remodel")return"Demolish "+o.n+" "+pl(S[o.from].n,o.n)+" ("+Math.min(o.d||0,o.n)+"/"+o.n+") and build "+nN(S[o.to].n,o.n)+" ("+Math.min(o.b||0,o.n)+"/"+o.n+")";if(o.t==="pair")return"Build "+an1(S[o.a].n)+" next to "+an(S[o.b].n)+" (yours or a neighbor's)";return o.t==="build"?"Build "+an1(S[o.k].n):o.t==="flip"?"Sell "+o.n+" "+HW(o.n)+HWX()+(o.min?" for "+fmt(o.min)+" or more"+(o.n>1?" each":""):"")+pr:o.t==="worth"?"Own "+o.n+" "+(W().k==="themepark"?"tourist stays":"homes")+" worth "+fmt(o.min)+" or more at once"+pr:o.t==="homes"?"Own "+o.n+" rented "+(W().k==="themepark"?"tourist stays":"homes")+" at once"+pr:o.t==="front"?"Own "+o.n+" "+frontName()+" (top row) at once"+pr:o.t==="clear"?(HIS()?"Restore "+o.n+" fixer-upper houses":DRY()?"Drill "+o.n+" wells on dry lots":"Clear "+o.n+" forest lots")+pr:o.t==="permit"?"Finish "+o.n+" permitted builds (anything costing $800 or more)"+pr:o.t==="power"?"Have "+o.n+" powered businesses at once"+pr:o.t==="reno"?"Finish "+o.n+" renovations (paint, roof, interior)"+pr:"Have "+o.n+" different building types"+pr}
 function bonShort(){if(!["sale","build"].includes(bonus.t))return"⭐"+objShort(bonus);return bonus.t==="sale"?"⭐💲"+(bonus.done?"✔":fmt(bonus.n)):"⭐"+S[bonus.k].ic+(bonus.done?"✔":bonus.c+"/"+bonus.n)}
 function bonLong(){if(!["sale","build"].includes(bonus.t))return"⭐ Bonus: "+objLong(bonus)+" → +"+fmt(bonus.r);return bonus.t==="sale"?"⭐ Bonus: sell one "+HW(1)+" for "+fmt(bonus.n)+" or more → +"+fmt(bonus.r):"⭐ Bonus: build "+nN(S[bonus.k].n,bonus.n)+" ("+bonus.c+"/"+bonus.n+") → +"+fmt(bonus.r)}
-function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";$("snd").textContent=snd?"🔊":"🔇"},migrate,loadMeta,applyTheme,()=>setMode(store.get("lot_flip_mode")==="relaxed"?"relaxed":"timed")].forEach(f=>{try{f()}catch(e){reportErr(e)}})}
+/* ===== Native iOS extras: Game Center + optional daily reminder (inert on the web) ===== */
+const NAT=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+function natPlug(n){const C=window.Capacitor;if(!NAT||!C||!C.Plugins)return null;try{return(C.isPluginAvailable?C.isPluginAvailable(n):Object.prototype.hasOwnProperty.call(C.Plugins,n))?C.Plugins[n]:null}catch(e){return null}}
+const GC_ACH="lotflip.ach.",GC_LB={levels:"lotflip.levels",flips:"lotflip.flips"};
+let gcOn=false,gcT=0;
+function gcSoon(){if(!gcOn)return;clearTimeout(gcT);gcT=setTimeout(gcSync,1500)}
+function gcSync(){const G=natPlug("GameCenter");if(!G||!gcOn||!meta)return;meta.gc=meta.gc||{};
+  const ids=Object.keys(meta.ach).filter(k=>!meta.gc[k]);
+  if(ids.length)G.unlockAchievements({ids:ids.map(k=>GC_ACH+k)}).then(r=>{if(r&&r.ok===false)return;ids.forEach(k=>meta.gc[k]=1);saveMeta()}).catch(()=>{});
+  const sc=[[GC_LB.levels,meta.st.cleared],[GC_LB.flips,meta.st.flips]];
+  sc.forEach(([id,v])=>{const k="lb_"+id;if(v>0&&meta.gc[k]!==v)G.submitScore({leaderboardID:id,score:v}).then(r=>{if(r&&r.ok===false)return;meta.gc[k]=v;saveMeta()}).catch(()=>{})})}
+function gcOpen(){const G=natPlug("GameCenter");if(!G)return;
+  const go=()=>G.show({view:"leaderboards"}).then(r=>{if(!r||!r.shown)toast("Sign in to Game Center in Settings to see leaderboards.")}).catch(()=>toast("Game Center isn’t available right now."));
+  if(gcOn)go();else G.signIn().then(r=>{gcOn=!!(r&&r.authenticated);if(gcOn){gcSync();go()}else toast("Sign in to Game Center in Settings to see leaderboards.")}).catch(()=>toast("Game Center isn’t available right now."))}
+const RM_KEY="lot_flip_remind",RM_ID=7001;
+const remindOn=()=>store.get(RM_KEY)==="1";
+function remindBtn(){const b=$("brm");if(!b)return;b.textContent="🔔 Reminder: "+(remindOn()?"On":"Off");b.classList.toggle("on",remindOn())}
+function remindSched(){const N=natPlug("LocalNotifications");if(!N||!meta)return;
+  N.cancel({notifications:[{id:RM_ID}]}).catch(()=>{}).then(()=>{if(!remindOn())return;
+    const at=new Date();at.setHours(18,0,0,0);if(!dailyDue()||at<=new Date())at.setDate(at.getDate()+1);
+    const n=dailyAmt().n;
+    return N.schedule({notifications:[{id:RM_ID,title:"Lot Flip",body:n>1?"Your daily ⭐ bonus is ready. Keep your "+(n-1)+"-day streak going!":"Your daily ⭐ bonus is ready. Come collect it!",schedule:{at,allowWhileIdle:true}}]})}).catch(()=>{})}
+function remindToggle(){const N=natPlug("LocalNotifications");if(!N)return;
+  if(remindOn()){store.set(RM_KEY,"0");remindBtn();remindSched();toast("Daily reminder off");return}
+  N.requestPermissions().then(p=>{if(p&&p.display==="granted"){store.set(RM_KEY,"1");remindBtn();remindSched();toast("🔔 We’ll remind you at 6 PM when your daily bonus is ready")}else toast("Notifications are off for Lot Flip. You can allow them in Settings.")}).catch(()=>toast("Couldn’t turn on reminders."))}
+function aboutOpen(){$("ab").style.display="flex";const b=$("ab").querySelector(".box");if(b)b.scrollTop=0}
+function aboutClose(){$("ab").style.display="none"}
+function natInit(){
+  ["abc","abx"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>{aboutClose();if(snd)sfx.tap()}});
+  const ba=$("bab");if(ba)ba.onclick=()=>{aboutOpen();if(snd)sfx.tap()};
+  if(!NAT)return;
+  const A=natPlug("App");if(A&&A.getInfo)A.getInfo().then(i=>{if(i&&i.version)$("abv").textContent="Version "+i.version+(i.build?" ("+i.build+")":"")}).catch(()=>{});
+  if(natPlug("LocalNotifications")){const b=$("brm");b.style.display="";b.onclick=remindToggle;remindBtn()}
+  const G=natPlug("GameCenter");
+  if(G){const b=$("bgc");b.style.display="";b.onclick=gcOpen;G.signIn().then(r=>{gcOn=!!(r&&r.authenticated);gcSync()}).catch(()=>{})}
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)remindSched()});
+}
+function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";$("snd").textContent=snd?"🔊":"🔇"},migrate,loadMeta,applyTheme,()=>setMode(store.get("lot_flip_mode")==="relaxed"?"relaxed":"timed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
 </script>
 </body>
