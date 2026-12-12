@@ -892,7 +892,7 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
   <div class="mfoot"><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
 </div></div>
 
-<div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Lot Flip does not collect, sell or share any personal data.</b> There are no accounts, ads, analytics or tracking.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. Deleting the app deletes it.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>This policy applies to everyone, including children. Questions? Use the support link below.</p><h3>Support</h3><p><a href="https://tplunkett09.github.io/Lot-Flip/support.html" target="_blank" rel="noopener">tplunkett09.github.io/Lot-Flip/support</a><br><a href="https://tplunkett09.github.io/Lot-Flip/privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
+<div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Ads:</b> Lot Flip shows ads from Google AdMob to help pay for the game: a short ad between some levels (from Level 6), and optional reward ads you choose to watch. To show and measure ads, Google may collect your device's advertising ID (only if you allow tracking), approximate location from your IP address, and how you interact with ads. Lot Flip itself has no accounts or analytics and doesn't sell your data. You can say no to tracking and still play; you'll just see less personalized ads.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. It stays until you delete the app, which erases it. Because nothing is sent to us, there is nothing for us to keep or delete.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>Questions? Use the support link below, which also has the full policy.</p><button class="mbtn line" id="abpv" style="display:none;margin:4px 0">🛡️ Ad privacy choices</button><h3>Support</h3><p><a href="https://lotflipapp.github.io/Support/Support.html" target="_blank" rel="noopener">lotflipapp.github.io/support</a><br><a href="https://lotflipapp.github.io/Privacy/Privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
 
 <div class="ov pzw" id="pz" style="display:none"><div class="box">
   <button class="sx" id="pzc" aria-label="Resume">✕</button>
@@ -1119,7 +1119,7 @@ function build(){
   sc.append(row(0),rd,row(5));if(lots.length>10){const r2=rd.cloneNode(true);sc.append(r2,row(10))}els=[...sc.querySelectorAll(".lot")];initRoadTraffic();fxLayers();
 }
 
-function startLevel(){
+function startLevel(){adCont=0;
   lv=Math.max(1,Math.min(100,lv));applyWorld();if(typeof amb!=="undefined")amb.sn=0;race=false;lvDone=false;doneAt=null;$("nxt").style.display="none";$("lc").style.display="none";$("buy").style.display="none";
   twist=twistFor(lv);N=lv>=4?15:10;tutOn=lv===1&&!store.get("lot_flip_tut");lots=Array.from({length:N},mkLot);closeSheet();
   const goalOrder=MILE;
@@ -1177,7 +1177,7 @@ function levelSplash(){const np=t=>t.replace(/ \(\d+\/\d+\)/g,""),wn=worldOf(lv)
 $("lsgo").onclick=()=>{$("ls").style.display="none";paused=false;$("scene").classList.remove("pz");last=performance.now();if(lv===4)toast("🏘️ New row of lots unlocked!")};
 function maybeWorldIntro(){const w=worldOf(lv),d=WORLDS[w],key=w+(d.ready?"r":"");if(!w||meta.ws[key])return false;meta.ws[key]=1;saveMeta();
   $("wi").querySelector(".box").style.setProperty("--wc",WCOL[d.k]||"#4caf50");$("wit").innerHTML=signH("WORLD "+(w+1),"New world unlocked",6);$("wid").innerHTML='<div class="wihero"><span class="wiic">'+d.ic+'</span><b>'+d.n+'</b><small>Levels '+(w*10+1)+'–'+(w*10+10)+'</small><p>'+d.d+'</p></div>';
-  $("wim").innerHTML='<div class="rwsec">✨ What’s new here</div>'+(w===1?["✈️ Your Suburbs airport is open. You just flew in to start flipping somewhere new!"]:[]).concat(d.m||["🎨 New scenery for this world","🚧 Themed homes and special rules for this world are coming in a future update"]).map(x=>{const m=x.match(/^(\S+)\s+(.*)$/);return gCard(m?m[1]:"✨",m?m[2]:x,"k-new","")}).join("");
+  $("wim").innerHTML='<div class="rwsec">✨ What’s new here</div>'+(w===1?["✈️ Your Suburbs airport is open. You just flew in to start flipping somewhere new!"]:[]).concat(d.m||["🎨 New scenery for this world","🏠 New homes and rules to master"]).map(x=>{const m=x.match(/^(\S+)\s+(.*)$/);return gCard(m?m[1]:"✨",m?m[2]:x,"k-new","")}).join("");
   paused=true;$("scene").classList.add("pz");$("wi").style.display="flex";if(w===1)flyBy();return true}
 function flyBy(){const p=document.createElement("div");p.className="flyby";p.innerHTML='<svg viewBox="0 0 80 30" width="120" height="45"><path d="M2 15h6" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M0 18h10" stroke="#fff" stroke-width="1.4" opacity=".5"/><path d="M12 16q0-4 6-4h44q10 0 14 4q-4 4-14 4H18q-6 0-6-4z" fill="#eceff1" stroke="#455a64"/><path d="M36 12l-8-10h6l14 10zM36 20l-8 10h6l14-10z" fill="#1565c0" stroke="#0d47a1" stroke-width=".6"/><path d="M14 12l-4-7h4l6 7z" fill="#e53935"/>'+[26,32,38,44,50,56,62].map(x=>'<circle cx="'+x+'" cy="15" r="1.3" fill="#64b5f6"/>').join("")+'<path d="M70 13q4 1 5 3h-6z" fill="#263238"/></svg>';document.body.appendChild(p);setTimeout(()=>p.remove(),4200)}
 $("wigo").onclick=()=>{$("wi").style.display="none";levelSplash()};
@@ -1442,19 +1442,21 @@ addEventListener("error",ev=>reportErr(ev.error||ev.message));
 
 function endGame(win){
   run=false;$("nxt").style.display="none";$("lc").style.display="none";$("buy").style.display="none";
-  closeSheet();const tri=mode==="timed";if(!tri){store.del(KEY);setProg(win?lv+1:lv)}let h;win?sfx.win():sfx.lose();
+  closeSheet();const tri=mode==="timed";if(!tri){store.del(KEY);setProg(win?lv+1:lv)}let h,adG=0;win?sfx.win():sfx.lose();
   const fin=win&&lv>=100;
-  if(win){race=false;const fe=Math.max(doneAt??elapsed,bonus&&bonus.done&&bonus.at!=null?bonus.at:0),st=starCount();const prev=best[lv]||0;best[lv]=Math.max(prev,st);const ps=meta.pr?Math.max(0,st-1):st,pp=meta.paid[lv]||0,lvG=Math.max(0,ps-pp),hdG=meta.hard&&!meta.hdp[lv]?2:0,twG=twist&&!meta.twp[lv]?2:0,gain=lvG+hdG+twG;meta.paid[lv]=Math.max(pp,ps);if(meta.hard)meta.hdp[lv]=1;if(twist)meta.twp[lv]=1;let chest=0;if(lv%5===0&&!meta.chest[lv]){meta.chest[lv]=1;chest=3+Math.floor(Math.random()*6)}if(!prev)meta.st.cleared++;if(st>=3)meta.st.three++;if(meta.hard)meta.st.hard++;if(twist)meta.st.tw++;meta.stars+=gain+chest;if(fin&&meta.pr>=10)meta.legend=1;let rec="";if(mode==="timed"){const T=meta.tm,ob=T.bt[lv];if(st>=3)T.l3[lv]=1;if(total-(doneAt??elapsed)<=10)T.photo++;T.s++;T.bs=Math.max(T.bs,T.s);T.top=Math.max(T.top,lv);if(!ob||fe<ob){T.bt[lv]=Math.round(fe);rec=ob?"new record!":"first record"}else rec="best "+ob+"s"}checkAch();store.set(BKEY,JSON.stringify(best));
+  if(win){race=false;const fe=Math.max(doneAt??elapsed,bonus&&bonus.done&&bonus.at!=null?bonus.at:0),st=starCount();const prev=best[lv]||0;best[lv]=Math.max(prev,st);const ps=meta.pr?Math.max(0,st-1):st,pp=meta.paid[lv]||0,lvG=Math.max(0,ps-pp),hdG=meta.hard&&!meta.hdp[lv]?2:0,twG=twist&&!meta.twp[lv]?2:0,gain=lvG+hdG+twG;adG=gain;meta.paid[lv]=Math.max(pp,ps);if(meta.hard)meta.hdp[lv]=1;if(twist)meta.twp[lv]=1;let chest=0;if(lv%5===0&&!meta.chest[lv]){meta.chest[lv]=1;chest=3+Math.floor(Math.random()*6)}if(!prev)meta.st.cleared++;if(st>=3)meta.st.three++;if(meta.hard)meta.st.hard++;if(twist)meta.st.tw++;meta.stars+=gain+chest;if(fin&&meta.pr>=10)meta.legend=1;let rec="";if(mode==="timed"){const T=meta.tm,ob=T.bt[lv];if(st>=3)T.l3[lv]=1;if(total-(doneAt??elapsed)<=10)T.photo++;T.s++;T.bs=Math.max(T.bs,T.s);T.top=Math.max(T.top,lv);if(!ob||fe<ob){T.bt[lv]=Math.round(fe);rec=ob?"new record!":"first record"}else rec="best "+ob+"s"}checkAch();store.set(BKEY,JSON.stringify(best));
     const bd=bonus&&bonus.done,pk=fe<=parT();
     h=signH("LEVEL "+lv,tri?"⏱ Time Trial won!":fin?"All 100 levels cleared! 🏆":"Complete! 🎉",6)+starsH(st)+'<div class="estat"><span'+(rec&&rec[0]!=="b"?' class="ok"':'')+'><i>⏱</i><b>'+Math.round(fe)+'s</b><small>'+(rec||"time")+'</small></span><span class="'+(bd?"ok":"no")+'"><i>🎯</i><b>'+(bd?"Done":"Missed")+'</b><small>bonus</small></span><span class="'+(pk?"ok":"no")+'"><i>⚡</i><b>'+parT()+'s</b><small>par</small></span><span><i>🏆</i><b>'+best[lv]+'/3</b><small>best</small></span></div>';
     h+='<div class="rwwal egain"><div class="rwst"><svg viewBox="0 0 40 40" class="rwss"><path d="'+STARP+'" fill="#ffb300" stroke="#bf360c" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="rwwt"><b>+'+(gain+chest)+'</b><small>stars earned · total '+meta.stars+'</small></div><div class="rwchips">'+(lvG?'<span>⭐ +'+lvG+' new</span>':Math.max(pp,ps)>=(meta.pr?2:3)?'<span>✔ Level stars collected</span>':'<span>Beat '+(meta.pr?pp+1:pp)+'★ for more</span>')+(chest?'<span>🎁 Chest +'+chest+'</span>':'')+(hdG?'<span>💀 Hard +2</span>':'')+(twG?'<span>'+twist.ic+' Twist +2</span>':'')+'</div></div>';
     if(win&&!tri&&lv%10===0&&!fin)h+='<div class="wihero sm" style="--wc:'+(WCOL[W(lv+1).k]||"#4caf50")+'"><span class="wiic">'+W(lv+1).ic+'</span><small>'+W().ic+' '+W().n+' complete!</small><b>Next: '+W(lv+1).n+'</b></div>';
     if(fin&&!tri)h+='<div class="lcd">'+(meta.pr>=10?'🏆 <b>Prestige 10 conquered. You are a Lot Flip Legend!</b> Thanks for playing every world.':'🌟 <b>All 10 worlds cleared!</b> Prestige from the Main Menu to start again at Rank '+(meta.pr+1)+'/10 for +10 ⭐. Each rank raises goals and trims your cash and time.')+'</div>'}
   else{const pc=Math.max(0,Math.min(100,Math.round(money/goal*100)));h=signH("TIME'S UP","⏱ Level "+lv+" Time Trial · so close!",99)+'<div class="lcd"><div class="rwsec">💰 Cash goal</div><span class="rwbar big"><i style="width:'+pc+'%"></i><span>'+fmt(money)+' of '+fmt(goal)+'</span></span><div class="rwsec" style="margin-top:8px">🏗️ Building goal</div><div>'+(objective&&objective.done?'✔ Complete':objLong())+'</div></div>'}
+  const adW=win&&!tri&&adG>0&&adRw?'<button class="etile ettr" id="ead" style="--c:#ab47bc"><span>🎬</span>Watch an ad to double these stars (+'+adG+' ⭐)</button>':'',adL=!win&&tri&&!adCont&&adRw?'<button class="etile ettr" id="ead" style="--c:#ab47bc"><span>🎬</span>Watch an ad for 30 more seconds</button>':'';
   const nxt=tri?"🔁 Try Again":fin?"🏠 Main Menu":win?(lv%10===0?"▶ Next World: "+W(lv+1).ic+" "+W(lv+1).n:"▶ Next Level"):"🔁 Retry Level "+lv;
   h+='<button class="mbtn gold gbig" id="nx">'+nxt+'</button><div class="erow"><button class="etile" id="er" style="--c:#ffb300"><span>⭐</span>Rewards</button><button class="etile" id="el" style="--c:#29b6f6"><span>🗺️</span>Levels</button><button class="etile" id="em" style="--c:#8bc34a"><span>🏠</span>Menu</button></div>'+(win&&!tri?'<button class="etile ettr" id="et" style="--c:#ef5350"><span>⏱</span>Time Trial this level · beat the clock for exclusive rewards</button>':'');
-  $("endbox").innerHTML='<button class="sx" id="ec" aria-label="Main menu">✕</button>'+h;$("end").style.display="flex";
-  $("nx").onclick=()=>{if(tri)return startLevel();if(fin)return $("em").onclick();if(win)lv++;startLevel()};if($("et"))$("et").onclick=()=>{mode="timed";startLevel()};$("el").onclick=()=>showLevels("end");$("er").onclick=()=>showRw("end");
+  $("endbox").innerHTML='<button class="sx" id="ec" aria-label="Main menu">✕</button>'+h+adW+adL;$("end").style.display="flex";
+  $("nx").onclick=()=>{if(tri)return startLevel();if(fin)return $("em").onclick();if(win)lv++;adMaybeInter(startLevel)};
+  if($("ead"))$("ead").onclick=()=>{const b=$("ead");if(win)adShowRw(()=>{meta.stars+=adG;saveMeta();menuRw();b.outerHTML='<div class="etile ettr" style="--c:#43a047"><span>✔</span>Stars doubled · +'+adG+' ⭐ added</div>';toast("🎬 Thanks for watching! +"+adG+" ⭐");sfx.coin()});else adShowRw(()=>{adCont=1;total+=30;timeVal=Math.max(0,timeVal)+30;$("end").style.display="none";run=true;paused=false;last=performance.now();toast("⏱ +30 seconds. Go!")})};if($("et"))$("et").onclick=()=>{mode="timed";startLevel()};$("el").onclick=()=>showLevels("end");$("er").onclick=()=>showRw("end");
   $("em").onclick=()=>{mode="relaxed";$("end").style.display="none";$("ov").style.display="flex";updMenu()};$("ec").onclick=$("em").onclick;
 }
 
@@ -5374,7 +5376,7 @@ let rwTab="up",rwLast=null;
 const UPC={shield:"#5c6bc0",cash:"#43a047",crew:"#fb8c00",buyer:"#ec407a",rent:"#8d6e63",permit:"#7e57c2",team:"#26a69a"};
 const upNow=(k,t)=>!t?"Not owned yet":({shield:"Repairs −"+t*20+"%",cash:"+$"+t*100+" at start",crew:"Builds +"+t*10+"% faster",buyer:"Offers last +"+t+"s",rent:"Rent +"+t*5+"%",permit:"Fees −"+t*25+"%",team:"+"+t+" free builder"+(t>1?"s":"")})[k]||"";
 const ACHP={f1:m=>[m.st.flips,1],f10:m=>[m.st.flips,10],f50:m=>[m.st.flips,50],big:m=>[m.st.big,2000,1],b25:m=>[m.st.built,25],l10:m=>[m.st.cleared,10],s3:m=>[m.st.three,1],hd:m=>[m.st.hard,1],tw:m=>[m.st.tw,1],col:m=>[Object.keys(m.own).length,3],str:m=>[m.streak.n,5],leg:m=>[m.legend?1:0,1]};
-const ACHI={f1:"🔑",f10:"🏘️",f50:"💼",big:"💰",b25:"🔨",l10:"📈",s3:"🌟",hd:"⛑️",tw:"🌀",col:"🎨",str:"🔥",leg:"👑"};
+const ACHI={f1:"🔑",f10:"🏘️",f50:"💼",big:"💰",b25:"🔨",l10:"📈",s3:"🌟",hd:"⛑️",tw:"🌀",col:"🎨",str:"🔥",leg:"👑",tmp:"📸",tm3:"🏎️",tms:"⏱️",tm50:"⏰",tm100:"⌛"};
 function upAfford(){if(!meta)return 0;let n=0;Object.keys(UP).forEach(k=>{const t=meta.up[k]||0;if(t<UP[k].c.length&&meta.stars>=UP[k].c[t])n++});return n}
 function cosAfford(){let n=0;Object.keys(COS).forEach(c=>Object.keys(COS[c]).forEach(k=>{const it=COS[c][k];if(it.c>0&&!meta.own[c+":"+k]&&meta.stars>=it.c&&!it.tm&&!(it.pr&&meta.pr<it.pr))n++}));return n}
 function cosArt(cat,k,it){
@@ -5540,7 +5542,32 @@ function natInit(){
   const G=natPlug("GameCenter");
   if(G){const b=$("bgc");b.style.display="";b.onclick=gcOpen;G.signIn().then(r=>{gcOn=!!(r&&r.authenticated);gcSync()}).catch(()=>{})}
   document.addEventListener("visibilitychange",()=>{if(document.hidden)remindSched()});
+  try{adInit()}catch(e){}
 }
+/* ===== Ads: Google AdMob through @capacitor-community/admob (native iOS only, inert on the web) =====
+   Before release, replace the two demo ad unit IDs with your own from AdMob.
+   interEvery: show a between-levels ad after every N cleared levels (0 = never). interFrom: no between-levels ads before this level. */
+const ADMOB={rewarded:"ca-app-pub-6246598683805539/5552725794",inter:"ca-app-pub-6246598683805539/6530765548",test:true,interEvery:3,interFrom:6};
+const adTest=id=>ADMOB.test===true||id.indexOf("ca-app-pub-3940256099942544/")===0;
+let adOn=false,adRw=false,adBusy=false,adIn=false,adN=0,adCont=0;
+const adPlug=()=>natPlug("AdMob");
+function adLoadRw(){const M=adPlug();if(!M||!adOn||adRw)return;M.prepareRewardVideoAd({adId:ADMOB.rewarded,isTesting:adTest(ADMOB.rewarded)}).then(()=>{adRw=true}).catch(()=>setTimeout(adLoadRw,60000))}
+function adLoadIn(){const M=adPlug();if(!M||!adOn||adIn||!ADMOB.interEvery)return;M.prepareInterstitial({adId:ADMOB.inter,isTesting:adTest(ADMOB.inter)}).then(()=>{adIn=true}).catch(()=>setTimeout(adLoadIn,60000))}
+function adInit(){const M=adPlug();if(!M)return;
+  M.requestConsentInfo().then(i=>{const b=$("abpv");if(b&&i&&i.privacyOptionsRequirementStatus==="REQUIRED"){b.style.display="";b.onclick=()=>M.showPrivacyOptionsForm().catch(()=>{})}if(i&&i.status==="REQUIRED"&&i.isConsentFormAvailable)return M.showConsentForm()}).catch(()=>{})
+   .then(()=>M.trackingAuthorizationStatus().then(t=>{if(t&&t.status==="notDetermined")return M.requestTrackingAuthorization()}).catch(()=>{}))
+   .then(()=>M.initialize({maxAdContentRating:"General"})).then(()=>{adOn=true;adLoadRw();adLoadIn()}).catch(()=>{})}
+// Rewarded ad: onEarn runs only after the player watched to the end and closed the ad.
+function adShowRw(onEarn){const M=adPlug();if(!M||!adRw||adBusy)return toast("No ad is ready right now. Try again in a moment.");
+  adBusy=true;adRw=false;let got=false,fin=false,h=null;
+  const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadRw();if(got)onEarn();else toast("The ad closed before the end, so there's no reward this time.")};
+  M.addListener("onRewardedVideoAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
+  M.showRewardVideoAd().then(()=>{got=true}).catch(()=>setTimeout(end,800))}
+// Between-levels ad: only after the player taps Next, never during play or Time Trials.
+function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.interFrom)return next();adN++;if(!adIn||adBusy||adN%ADMOB.interEvery)return next();
+  adBusy=true;adIn=false;let fin=false,h=null;const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadIn();next()};
+  M.addListener("interstitialAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
+  M.showInterstitial().catch(()=>end())}
 function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";$("snd").textContent=snd?"🔊":"🔇"},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
 </script>
