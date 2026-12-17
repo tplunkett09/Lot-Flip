@@ -593,7 +593,6 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 #bhd.active .sw{background:#e53935}#bhd.active .sw::after{transform:translateX(10px)}
 #bhd.active{background:rgba(229,57,53,.16);border-color:rgba(229,57,53,.5)}#bhd.active small{color:#ff8a80}
 #bhd:not(.active) .ti{filter:grayscale(.6) brightness(.8)}
-.pzset{margin:0 0 10px}
 .mfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px}
 .mchip{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.22);color:#e8f5e9;font:inherit;font-size:12px;font-weight:700;border-radius:999px;min-height:34px;padding:0 12px;cursor:pointer}
 .mchip.on{background:rgba(124,214,95,.25);border-color:#7ed65f}
@@ -861,11 +860,125 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 .etile span{font-size:20px}.etile:active{transform:scale(.94)}
 #lc .box{gap:10px}
 #lsgo,#wigo{position:sticky;bottom:-14px;z-index:3;box-shadow:0 -10px 18px 8px rgba(28,41,25,.95),0 4px 14px rgba(251,140,0,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+#wtag{align-self:center;font-size:12px;font-weight:800;color:var(--gold);line-height:1.2}
+#wtag:empty{display:none}
+#bonus .gi[data-on],#bonus .al[data-on]{outline:2px solid #fff;outline-offset:1px}
+
+/* ===== Bubbly gameplay theme (matches the main menu) ===== */
+/* Sky backdrop behind the game, like the menu */
+body.bub{background:linear-gradient(180deg,#3f9be0 0%,#7cc4f0 38%,#c9ecff 75%,#e8f7ff 100%) fixed;background-color:#7cc4f0}
+#gsky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#3f9be0 0%,#7cc4f0 38%,#c9ecff 75%,#e8f7ff 100%)}
+#gsky .msun{top:calc(110px + env(safe-area-inset-top,0px));right:4%;width:70px;height:70px;opacity:.9}
+#gsky .gcl{position:absolute;left:0;opacity:.9;animation:mdrift linear infinite;will-change:transform;filter:drop-shadow(0 3px 2px rgba(40,90,140,.18))}
+#gsky .ghl{position:absolute;left:0;right:0;bottom:0;height:34vh;min-height:160px}
+#gsky .ghl svg{position:absolute;left:0;right:0;top:0;width:100%;height:70px;display:block}
+#gsky .ghl i{position:absolute;left:0;right:0;top:66px;bottom:0;background:linear-gradient(180deg,#6dba50,#58a03f);border-top:3px solid #4d8837}
+body.bub #app{position:relative;z-index:1}
+
+/* HUD: one rounded menu-style card */
+body.bub .hud{top:calc(env(safe-area-inset-top,0px) + 4px);background:linear-gradient(180deg,rgba(43,62,38,.97),rgba(30,44,27,.97));border:3px solid #4d8837;border-radius:20px;padding:6px 7px 8px;gap:6px;box-shadow:0 10px 24px rgba(10,40,70,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+body.bub .hrow{background:none;border:0;padding:0 2px;gap:7px}
+body.bub .money-group b,body.bub #money{font:900 23px/1 system-ui,-apple-system,sans-serif;color:#ffd54f;letter-spacing:.3px;text-shadow:-1.5px -1.5px 0 #3e2723,1.5px -1.5px 0 #3e2723,-1.5px 1.5px 0 #3e2723,1.5px 1.5px 0 #3e2723,0 3px 0 #3e2723}
+body.bub .money-group small{font-size:11px;color:#c5e1a5;margin-top:3px}
+body.bub .ht{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;min-width:58px}
+body.bub .ht span{color:#c5e1a5;font-size:8.5px}
+body.bub .ht b{font-size:15px;font-weight:900}
+body.bub #lvl{background:linear-gradient(180deg,#90caf9,#1e88e5);border:2px solid #3e2723;border-radius:999px;color:#fff;padding:3px 10px;box-shadow:0 3px 0 #3e2723,inset 0 2px 0 rgba(255,255,255,.45);text-shadow:0 1px 1px rgba(0,0,0,.35);font-weight:900}
+body.bub #lvl small{color:#fff59d}
+body.bub .hrow .pbtn{width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%;border:2px solid #3e2723;font-size:17px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffe082,#ffa000);color:#4e2a00;box-shadow:0 3px 0 #3e2723,inset 0 2px 0 rgba(255,255,255,.55)}
+body.bub .hrow #bp{background:linear-gradient(180deg,#64b5f6,#1e88e5);color:#fff}
+body.bub .hrow .pbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #3e2723,inset 0 2px 0 rgba(255,255,255,.55)}
+body.bub .hsub{gap:6px}
+body.bub .hchip{position:relative;min-height:34px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);padding:2px 7px 2px 3px;gap:4px;min-width:0;overflow:hidden;font-size:12.5px;justify-content:flex-start;color:#fff}
+body.bub .hchip .hci{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-style:normal;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.3)}
+body.bub #hire{--c:#ff9800}body.bub #tools{--c:#29b6f6}
+body.bub .hchip em{font-size:10.5px;font-weight:800;color:#c5e1a5}
+body.bub .hchip.can{background:linear-gradient(180deg,#ffe082,#ffb300 60%,#f59100);border-color:#5d4037;color:#4e2a00;box-shadow:0 3px 0 #3e2723,0 0 14px rgba(255,193,7,.55);animation:mbreath 1.6s ease-in-out infinite}
+body.bub .hchip.can em{color:#6d3b00}
+body.bub .hchip.off{opacity:.5}
+body.bub .inc{font-size:10.5px;color:#c5e1a5;flex-direction:column;gap:3px;align-items:flex-end;font-weight:800}
+body.bub .inc b{font-size:13px}
+body.bub .hud .bar{height:12px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);position:relative}
+body.bub .hud .bar i{border-radius:999px;background:linear-gradient(180deg,#b9f6a0,#66bb6a 45%,#388e3c);box-shadow:inset 0 2px 0 rgba(255,255,255,.5);position:relative;overflow:hidden;transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+body.bub .hud .bar i::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:mshine 3s ease-in-out infinite}
+
+/* Goal chips under the HUD: menu stat pills */
+body.bub #bonus{gap:5px;min-height:30px;padding:2px 0}
+body.bub .gi,body.bub .al,body.bub .chip,body.bub #bonus .gtog{display:inline-flex;align-items:center;min-height:26px;border-radius:999px;padding:2px 10px;font:800 12px system-ui,-apple-system,sans-serif;color:#fff;background:rgba(30,44,27,.88);border:1.5px solid rgba(255,255,255,.18);box-shadow:0 3px 8px rgba(10,40,70,.25)}
+body.bub .gi.ok,body.bub .chip.ok{background:linear-gradient(180deg,#8be86a,#43a047);border-color:#2e7d32;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+body.bub .gi.bad,body.bub .chip.bad{background:linear-gradient(180deg,#ef9a9a,#e53935);border-color:#b71c1c;color:#fff}
+body.bub .al{background:linear-gradient(180deg,#81d4fa,#0288d1);border-color:#01579b}
+body.bub .al.red{background:linear-gradient(180deg,#ef9a9a,#e53935);border-color:#b71c1c;color:#fff}
+body.bub .gi.racing{background:linear-gradient(180deg,#ffb74d,#e65100)}
+body.bub #goals{background:linear-gradient(180deg,rgba(43,62,38,.96),rgba(30,44,27,.96));border:3px solid #4d8837;border-radius:18px;padding:9px 13px;font-size:13.5px;line-height:1.55;box-shadow:0 8px 20px rgba(10,40,70,.3),inset 0 1px 0 rgba(255,255,255,.08);animation:mup .35s ease-out both}
+body.bub #evt{font:900 13px system-ui;color:#fff;text-shadow:-1px -1px 0 #01579b,1px -1px 0 #01579b,-1px 1px 0 #01579b,1px 1px 0 #01579b,0 2px 0 #01579b}
+
+/* Hints: the cream "for sale" sign board from the menu */
+body.bub #tut{background:linear-gradient(180deg,#fff8e1,#ffe0a3);border:3px solid #5d4037;border-radius:14px;color:#4e2a00;font-size:14px;font-weight:900;padding:9px 12px;box-shadow:0 4px 0 #3e2723,0 8px 14px rgba(10,40,70,.25),inset 0 -3px 0 rgba(141,110,99,.25);animation:gbob 2.6s ease-in-out infinite}
+@keyframes gbob{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-2px) rotate(.4deg)}}
+body.bub #tip{background:linear-gradient(180deg,#e1f5fe,#b3e5fc);border:3px solid #01579b;border-radius:14px;color:#01416b;box-shadow:0 4px 0 #01416b}
+
+/* The neighborhood board */
+body.bub #scene{border-width:4px;border-radius:22px;box-shadow:0 12px 26px rgba(10,40,70,.35),inset 0 3px 0 rgba(255,255,255,.18),inset 0 -6px 14px rgba(0,0,0,.18)}
+body.bub .lot{border-radius:16px}
+body.bub .lot:not(.purchased):not(.ai-owned){background:linear-gradient(180deg,color-mix(in srgb,var(--lot,#73b853) 82%,#fff),var(--lot,#73b853) 70%)}
+body.bub .lot.purchased{background:linear-gradient(180deg,color-mix(in srgb,var(--lot,#73b853) 70%,#fff7c2),var(--lot,#73b853) 75%);border:3px solid #ffb300;outline:0;box-shadow:0 0 0 2px #fff3c4,0 0 14px rgba(255,193,7,.6),inset 0 2px 0 rgba(255,255,255,.35)}
+body.bub .lot.ai-owned{background:linear-gradient(180deg,#8d6e63,#5d4037);border:2px solid #3e2723;box-shadow:inset 0 2px 0 rgba(255,255,255,.15)}
+body.bub .lot.tap{transform:scale(.9)}
+body.bub .lot.hot{border-color:var(--gold)}body.bub .lot.offer{border-color:var(--blue)}
+@media(hover:hover){body.bub .lot:hover{border-color:#fff}}
+body.bub .lot .pb{height:7px;border-radius:999px;background:rgba(0,0,0,.28)}
+body.bub .lot .pb i{border-radius:999px;background:linear-gradient(180deg,#fff59d,#ffb300);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+body.bub .road{border-radius:10px}
+body.bub .pop{font:900 12px system-ui;padding:2px 8px;border-radius:999px;border:2px solid #fff;background:linear-gradient(180deg,#8be86a,#43a047);box-shadow:0 2px 6px rgba(0,0,0,.35);animation:gpop 1.2s cubic-bezier(.3,1.5,.5,1) forwards}
+body.bub .pop.big{background:linear-gradient(180deg,#ffe082,#ffb300);color:#4e2a00}
+@keyframes gpop{0%{transform:scale(.4) translateY(4px);opacity:0}20%{transform:scale(1.15);opacity:1}35%{transform:scale(1)}100%{transform:translateY(-30px);opacity:0}}
+
+/* Bottom sheet: menu card, sign heading, colorful icon tiles */
+body.bub .sh{background:linear-gradient(180deg,rgba(43,62,38,.98),rgba(28,41,25,.98));border:3px solid #4d8837;border-radius:24px;padding:12px 12px 14px;box-shadow:0 -6px 30px rgba(10,40,70,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:gsheet .4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gsheet{from{transform:translateY(40px) scale(.96);opacity:0}}
+body.bub .sh h3{display:inline-block;margin:0 0 6px;padding:4px 14px 5px;background:linear-gradient(180deg,#fff8e1,#ffe0a3);border:3px solid #5d4037;border-radius:12px;box-shadow:0 4px 0 #3e2723,inset 0 -3px 0 rgba(141,110,99,.25);font:900 18px/1.1 system-ui,-apple-system,sans-serif;color:#ffb300;letter-spacing:.3px;text-shadow:-1.5px -1.5px 0 #3e2723,1.5px -1.5px 0 #3e2723,-1.5px 1.5px 0 #3e2723,1.5px 1.5px 0 #3e2723,0 2.5px 0 #3e2723}
+body.bub .sh .sub{color:#c5e1a5;font-size:12.5px;font-weight:700}
+body.bub .opts{gap:8px}
+body.bub .opt{--c:#66bb6a;position:relative;min-height:58px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 35%,rgba(255,255,255,.08));background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.03) 80%);padding:7px 9px;overflow:hidden}
+body.bub .opt.hasi{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:8px;align-content:center}
+body.bub .opt.hasi .oi{grid-row:1/3;align-self:center}
+body.bub .opt .oi{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;font-style:normal;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 72%,#fff),var(--c));box-shadow:0 4px 10px color-mix(in srgb,var(--c) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
+body.bub .opt b{color:#fff;font-size:13.5px;font-weight:900}
+body.bub .opt small{color:#c5e1a5;font-weight:700}
+body.bub .opt::after{content:"";position:absolute;left:24%;right:24%;bottom:3px;height:3px;border-radius:2px;background:var(--c);opacity:.5}
+body.bub .opt.dim{opacity:.55}
+body.bub .opt:disabled{opacity:.45;filter:grayscale(.75)}
+body.bub .opt:disabled::after{display:none}
+body.bub .opt.ok{background:linear-gradient(180deg,#8be86a,#4caf50 55%,#3c9a40);border:0;border-radius:999px;color:#fff;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.3);box-shadow:0 5px 14px rgba(76,175,80,.4),inset 0 2px 0 rgba(255,255,255,.45)}
+body.bub .opt.no{background:linear-gradient(180deg,#ef9a9a,#e53935 55%,#c62828);border:0;border-radius:999px;color:#fff;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.3);box-shadow:0 5px 14px rgba(229,57,53,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+body.bub .opt.ok::after,body.bub .opt.no::after{display:none}
+body.bub .ob{background:linear-gradient(180deg,#e1f5fe,#b3e5fc);border:3px solid #01579b;border-radius:14px;color:#01416b;font-weight:800}
+body.bub .sx{border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff}
+
+/* Toast: a gold pill that bounces in */
+body.bub #toast{left:0;right:0;top:0;width:auto;max-width:none;transform:translateY(-115%);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 12px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#ffe082,#ffb300);border:3px solid #5d4037;border-top:0;color:#4e2a00;font-weight:900;font-size:14px;line-height:1.3;box-shadow:0 4px 0 #3e2723,0 10px 20px rgba(0,0,0,.3);transition:opacity .2s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+body.bub #toast.on{transform:translateY(0)}
+
+/* Buy dialog: same card as the menu */
+body.bub #buy{background:rgba(12,30,12,.55)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.bub #buy .box{background:linear-gradient(180deg,rgba(43,62,38,.98),rgba(28,41,25,.98));border:3px solid #4d8837;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+body.bub #buy h2{color:#ffd54f;text-shadow:-1.5px -1.5px 0 #3e2723,1.5px -1.5px 0 #3e2723,-1.5px 1.5px 0 #3e2723,1.5px 1.5px 0 #3e2723,0 3px 0 #3e2723;font-weight:900}
+body.bub #buy p{color:#c5e1a5}
+
+@media(max-width:400px){body.bub #money{font-size:20px}body.bub .ht{min-width:50px;padding:3px 7px}body.bub .hrow .pbtn{width:36px;height:36px;min-height:36px!important}body.bub .hchip{font-size:11.5px}body.bub .hchip em{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){#gsky .gcl,body.bub .hchip.can,body.bub #tut,body.bub .hud .bar i::after,body.bub .sh,body.bub .pop{animation:none!important}}
+/* World name: a small sign at the very top, inside the pinned top bar */
+body.bub #wtag{align-self:center;position:relative;z-index:2;margin:0 0 2px;padding:3px 14px 4px;background:linear-gradient(180deg,#fff8e1,#ffe0a3);border:3px solid #5d4037;border-radius:12px;box-shadow:0 3px 0 #3e2723,0 6px 12px rgba(10,40,70,.25);font:900 13px/1.1 system-ui,-apple-system,sans-serif;color:#5d4037;letter-spacing:.3px;white-space:nowrap}
+body.bub #bonus [data-on]{outline:0;box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,255,255,.7);transform:translateY(-1px)}
+body.bub #goals{font-size:14px}
+
 </style>
 </head>
 <body>
 <div id="app">
   <div class="hud" id="hud">
+    <div id="wtag"></div>
     <div class="hrow">
       <div class="money-group"><b id="money">$0</b><small>Goal <span id="goal">$0</span></small></div>
       <div class="ht"><span id="tl">Time</span><b id="time">0s</b></div>
@@ -890,7 +1003,7 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
     <div class="mplay"><button class="pbig gold" id="bc" style="display:none"></button><button class="pbig" id="go"></button></div>
   <div class="mdock"><button class="mtile" id="bl" style="display:none;--c:#29b6f6"><span class="ti">🗺️</span><b>Levels</b><small>Worlds</small></button><button class="mtile" id="brw" style="--c:#ffb300"></button><button class="mtile gift" id="bdr" style="display:none;--c:#ff7043"></button><button class="mtile" id="bhd" style="--c:#e53935"><b>Hard</b></button></div>
   <button class="mbanner" id="bpr" style="display:none"></button>
-  <div class="mfoot"><button class="mchip" id="msnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="mvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
+  <div class="mfoot"><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
 </div></div>
 
 <div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Ads:</b> Lot Flip shows ads from Google AdMob to help pay for the game: a short ad between some levels (from Level 6), and optional reward ads you choose to watch. To show and measure ads, Google may collect your device's advertising ID (only if you allow tracking), approximate location from your IP address, and how you interact with ads. Lot Flip itself has no accounts or analytics and doesn't sell your data. You can say no to tracking and still play; you'll just see less personalized ads.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. It stays until you delete the app, which erases it. Because nothing is sent to us, there is nothing for us to keep or delete.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>Questions? Use the support link below, which also has the full policy.</p><button class="mbtn line" id="abpv" style="display:none;margin:4px 0">🛡️ Ad privacy choices</button><h3>Support</h3><p><a href="https://lotflipapp.github.io/Support/Support.html" target="_blank" rel="noopener">lotflipapp.github.io/support</a><br><a href="https://lotflipapp.github.io/Privacy/Privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
@@ -899,7 +1012,6 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
   <button class="sx" id="pzc" aria-label="Resume">✕</button>
   <div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="pzic"><i></i><i></i></span><span class="mlt" style="--i:0">P</span><span class="mlt" style="--i:1">A</span><span class="mlt" style="--i:2">U</span><span class="mlt" style="--i:3">S</span><span class="mlt" style="--i:4">E</span><span class="mlt g" style="--i:5">D</span></h2><div class="mtag" id="pzi">Take a breather</div></div></div></div>
   <p class="pzf"><span class="zz">z</span><span class="zz">z</span><span class="zz">z</span> Timers and construction are frozen.</p>
-  <div class="mfoot pzset"><button class="mchip" id="psnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="pvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button></div>
   <button class="pbig" id="br"><span class="pi">▶</span><span class="pt"><b>Resume</b><small>Back to building</small></span></button>
   <div class="mdock"><button class="mtile" id="bs" style="--c:#29b6f6"><span class="ti">💾</span><b>Save</b><small>Keep progress</small></button><button class="mtile" id="brs" style="--c:#ff9800"><span class="ti">🔄</span><b>Restart</b><small>This level</small></button><button class="mtile" id="bm" style="--c:#66bb6a"><span class="ti">🏠</span><b>Menu</b><small>Main menu</small></button></div>
 </div></div>
@@ -1034,7 +1146,7 @@ let DEV=false;try{const q=new URLSearchParams(location.search).get("dev");if(q==
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())DEV=false;
 let KEY,BKEY,PKEY,N=10;let asv=5,traffic={},roadTraffic=[];
 const CP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Preferences;const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){let ok=false;try{localStorage.setItem(k,v);ok=true}catch(e){}if(CP)try{CP.set({key:k,value:v})}catch(e){}return ok||!!CP},del(k){try{localStorage.removeItem(k)}catch(e){}if(CP)try{CP.remove({key:k})}catch(e){}}};
-let goalsOpen=store.get("lot_flip_goals")!=="0";
+let goalsOpen=false,goalSel=null;
 let race=false,lvDone=false,doneAt=null,lv=1,money=0,goal=0,timeVal=0,total=0,elapsed=0,builders=2,speed=1,lots=[],els=[],last=0,run=false,paused=false,mode="timed",sel=null,bonus=null,objective=null,ev={k:null,t:0,next:30},best={},tt;
 
 const done=l=>l.hs&&["rented","listed","ready","ai_owned","ai_for_sale"].includes(l.st);
@@ -1052,7 +1164,7 @@ const hasBusinessParking=l=>!!(l&&l.hs&&S[l.hs]&&(!S[l.hs].tall||S[l.hs].lotpark
 function spanPair(i,k){const n=S[k].span||1;for(let p=i-(n-1);p<=i;p++){if(p<0||Math.floor(p/5)!==Math.floor((p+n-1)/5))continue;if(S[k].front&&(p+n-1)>=5)continue;if(S[k].mid&&Math.floor(p/5)!==1)continue;let ok=true;for(let q=p;q<p+n;q++)if(!lots[q]||lots[q].st!=="owned"||lots[q].forest)ok=false;if(ok)return p}return -1}
 function unmerge(i){lots.forEach(x=>{if(x.st==="merged"&&x.par===i){x.st="owned";x.par=null}})}
 const reset=l=>{const p=l.land,t=l.pt;Object.assign(l,mkLot(),{land:p,pt:t})};
-function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)}
+function toast(t){}function note(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)}
 const pwrSrc=j=>{const l=lots[j];if(l&&l.st==="merged"&&l.par!=null&&l.par!==j)return pwrSrc(l.par);if(!l||!l.hs||!done(l))return false;return l.hs==="gas"||l.hs==="spaceport"||S[l.hs].cat==="h"&&l.reno.includes("roof")};
 function powered(i){if(W().k!=="future")return true;if(readyOf("solar"))return true;const l=lots[i];if(l&&l.st==="merged"&&l.par!=null)i=l.par;return pwrSrc(i)||adj(i).some(pwrSrc)||(lots[i]&&lots[i].hs&&S[lots[i].hs].span?adj(i+1).some(pwrSrc):false)}
 const pwrMul=i=>W().k!=="future"?1:ev.k==="storm"?0:powered(i)?1:ev.k==="blackout"?0:.75;
@@ -1176,7 +1288,7 @@ function levelSplash(){const np=t=>t.replace(/ \(\d+\/\d+\)/g,""),wn=worldOf(lv)
   $("lshd").innerHTML=signH("LEVEL "+lv,W().ic+" World "+wn+" · "+W().n,6)+'<div class="lsrib"><span class="lswi">'+W().ic+'</span><span><small>World '+wn+' of 10</small><b>'+W().n+'</b></span><span class="lsbest">'+((best&&best[lv])?"Best "+"★".repeat(best[lv])+"☆".repeat(3-best[lv]):"New level")+'</span></div>';
   $("lsm").innerHTML='<div class="rwsec">🏁 To clear the level</div>'+g+'<div class="rwsec">⭐ Extra stars & rules</div>'+x;
   paused=true;$("scene").classList.add("pz");$("ls").style.display="flex";sb.scrollTop=0}
-$("lsgo").onclick=()=>{$("ls").style.display="none";paused=false;$("scene").classList.remove("pz");last=performance.now();if(lv===4)toast("🏘️ New row of lots unlocked!")};
+$("lsgo").onclick=()=>{$("ls").style.display="none";paused=false;$("scene").classList.remove("pz");last=performance.now();if(lv===4)note("🏘️ New row of lots unlocked!")};
 function maybeWorldIntro(){const w=worldOf(lv),d=WORLDS[w],key=w+(d.ready?"r":"");if(!w||meta.ws[key])return false;meta.ws[key]=1;saveMeta();
   $("wi").querySelector(".box").style.setProperty("--wc",WCOL[d.k]||"#4caf50");$("wit").innerHTML=signH("WORLD "+(w+1),"New world unlocked",6);$("wid").innerHTML='<div class="wihero"><span class="wiic">'+d.ic+'</span><b>'+d.n+'</b><small>Levels '+(w*10+1)+'–'+(w*10+10)+'</small><p>'+d.d+'</p></div>';
   $("wim").innerHTML='<div class="rwsec">✨ What’s new here</div>'+(w===1?["✈️ Your Suburbs airport is open. You just flew in to start flipping somewhere new!"]:[]).concat(d.m||["🎨 New scenery for this world","🏠 New homes and rules to master"]).map(x=>{const m=x.match(/^(\S+)\s+(.*)$/);return gCard(m?m[1]:"✨",m?m[2]:x,"k-new","")}).join("");
@@ -1229,11 +1341,11 @@ function mergeModes(){try{if(store.get("lot_flip_progress_v2")!==null||store.get
   const b=B("timed"),br=B("relaxed");for(const k in br)b[k]=Math.max(b[k]||0,br[k]);store.set("lot_flip_best_v2",JSON.stringify(b));
   const sv=store.get("lot_flip_save_v2_"+far)||store.get("lot_flip_save_v2_"+oth);if(sv){const d=JSON.parse(sv);d.mode="relaxed";d.total=0;d.timeVal=0;store.set("lot_flip_save_v3",JSON.stringify(d))}}catch(e){}}
 
-let snd=store.get("lot_flip_snd")!=="0",vib=store.get("lot_flip_vib")!=="0",AC=null;
+let snd=store.get("lot_flip_snd")!=="0",AC=null;
 function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
 function tone(f,d,ty,v,dl,f2){if(!snd)return;try{const c=ctx(),t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}catch(e){}}
 function noise(d,v){if(!snd)return;try{const c=ctx(),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),g=c.createGain();g.gain.value=v||.1;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}catch(e){}}
-function buzz(ms){if(!vib)return;const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H){try{H.impact({style:ms>=50?"HEAVY":ms>=25?"MEDIUM":"LIGHT"})}catch(e){}return}if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+function buzz(ms){if(!snd)return;const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H){try{H.impact({style:ms>=50?"HEAVY":ms>=25?"MEDIUM":"LIGHT"})}catch(e){}return}if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 const sfx={
  tap(){tone(520,.06,"triangle",.05)},
  coin(){tone(880,.09,"square",.04);tone(1320,.12,"square",.04,.07)},
@@ -1335,7 +1447,7 @@ function evMul(i){const l=lots[i];if(!ev.k||!l||!l.hs||l.st==="merged")return 1;
  let f=null;if(l.st==="rented"&&S[l.hs].cat!=="i")f=()=>rentOf(i);else if(l.st==="ready"&&S[l.hs].rev)f=()=>bizRev(i);else if(l.st==="listed")f=()=>offerEvF()*(val(i)||1);
  if(!f)return 1;const k=ev.k,a=f();ev.k=null;let b;try{b=f()}finally{ev.k=k}return b>0?a/b:a>0?2:a===0&&b===0?1:0}
 function syncOffers(){const ef=offerEvF();lots.forEach((l,i)=>{const o=l.offer;if(!o)return;if(o.ef==null)o.ef=1;if(o.ef!==ef){o.price=Math.round(o.price*ef/o.ef);o.ef=ef;if(sel===i&&typeof sheet==="function")sheet(i)}})}
-function spawnOffer(i){const l=lots[i],t=7+Math.random()*3+upT("buyer"),ef=offerEvF(),f=ef*(readyOf("airport")?1.1:1)*(readyOf("depot")?1.1:1)*(adj(i).some(n=>lots[n]&&lots[n].hs==="realestate"&&lots[n].st==="ready")?1.08:1);l.offer={price:Math.round(val(i)*(.88+Math.random()*.42)*f),ttl:t,max:t,ef};startBuyerArrival(i);sfx.offer();buzz(30);toast("💰 Lot "+(i+1)+" offer: "+fmt(l.offer.price)+"."+(objective&&objective.t==="flip"&&objective.min&&!objective.done?(l.offer.price>=objective.min?" ✅ Counts for the goal.":" Below the "+fmt(objective.min)+" goal price."):" A buyer is pulling in to look at the house."));draw()}
+function spawnOffer(i){const l=lots[i],t=7+Math.random()*3+upT("buyer"),ef=offerEvF(),f=ef*(readyOf("airport")?1.1:1)*(readyOf("depot")?1.1:1)*(adj(i).some(n=>lots[n]&&lots[n].hs==="realestate"&&lots[n].st==="ready")?1.08:1);l.offer={price:Math.round(val(i)*(.88+Math.random()*.42)*f),ttl:t,max:t,ef};startBuyerArrival(i);sfx.offer();buzz(30);note("💰 Lot "+(i+1)+" offer: "+fmt(l.offer.price)+"."+(objective&&objective.t==="flip"&&objective.min&&!objective.done?(l.offer.price>=objective.min?" ✅ Counts for the goal.":" Below the "+fmt(objective.min)+" goal price."):" A buyer is pulling in to look at the house."));draw()}
 function resolveOffer(i,acc){
   const l=lots[i];if(!l.offer)return;const p=l.offer.price;sendBuyerAway(i);l.offer=null;
   if(acc&&run){money+=p;meta.st.flips++;meta.st.big=Math.max(meta.st.big,p);if(objective&&objective.t==="flip"&&(!objective.min||p>=objective.min))objective.c++;[objective,bonus].forEach(o=>{if(o&&o.t==="flipk"&&l.hs===o.k)o.c++});if(bonus&&bonus.t==="sale")bonus.c=Math.max(bonus.c,p);checkAch();l.st="sold";l.sp=p;l.soldT=1.6;fx(i,"sold");pop(i,"+"+fmt(p),1);flash();if(tutOn){tutOn=false;store.set("lot_flip_tut","1");setTimeout(()=>toast("🎓 Tutorial done! Chase the ⭐ tags for 3 stars."),2500)}toast("Sold Lot "+(i+1)+" for "+fmt(p)+"!"+(objective&&objective.t==="flip"&&objective.min&&!objective.done&&p<objective.min?" Under "+fmt(objective.min)+", so it doesn't count for the goal.":""))}
@@ -1352,8 +1464,8 @@ function tick(now){
   if(run&&!paused){
     elapsed+=dt;if(mode==="timed")timeVal-=dt;asv-=dt;if(asv<=0){asv=5;autosave()}
     syncOffers();
-    if(ev.k){ev.t-=dt;if(ev.k==="storm"&&!ev.hit&&ev.t<=5){ev.hit=true;strike()}if(ev.k==="rocks"&&!ev.hit&&ev.t<=12.5){ev.hit=true;rockslide()}if(ev.k==="volcano"&&!ev.hit&&ev.t<=10){ev.hit=true;ashfall()}if(ev.k==="cruisein"&&ev.t<=0){ev.k="cruise";ev.t=18;toast(evText("cruise"));sfx.coin&&sfx.coin();fxLayers()}if(ev.k==="fireworks"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=1.1;sceneBurst()}}if(ev.k==="party"||ev.k==="market"||ev.k==="parade"||ev.k==="game"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=.7;festFx()}}if(ev.t<=0){toast(ev.k==="storm"?(W().k==="mountain"?"☀️ The blizzard has cleared.":W().k==="desert"?"☀️ The sandstorm has passed.":W().k==="lake"?"🌤️ The floodwater is going down.":W().k==="future"?"💡 The solar storm has passed. Power restored.":W().k==="tropical"?"🌤️ The cyclone has passed.":"☀️ The storm has passed."):ev.k==="snow"?"🌤️ Snow season is over.":ev.k==="rocks"?"🪨 The rockslide has settled.":ev.k==="peak"?"Peak season is over.":ev.k==="heat"?"🌤️ The heat wave has broken.":ev.k==="summer"?"Summer weekend is over.":ev.k==="expo"?"🎪 The Tech Expo has closed.":ev.k==="launch"?"🛰️ Successful launch! A new rocket is on the pad.":ev.k==="blackout"?"💡 Power is back on.":ev.k==="cruise"?"🛳️ The cruise ship has sailed.":ev.k==="luau"?"🌺 The luau is over.":ev.k==="volcano"?"🌋 The volcano has calmed down.":ev.k==="heritage"?"🎭 The Heritage Festival has wrapped up.":ev.k==="tours"?"The walking tours are done.":ev.k==="inspect"?"🔍 The inspector has left.":ev.k==="fishing"?"🏆 The fishing tournament is over.":ev.k==="mosquito"?"The mosquitoes are gone!":ev.k==="roadtrip"?"Road trip season is over.":ev.k==="offseason"?"🎟️ The tourists are back!":ev.k==="expansion"?"🚧 Park expansion complete.":ev.k==="fireworks"?"🎆 What a show!":"Market is back to normal.");ev.k=null;fxLayers()}}
-    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;toast(evText(ev.k));fxLayers();if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<4;q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();buzz(20);showTip("storm","Storms can damage rented houses, cutting their rent in half. Tap a glowing red house to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
+    if(ev.k){ev.t-=dt;if(ev.k==="storm"&&!ev.hit&&ev.t<=5){ev.hit=true;strike()}if(ev.k==="rocks"&&!ev.hit&&ev.t<=12.5){ev.hit=true;rockslide()}if(ev.k==="volcano"&&!ev.hit&&ev.t<=10){ev.hit=true;ashfall()}if(ev.k==="cruisein"&&ev.t<=0){ev.k="cruise";ev.t=18;note(evText("cruise"));sfx.coin&&sfx.coin();fxLayers()}if(ev.k==="fireworks"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=1.1;sceneBurst()}}if(ev.k==="party"||ev.k==="market"||ev.k==="parade"||ev.k==="game"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=.7;festFx()}}if(ev.t<=0){note(ev.k==="storm"?(W().k==="mountain"?"☀️ The blizzard has cleared.":W().k==="desert"?"☀️ The sandstorm has passed.":W().k==="lake"?"🌤️ The floodwater is going down.":W().k==="future"?"💡 The solar storm has passed. Power restored.":W().k==="tropical"?"🌤️ The cyclone has passed.":"☀️ The storm has passed."):ev.k==="snow"?"🌤️ Snow season is over.":ev.k==="rocks"?"🪨 The rockslide has settled.":ev.k==="peak"?"Peak season is over.":ev.k==="heat"?"🌤️ The heat wave has broken.":ev.k==="summer"?"Summer weekend is over.":ev.k==="expo"?"🎪 The Tech Expo has closed.":ev.k==="launch"?"🛰️ Successful launch! A new rocket is on the pad.":ev.k==="blackout"?"💡 Power is back on.":ev.k==="cruise"?"🛳️ The cruise ship has sailed.":ev.k==="luau"?"🌺 The luau is over.":ev.k==="volcano"?"🌋 The volcano has calmed down.":ev.k==="heritage"?"🎭 The Heritage Festival has wrapped up.":ev.k==="tours"?"The walking tours are done.":ev.k==="inspect"?"🔍 The inspector has left.":ev.k==="fishing"?"🏆 The fishing tournament is over.":ev.k==="mosquito"?"The mosquitoes are gone!":ev.k==="roadtrip"?"Road trip season is over.":ev.k==="offseason"?"🎟️ The tourists are back!":ev.k==="expansion"?"🚧 Park expansion complete.":ev.k==="fireworks"?"🎆 What a show!":"Market is back to normal.");ev.k=null;fxLayers()}}
+    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;note(evText(ev.k));fxLayers();if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<4;q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();buzz(20);showTip("storm","Storms can damage rented houses, cutting their rent in half. Tap a glowing red house to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
     updateTraffic(dt);ambient(dt);
     lots.forEach((l,i)=>{
       {const tr=traffic[i];if(tr&&tr.kind==="parked"&&!tr.truck&&tr.leaveIn==null){
@@ -1405,17 +1517,17 @@ function tick(now){
         if(l.marketWait==null)l.marketWait=18+Math.random()*32;
         l.marketWait-=dt;
         if(l.marketWait<=0){
-          if(Math.random()<.38){l.st="off_market";l.marketWait=14+Math.random()*22;if(sel===i)closeSheet();toast("🏷️ Lot "+(i+1)+" was taken off the market!");}
+          if(Math.random()<.38){l.st="off_market";l.marketWait=14+Math.random()*22;if(sel===i)closeSheet();}
           else l.marketWait=18+Math.random()*32;
         }
       }else if(l.st==="off_market"){
         l.marketWait-=dt;
-        if(l.marketWait<=0){l.st="empty";l.marketWait=22+Math.random()*38;toast("🏷️ Lot "+(i+1)+" is back on the market!");}
+        if(l.marketWait<=0){l.st="empty";l.marketWait=22+Math.random()*38;void 0;}
       }
       l.pt-=dt;if(l.pt<=0){l.pt=5+Math.random()*3;const lm=landMul();l.land=Math.round(Math.min(240*lm,Math.max(90*lm,l.land+(Math.random()-.5)*40*lm)))}
       if(l.st==="ai_owned"){{const tr=traffic[i],home=l.hs&&S[l.hs]&&S[l.hs].cat==="h"&&!S[l.hs].tall;if(tr&&tr.kind==="parked"){l.aiHold=0;l.aiP0=(l.aiP0||0)+dt}else{l.aiP0=0;l.aiHold=(l.aiHold||0)+dt}
         // The neighbor has to pull in and stay a while before the house goes up for sale
-        if(home&&l.aiP0<5&&l.aiHold<25)l.aiW=Math.max(l.aiW,dt+.05)}l.aiW-=dt;if(l.aiW<=0){l.aiP0=0;l.aiHold=0;l.st="ai_for_sale";startTraffic(i,"leave");l.disc=false;if(l.sp){l.disc=Math.random()<.08;l.aiP=Math.round(l.sp*(l.disc?.8+Math.random()*.2:1+Math.random()*.25))}else l.aiP=Math.round(val(i)*(.85+Math.random()*.3));l.aiT=12+Math.random()*8;l.wait=2;toast("🏠 Lot "+(i+1)+" ("+S[l.hs].n+") is for sale: "+fmt(l.aiP))}}
+        if(home&&l.aiP0<5&&l.aiHold<25)l.aiW=Math.max(l.aiW,dt+.05)}l.aiW-=dt;if(l.aiW<=0){l.aiP0=0;l.aiHold=0;l.st="ai_for_sale";startTraffic(i,"leave");l.disc=false;if(l.sp){l.disc=Math.random()<.08;l.aiP=Math.round(l.sp*(l.disc?.8+Math.random()*.2:1+Math.random()*.25))}else l.aiP=Math.round(val(i)*(.85+Math.random()*.3));l.aiT=12+Math.random()*8;l.wait=2;note("🏠 Lot "+(i+1)+" ("+S[l.hs].n+") is for sale: "+fmt(l.aiP))}}
       else if(l.st==="ai_for_sale"){l.aiT-=dt;l.wait-=dt;
         if(l.wait<=0){l.wait=2+Math.random()*2;l.aiP=Math.round(Math.max(100,l.sp?l.sp*(l.disc?.8:1):0,l.aiP+(Math.random()-.48)*35));if(sel===i)sheet(i)}
         if(l.aiT<=0){l.st="ai_owned";l.aiW=10+Math.random()*12;if(sel===i)closeSheet()}}
@@ -1425,11 +1537,11 @@ function tick(now){
       else if(l.st==="reno_working"){l.rp+=dt/l.rd;if(l.rp>=1){l.reno.push(l.pend);if(l.pend==="paint")l.paint=PAINT[Math.floor(Math.random()*PAINT.length)];toast(R[l.pend].n+" done on Lot "+(i+1)+"!");l.pend=null;l.rp=0;l.st="rented";l.rent=rentOf(i);l.rt=3;fx(i,"done")}}
       else if(l.st==="listed"){
         if(!l.offer){l.wait-=dt*(readyOf("realestate")?1.5:1)*(ev.k==="rushhr"?.6:1);if(l.wait<=0)spawnOffer(i)}
-        else{{const tr=traffic[i];if(tr&&tr.kind!=="parked"&&(l.offer.drive=(l.offer.drive||0)+dt)<14){/* offer clock starts once the buyer has parked */}else l.offer.ttl-=dt}if(l.offer.ttl<=0){sendBuyerAway(i);l.offer=null;l.wait=2+Math.random()*3;toast("Offer on Lot "+(i+1)+" expired. The buyer is heading back to the street.");if(sel===i)sheet(i)}}}
+        else{{const tr=traffic[i];if(tr&&tr.kind!=="parked"&&(l.offer.drive=(l.offer.drive||0)+dt)<14){/* offer clock starts once the buyer has parked */}else l.offer.ttl-=dt}if(l.offer.ttl<=0){sendBuyerAway(i);l.offer=null;l.wait=2+Math.random()*3;note("Offer on Lot "+(i+1)+" expired. The buyer is heading back to the street.");if(sel===i)sheet(i)}}}
       else if(l.st==="demo"){const tr=traffic[i];if(tr&&!tr.truck&&(l.dw=(l.dw||0)+dt)<12){/* let any car at the lot (resident, visitor or buyer) drive away before the demo truck arrives */tr.noSecond=true;tr.queuedBuyer=false;if(tr.kind==="parked")beginTrafficDeparture(i,tr,trafficGeometry(i));else if(tr.kind==="arrive")tr.leaveAfterArrival=true}else if(!tr||!tr.truck)startDemoTruck(i);else if(tr.kind==="parked"){l.dp+=dt/l.dd;if(l.dp>=1){beginTrafficDeparture(i,tr,trafficGeometry(i));[objective,bonus].forEach(o=>{if(o&&o.t==="remodel"&&l.hs===o.from)o.d=(o.d||0)+1});unmerge(i);reset(l);l.st="owned";fx(i,"done");toast("Demolition finished on Lot "+(i+1)+". You still own the lot.")}}}
       else if(l.st==="sold"){l.soldT-=dt;if(l.soldT<=0){l.st="ai_owned";l.aiW=5+Math.random()*8;l.rt=0}}
     });
-    if(bonus&&!bonus.done){if(bonus.t==="build")bonus.c=lots.filter(l=>l.hs===bonus.k&&["rented","listed","ready"].includes(l.st)).length;else if(bonus.t!=="sale")updObjective(bonus);if(bonus.t==="build"||bonus.t==="sale"?bonus.c>=bonus.n:bonus.done){bonus.done=true;bonus.at=elapsed;money+=bonus.r;flash();sfx.coin();toast("⭐ Bonus complete! +"+fmt(bonus.r))}}
+    if(bonus&&!bonus.done){if(bonus.t==="build")bonus.c=lots.filter(l=>l.hs===bonus.k&&["rented","listed","ready"].includes(l.st)).length;else if(bonus.t!=="sale")updObjective(bonus);if(bonus.t==="build"||bonus.t==="sale"?bonus.c>=bonus.n:bonus.done){bonus.done=true;bonus.at=elapsed;money+=bonus.r;flash();sfx.coin();note("⭐ Bonus complete! +"+fmt(bonus.r))}}
     updObjective();
     if(race&&lvDone){if(bonus&&bonus.done)raceEnd(true);else if(elapsed>parT())raceEnd(false)}
     if(!lvDone&&money>=goal&&objective&&objective.done)celebrate();else if(!lvDone&&mode==="timed"&&timeVal<=0){run=false;meta.tm.s=0;saveMeta();endGame(false)}
@@ -4913,11 +5025,12 @@ const EVS={boom:"📈",crash:"📉",rent:"💸",storm:"⛈️",party:"🎉",mark
 const gi=(ok,bad,t)=>'<span class="gi'+(ok?" ok":bad?" bad":"")+'">'+t+'</span>';
 function chips(){if(!bonus)return"";
   const par=parT(),left=Math.ceil(par-elapsed),pm=elapsed>par,pc=Math.min(100,Math.round(money/goal*100)),od=!!(objective&&objective.done),dm=lots.filter(l=>l.dmg&&l.st==="rented").length;
-  const ck=(ok,t)=>gi(ok,0,t+(ok?" ✅":""));let h=ck(money>=goal,money>=goal?"💰":"💰"+pc+"%")+ck(od,objShort().replace(/✔$/,""))+ck(!!bonus.done,bonShort().replace(/✔$/,""))+gi(0,pm,"⏱"+(pm?"✘":left+"s")).replace('class="gi',race?'class="gi racing':'class="gi')+'<span class="sp"></span>';
-  if(twist)h+='<span class="al">'+twist.ic+'</span>';
-  if(dm)h+='<span class="al red">🔧'+dm+'</span>';
-  if(ev.k)h+='<span class="al">'+(ev.k==="storm"&&W().k==="beach"?"🌀":ev.k==="storm"&&W().k==="mountain"?"🌨️":ev.k==="storm"&&W().k==="desert"?"🌪️":ev.k==="storm"&&W().k==="future"?"🌞":ev.k==="storm"&&W().k==="tropical"?"🌀":ev.k==="storm"&&W().k==="lake"?"🌊":festHost[ev.k]&&festW(ev.k)?festW(ev.k).ic:EVS[ev.k])+Math.ceil(ev.t)+'s</span>';
-  h+='<span class="gtog" aria-label="'+(goalsOpen?'Hide goals':'Show goals')+'">'+(goalsOpen?'▴':'▾')+'</span>';
+  const tg=(x,g)=>x.replace('<span','<span data-g="'+g+'"'),ck=(ok,t,g)=>tg(gi(ok,0,t+(ok?" ✅":"")),g);let h=ck(money>=goal,money>=goal?"💰":"💰"+pc+"%","m")+ck(od,objShort().replace(/✔$/,""),"o")+ck(!!bonus.done,bonShort().replace(/✔$/,""),"b")+tg(gi(0,pm,"⏱"+(pm?"✘":left+"s")),"t").replace('class="gi',race?'class="gi racing':'class="gi')+'<span class="sp"></span>';
+  if(twist)h+='<span class="al" data-g="tw">'+twist.ic+'</span>';
+  if(dm)h+='<span class="al red" data-g="dm">🔧'+dm+'</span>';
+  if(ev.k)h+='<span class="al" data-g="ev">'+(ev.k==="storm"&&W().k==="beach"?"🌀":ev.k==="storm"&&W().k==="mountain"?"🌨️":ev.k==="storm"&&W().k==="desert"?"🌪️":ev.k==="storm"&&W().k==="future"?"🌞":ev.k==="storm"&&W().k==="tropical"?"🌀":ev.k==="storm"&&W().k==="lake"?"🌊":festHost[ev.k]&&festW(ev.k)?festW(ev.k).ic:EVS[ev.k])+Math.ceil(ev.t)+'s</span>';
+  h+='<span class="gtog" data-g="all" aria-label="'+(goalSel==="all"?'Hide goals':'Show all goals')+'">'+(goalSel==="all"?'▴':'▾')+'</span>';
+  if(goalSel)h=h.replace('data-g="'+goalSel+'"','data-g="'+goalSel+'" data-on="1"');
   return h}
 // Shrink a lot label until it fits: names to at most two lines with no word sticking out, status pills to one line inside the lot.
 // Shrinks sign lettering that would run to the edge of its board, measured with the device's own font,
@@ -4993,7 +5106,7 @@ function fitLbl(box,e){if(!box||!box.firstChild||!box.offsetParent)return;const 
     if(nmE.scrollWidth>nmE.clientWidth+.5)nmE.style.overflowWrap="anywhere"}}
 function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classList.toggle("flood",ev.k==="storm")}const so=$("stm");if(so){so.classList.toggle("on",(ev.k==="storm"||ev.k==="volcano")&&run);so.classList.toggle("ashy",ev.k==="volcano");so.classList.toggle("snowy",W().k==="mountain");so.classList.toggle("dusty",W().k==="desert");so.classList.toggle("windy",W().k==="tropical");so.classList.toggle("hur",W().k==="beach"&&ev.k==="storm"&&run);so.classList.toggle("typ",W().k==="tropical"&&ev.k==="storm"&&run);so.classList.toggle("solar",W().k==="future")}{const sc0=$("scene");if(sc0){sc0.classList.toggle("launching",ev.k==="launch");sc0.classList.toggle("blackout",ev.k==="blackout"||ev.k==="storm"&&W().k==="future")}}{const tp=document.querySelector("#scene .trp");if(tp){const sh=tp.querySelector(".ship");if(sh){if((ev.k==="cruise"||ev.k==="cruisein")&&!sh.classList.contains("in")){sh.classList.remove("out");void sh.offsetWidth;sh.classList.add("in")}else if(ev.k!=="cruise"&&ev.k!=="cruisein"&&sh.classList.contains("in")){sh.classList.remove("in");sh.classList.add("out");clearTimeout(sh._t);sh._t=setTimeout(()=>sh.classList.remove("out"),14200)}}tp.classList.toggle("cruise",ev.k==="cruise");tp.classList.toggle("erupt",ev.k==="volcano")}}
   $("money").textContent=fmt(money);$("goal").textContent=fmt(goal);
-  $("time").textContent=Math.max(0,Math.ceil(mode==="timed"?timeVal:elapsed))+"s";{const lh="<b>"+W().ic+" Lv "+lv+"</b><small>⭐"+(meta?meta.stars:0)+(meta&&meta.pr?" · P"+meta.pr:"")+"</small>";if($("lvl")._h!==lh){$("lvl")._h=lh;$("lvl").innerHTML=lh}}
+  $("time").textContent=Math.max(0,Math.ceil(mode==="timed"?timeVal:elapsed))+"s";{const lh="<b>"+W().ic+" Lv "+lv+"</b><small>⭐"+(meta?meta.stars:0)+(meta&&meta.pr?" · P"+meta.pr:"")+"</small>";if($("lvl")._h!==lh){$("lvl")._h=lh;$("lvl").innerHTML=lh}}{const wt=W().ic+" World "+(worldOf(lv)+1)+" · "+W().n;if($("wtag")._t!==wt){$("wtag")._t=wt;$("wtag").textContent=wt}}
   $("bld").textContent=(builders-busy())+"/"+builders;
   $("rent").textContent="$"+lots.reduce((a,l,i)=>a+(l.st==="rented"?rentOf(i)/3:0)+(l.hs&&S[l.hs].rev&&l.st==="ready"?S[l.hs].rev/3:0),0).toFixed(1)+"/s";
   const pc=Math.min(100,Math.round(money/goal*100));$("gbar").style.width=pc+"%";$("pct").textContent=pc+"%";
@@ -5093,13 +5206,7 @@ function devUI(){let b=$("devb");if(!DEV){if(b)b.remove();return}if(b)return;b=d
   b.onclick=()=>{if(run&&!paused){money+=5000;toast("🛠 +$5,000");draw()}else if(meta){meta.stars+=100;saveMeta();menuRw();toast("🛠 +100 ⭐")}};document.body.appendChild(b)}
 {let tc=0,tt0=0;$("ttl").addEventListener("click",()=>{const t=Date.now();tc=t-tt0<800?tc+1:1;tt0=t;if(tc>=7&&DEV){tc=0;DEV=false;try{localStorage.removeItem("lot_flip_dev")}catch(e){}devUI();updMenu();toast("Dev mode OFF")}})}
 devUI();
-function canVib(){return!!((window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||navigator.vibrate)}
-function avUI(){const se=$("snd");if(se){se.textContent=snd?"🔊":"🔇";se.setAttribute("aria-label",snd?"Sound on":"Sound off")}
-  ["msnd","psnd"].forEach(id=>{const e=$(id);if(e){e.textContent=(snd?"🔊 Sound: On":"🔇 Sound: Off");e.classList.toggle("on",snd)}});
-  ["mvib","pvib"].forEach(id=>{const e=$(id);if(e){e.style.display=canVib()?"":"none";e.textContent=(vib?"📳 Vibration: On":"📴 Vibration: Off");e.classList.toggle("on",vib)}})}
-function setSnd(v){snd=v;store.set("lot_flip_snd",snd?"1":"0");avUI();if(snd)sfx.tap()}
-function setVib(v){vib=v;store.set("lot_flip_vib",vib?"1":"0");avUI();if(vib)buzz(30)}
-$("snd").onclick=()=>setSnd(!snd);["msnd","psnd"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSnd(!snd)});["mvib","pvib"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setVib(!vib)});avUI();
+$("snd").textContent=snd?"🔊":"🔇";$("snd").onclick=()=>{snd=!snd;store.set("lot_flip_snd",snd?"1":"0");$("snd").textContent=snd?"🔊":"🔇";if(snd)sfx.tap()};
 
 /* ===== Rewards: permanent stars, upgrades, achievements, chests, daily streak, hard mode ===== */
 const TW={recession:{k:"recession",n:"Recession",ic:"📉",d:"Rents −40%"},rush:{k:"rush",n:"Rush Job",ic:"⚡",d:"Builds 1.5× faster, goal +30%"},squeeze:{k:"squeeze",n:"Tight Budget",ic:"💸",d:"Minimum starting cash"},storm:{k:"storm",n:"Storm Season",ic:"⛈️",d:"Frequent storms damage houses"}};
@@ -5437,14 +5544,16 @@ function powerHelp(i,quiet){const l=lots[i],sp=powerSpots(i),hs=[...new Set(adj(
 function showTip(id,t){if(!meta||meta.tips[id])return;meta.tips[id]=1;saveMeta();const e=$("tip");e.style.textAlign="center";e.style.whiteSpace="normal";e.textContent="💡 "+t+" (tap to dismiss)";e.style.display="block";e.onclick=()=>{e.style.display="none"};clearTimeout(tipT);tipT=setTimeout(()=>{e.style.display="none"},10000)}
 $("bpr").onclick=()=>{if(meta.pr>=10)return;if(!prc){prc=true;$("bpr").textContent="⚠️ Resets your levels. Tap again";return}prc=false;meta.pr++;meta.stars+=10;meta.ws={};meta.paid={};saveMeta();store.set(PKEY,JSON.stringify({lv:1,mode}));store.del(KEY);best={};store.set(BKEY,"{}");toast("🌟 Prestige Rank "+meta.pr+"/10! Goals +7%, cash −4% and time −2% per rank. Level stars pay again, except the star for just clearing.");sfx.win();updMenu()};
 function goalLines(){const par=parT(),left=Math.max(0,Math.ceil(par-elapsed));
- const ck=ok=>ok?" ✅":"",t=[W().ic+" World "+(worldOf(lv)+1)+": "+W().n,"💰 Reach "+fmt(goal)+" (now "+fmt(money)+")"+ck(money>=goal),"🏗️ "+objLong()+ck(objective.done),bonLong()+ck(bonus.done),"⏱ Finish within "+par+"s for a star ("+(elapsed>par?"missed":left+"s left")+")"+(elapsed>par?" ❌":ck(lvDone))];
+ const ck=ok=>ok?" ✅":"",t=["💰 Reach "+fmt(goal)+" (now "+fmt(money)+")"+ck(money>=goal),"🏗️ "+objLong()+ck(objective.done),bonLong()+ck(bonus.done),"⏱ Finish within "+par+"s for a star ("+(elapsed>par?"missed":left+"s left")+")"+(elapsed>par?" ❌":ck(lvDone))];
  if(W().sea)t.push("🌊 Top-row homes are beachfront: +25% value");
  if(twist)t.push(twist.ic+" "+twist.n+": "+twist.d);if(ev.k)t.push(evText(ev.k));
  return t}
 // Goals panel: open by default, tap the goal row (or its ▴/▾ button) to collapse; choice is remembered.
-function renderGoals(){const e=$("goals");if(!e)return;const on=!!(bonus&&goalsOpen);e.classList.toggle("on",on);if(!on)return;const tx=goalLines().join("\n");if(e._t!==tx){e._t=tx;e.textContent=tx}}
-function goalCard(){if(!bonus)return;goalsOpen=!goalsOpen;store.set("lot_flip_goals",goalsOpen?"1":"0");$("bonus").innerHTML=chips();renderGoals()}
-$("bonus").onclick=goalCard;$("goals").onclick=goalCard;
+function goalText(g){const L=goalLines();if(g==="all")return L.join("\n");if(g==="m")return L[0];if(g==="o")return L[1];if(g==="b")return L[2];if(g==="t")return L[3];if(g==="tw")return twist?twist.ic+" "+twist.n+": "+twist.d:"";if(g==="ev")return ev.k?evText(ev.k):"";if(g==="dm"){const n=lots.filter(l=>l.dmg&&l.st==="rented").length;return n?"🔧 "+n+(n>1?" homes have storm damage and earn":" home has storm damage and earns")+" half rent. Tap a damaged home to repair it.":""}return ""}
+function renderGoals(){const e=$("goals");if(!e)return;let tx=bonus&&goalSel?goalText(goalSel):"";if(!tx&&goalSel&&goalSel!=="all"){goalSel=null;goalsOpen=false}const on=!!tx;e.classList.toggle("on",on);if(!on)return;if(e._t!==tx){e._t=tx;e.textContent=tx}}
+function goalCard(e){if(!bonus)return;const c=e&&e.target&&e.target.closest?e.target.closest("[data-g]"):null;const g=c?c.getAttribute("data-g"):(goalSel?goalSel:"all");goalSel=goalSel===g?null:g;goalsOpen=!!goalSel;$("bonus").innerHTML=chips();renderGoals()}
+function goalClose(){goalSel=null;goalsOpen=false;$("bonus").innerHTML=chips();renderGoals()}
+$("bonus").onclick=goalCard;$("goals").onclick=goalClose;
 $("pzc").onclick=()=>togglePause();$("lvc").onclick=()=>$("lback").onclick();$("rwc").onclick=()=>$("rwx").onclick();
 const an=n=>(/^[AEIOU]/.test(n)?"an ":"a ")+n,pl=(n,c)=>c>1?(/(ch|s|x)$/.test(n)?n+"es":n+"s"):n;
 // Names that are already plural or read as a place ("Boat Rentals", "Gas & Snacks", "Dockside Fuel") take no "a" and count as "2 × Name".
@@ -5572,12 +5681,55 @@ function adShowRw(onEarn){const M=adPlug();if(!M||!adRw||adBusy)return toast("No
   M.addListener("onRewardedVideoAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showRewardVideoAd().then(()=>{got=true}).catch(()=>setTimeout(end,800))}
 // Between-levels ad: only after the player taps Next, never during play or Time Trials.
-function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.interFrom)return next();adN=(+store.get("lot_flip_adn")||0)+1;store.set("lot_flip_adn",String(adN));if(!adIn||adBusy||adN%ADMOB.interEvery)return next();
+function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.interFrom)return next();adN++;if(!adIn||adBusy||adN%ADMOB.interEvery)return next();
   adBusy=true;adIn=false;let fin=false,h=null;const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadIn();next()};
   M.addListener("interstitialAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showInterstitial().catch(()=>end())}
-function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";vib=store.get("lot_flip_vib")!=="0";avUI()},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
+function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";$("snd").textContent=snd?"🔊":"🔇"},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
+</script>
+<script>
+/* ===== Bubbly gameplay theme (sample): sky layer + icon bubbles. Touches no game logic. ===== */
+(function(){
+  try{
+    document.body.classList.add("bub");
+    var cloud='<svg viewBox="0 0 100 40" width="W"><path d="M18 36a12 12 0 0 1 3-23a16 16 0 0 1 30-7a14 14 0 0 1 27 9a10.5 10.5 0 0 1 2 21z" fill="#fff"/></svg>';
+    var sun=document.querySelector("#ov .msun");
+    var sky=document.createElement("div");sky.id="gsky";sky.setAttribute("aria-hidden","true");
+    sky.innerHTML=(sun?sun.outerHTML:"")
+      +'<div class="gcl" style="top:calc(env(safe-area-inset-top,0px) + 4%);animation-duration:70s;animation-delay:-20s">'+cloud.replace("W","110")+'</div>'
+      +'<div class="gcl" style="top:22%;animation-duration:95s;animation-delay:-60s">'+cloud.replace("W","70")+'</div>'
+      +'<div class="ghl"><svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 70V40Q50 8 110 30T230 24T340 18T400 30V70z" fill="#8bc670"/><path d="M0 70V52Q70 30 150 48T290 42T400 46V70z" fill="#76b65a"/></svg><i></i></div>';
+    document.body.insertBefore(sky,document.body.firstChild);
+
+    var EMO=/^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*/u;
+    /* HUD chips: put the leading emoji in a round colored bubble */
+    ["hire","tools"].forEach(function(id){
+      var b=document.getElementById(id);if(!b)return;
+      var t=b.firstChild;if(!t||t.nodeType!==3)return;
+      var m=t.nodeValue.match(EMO);if(!m)return;
+      var i=document.createElement("i");i.className="hci";i.textContent=m[1];
+      t.nodeValue=t.nodeValue.slice(m[0].length);b.insertBefore(i,t);
+    });
+    /* Sheet options: icon squircles and a color per action */
+    var COL={upgrade:"#ff9800",list:"#29b6f6",unlist:"#78909c",demo:"#e53935",repair:"#ffb300",accept:"#66bb6a",reject:"#e53935"};
+    function deco(root){
+      var opts=root.querySelectorAll(".opt:not([data-dc])");
+      for(var k=0;k<opts.length;k++){
+        var o=opts[k];o.setAttribute("data-dc","1");
+        var a=o.getAttribute("data-a")||"";if(COL[a])o.style.setProperty("--c",COL[a]);
+        if(o.classList.contains("ok")||o.classList.contains("no")||o.classList.contains("x"))continue;
+        var b=o.querySelector("b");if(!b)continue;
+        var t=b.firstChild;if(!t||t.nodeType!==3)continue;
+        var m=t.nodeValue.match(EMO);if(!m)continue;
+        var s=document.createElement("span");s.className="oi";s.textContent=m[1];
+        t.nodeValue=t.nodeValue.slice(m[0].length);o.insertBefore(s,o.firstChild);o.classList.add("hasi");
+      }
+    }
+    var sh=document.getElementById("sheet");
+    if(sh&&window.MutationObserver){new MutationObserver(function(){deco(sh)}).observe(sh,{childList:true,subtree:true});deco(sh)}
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
