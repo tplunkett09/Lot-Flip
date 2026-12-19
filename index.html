@@ -360,6 +360,12 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 #tip{display:none;background:rgba(41,182,246,.15);border:1px solid var(--blue);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;text-align:center}
 #bonus{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;justify-content:flex-start;overflow:hidden;min-height:24px;cursor:pointer}
 #bonus .sp{flex:1}
+#bonus .bvw{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:opacity .3s}
+#bonus .bvw::-webkit-scrollbar{display:none}
+#bonus .btrk{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;min-width:100%;width:max-content}
+#bonus .btrk>*{flex-shrink:0}
+#bonus .bgs{flex:none;display:flex}
+#bonus .bgs:empty{display:none}
 #bonus .gtog{flex:none;min-width:30px;height:24px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mut);margin-left:2px}
 #goals{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;line-height:1.45;white-space:pre-line;text-align:left;color:var(--text)}
 #goals.on{display:block}
@@ -5117,7 +5123,7 @@ function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classL
   $("rent").textContent="$"+lots.reduce((a,l,i)=>a+(l.st==="rented"?rentOf(i)/3:0)+(l.hs&&S[l.hs].rev&&l.st==="ready"?S[l.hs].rev/3:0),0).toFixed(1)+"/s";
   const pc=Math.min(100,Math.round(money/goal*100));$("gbar").style.width=pc+"%";$("pct").textContent=pc+"%";
 
-  $("tut").textContent=tutText();$("bonus").innerHTML=chips();renderGoals();liveSheet();$("evt").textContent="";
+  $("tut").textContent=tutText();setBonus();renderGoals();liveSheet();$("evt").textContent="";
   const cH=run&&money>=300&&builders<5,cT=run&&money>=250&&speed<2;
   $("hq").textContent=builders>=5?"MAX":"+$300";$("hire").classList.toggle("can",cH);$("hire").classList.toggle("off",builders>=5);
   $("spd").textContent=speed.toFixed(2).replace(/0$/,"")+"×";$("tq").textContent=speed>=2?"MAX":"$250";$("tools").classList.toggle("can",cT);$("tools").classList.toggle("off",speed>=2);
@@ -5578,9 +5584,30 @@ function goalLines(){const par=parT(),left=Math.max(0,Math.ceil(par-elapsed));
 // Goals panel: open by default, tap the goal row (or its ▴/▾ button) to collapse; choice is remembered.
 function goalText(g){const L=goalLines();if(g==="all")return L.join("\n");if(g==="m")return L[0];if(g==="o")return L[1];if(g==="b")return L[2];if(g==="t")return L[3];if(g==="tw")return twist?twist.ic+" "+twist.n+": "+twist.d:"";if(g==="ev")return ev.k?evText(ev.k):"";if(g==="dm"){const n=lots.filter(l=>l.dmg&&l.st==="rented").length;return n?"🔧 "+n+(n>1?" homes have storm damage and earn":" home has storm damage and earns")+" half rent. Tap a damaged home to repair it.":""}return ""}
 function renderGoals(){const e=$("goals");if(!e)return;let tx=bonus&&goalSel?goalText(goalSel):"";if(!tx&&goalSel&&goalSel!=="all"){goalSel=null;goalsOpen=false}const on=!!tx;e.classList.toggle("on",on);if(!on)return;if(e._t!==tx){e._t=tx;e.textContent=tx}}
-function goalCard(e){if(!bonus)return;const c=e&&e.target&&e.target.closest?e.target.closest("[data-g]"):null;const g=c?c.getAttribute("data-g"):(goalSel?goalSel:"all");goalSel=goalSel===g?null:g;goalsOpen=!!goalSel;$("bonus").innerHTML=chips();renderGoals()}
-function goalClose(){goalSel=null;goalsOpen=false;$("bonus").innerHTML=chips();renderGoals()}
-$("bonus").onclick=goalCard;$("goals").onclick=goalClose;
+/* Goals row: if the goals are wider than the screen, they slide slowly across on a loop
+   (pause, slide to the end, pause, fade back to the start). One tap stops it until the next level. */
+let bnH=null,bnStop=false,bnLv=null,bnPh=0,bnT=0,bnL=0,bnX=0;
+function setBonus(){const B=$("bonus");if(!B)return;const h=chips();
+  if(!B._v){B.innerHTML='<div class="bvw"><div class="btrk"></div></div><span class="bgs"></span>';B._v=B.querySelector(".bvw");B._t=B.querySelector(".btrk");B._g=B.querySelector(".bgs")}
+  if(bnLv!==lv){bnLv=lv;bnStop=false;bnPh=0;bnT=0;bnX=0;B._v.scrollLeft=0;B._v.style.opacity=""}
+  if(h===bnH)return;bnH=h;const i=h.lastIndexOf('<span class="gtog"');
+  B._t.innerHTML=i>=0?h.slice(0,i):h;B._g.innerHTML=i>=0?h.slice(i):""}
+function bnOver(){const v=$("bonus")&&$("bonus")._v;return!!v&&v.scrollWidth-v.clientWidth>2}
+function bonusTap(e){const inBtn=e&&e.target&&e.target.closest&&e.target.closest(".bgs");
+  if(!bnStop&&bnOver()){bnStop=true;const v=$("bonus")._v;v.style.opacity="";if(!inBtn)return}
+  goalCard(e)}
+function bnTick(ts){requestAnimationFrame(bnTick);const dt=Math.min(.05,bnL?(ts-bnL)/1000:0);bnL=ts;
+  const B=$("bonus"),v=B&&B._v;if(!v||bnStop||document.hidden||!v.offsetParent)return;
+  const max=v.scrollWidth-v.clientWidth;if(max<=2){if(v.scrollLeft)v.scrollLeft=0;bnPh=0;bnT=0;bnX=0;v.style.opacity="";return}
+  bnT+=dt;
+  if(bnPh===0){if(bnT>1.8){bnPh=1;bnT=0}}
+  else if(bnPh===1){bnX=Math.min(max,bnX+26*dt);v.scrollLeft=bnX;if(bnX>=max-.5){bnPh=2;bnT=0}}
+  else if(bnPh===2){if(bnT>1.5){bnPh=3;bnT=0;v.style.opacity="0"}}
+  else if(bnPh===3){if(bnT>.35){bnX=0;v.scrollLeft=0;v.style.opacity="";bnPh=0;bnT=0}}}
+requestAnimationFrame(bnTick);
+function goalCard(e){if(!bonus)return;const c=e&&e.target&&e.target.closest?e.target.closest("[data-g]"):null;const g=c?c.getAttribute("data-g"):(goalSel?goalSel:"all");goalSel=goalSel===g?null:g;goalsOpen=!!goalSel;setBonus();renderGoals()}
+function goalClose(){goalSel=null;goalsOpen=false;setBonus();renderGoals()}
+$("bonus").onclick=bonusTap;$("bonus").addEventListener("touchstart",e=>{if(!e.target.closest(".bgs"))bnStop=true},{passive:true});$("goals").onclick=goalClose;
 $("pzc").onclick=()=>togglePause();$("lvc").onclick=()=>$("lback").onclick();$("rwc").onclick=()=>$("rwx").onclick();
 const an=n=>(/^[AEIOU]/.test(n)?"an ":"a ")+n,pl=(n,c)=>c>1?(/(ch|s|x)$/.test(n)?n+"es":n+"s"):n;
 // Names that are already plural or read as a place ("Boat Rentals", "Gas & Snacks", "Dockside Fuel") take no "a" and count as "2 × Name".
