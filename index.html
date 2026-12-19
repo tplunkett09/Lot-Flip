@@ -175,7 +175,13 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:6px}
 .opt{min-height:48px;background:var(--hov);border:2px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:13px;padding:6px 8px;text-align:left;display:flex;flex-direction:column;gap:2px;justify-content:center}
 .opt b{color:var(--gold);font-size:13px}.opt small{color:var(--mut);font-size:11px}
-.opt.dim{opacity:.5}.opt.x{align-items:center;text-align:center;font-weight:700}
+.opt.dim{opacity:.5}
+.opt.dim,#buyok.dim{filter:grayscale(1) brightness(.85);opacity:.5}
+.opt.lit,#buyok.lit{animation:litup .9s ease-out}
+@keyframes litup{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,213,79,.95)}35%{transform:scale(1.05);box-shadow:0 0 0 6px rgba(255,213,79,.55)}100%{transform:none;box-shadow:0 0 0 14px rgba(255,213,79,0)}}
+.lot.cant>svg{filter:grayscale(.9) brightness(.82);transition:filter .35s}.lot>svg{transition:filter .35s}
+.lot.lit{animation:lotlit 1s ease-out}
+@keyframes lotlit{0%{box-shadow:0 0 0 0 rgba(255,213,79,.95)}40%{box-shadow:0 0 0 5px rgba(255,213,79,.7)}100%{box-shadow:0 0 0 12px rgba(255,213,79,0)}}.opt.x{align-items:center;text-align:center;font-weight:700}
 .opt.ok{background:rgba(76,175,80,.3);border-color:var(--acc);align-items:center;font-weight:800}
 .opt.no{background:rgba(229,57,53,.25);border-color:var(--warn);align-items:center;font-weight:800}
 .ob{background:rgba(41,182,246,.15);border:1px solid var(--blue);border-radius:8px;padding:8px;font-size:14px}
@@ -773,11 +779,62 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 .dday.now{background:linear-gradient(180deg,#ffe082,#ffa000);border-color:#fff3c4;color:#3e2723;animation:mbreath 1.4s ease-in-out infinite;box-shadow:0 0 12px rgba(255,179,0,.5)}.dday.now span{filter:none;opacity:1}
 .dday:last-child:not(.got):not(.now){border-style:dashed;border-color:rgba(255,202,40,.4)}
 .chgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.chest{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 4px;border-radius:10px;background:rgba(0,0,0,.2);border:1.5px solid rgba(255,255,255,.06)}
-.chest svg{width:34px;height:29px;filter:grayscale(.85) brightness(.7)}
+.chest{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;border-radius:12px;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.06);position:relative}
+.chest .chsv{width:46px;height:51px;filter:grayscale(1) brightness(.5) contrast(.9)}
 .chest small{font:800 9.5px system-ui;color:var(--mut)}
-.chest.open{background:rgba(255,202,40,.1);border-color:rgba(255,202,40,.35)}.chest.open svg{filter:drop-shadow(0 0 4px rgba(255,213,79,.6))}.chest.open small{color:#ffd54f}
-.chest.next{border-color:#ffca28;background:rgba(255,202,40,.08)}.chest.next svg{filter:none;animation:mgift 2s ease-in-out infinite}.chest.next small{color:#fff}
+.chest.open{background:rgba(255,202,40,.08);border-color:rgba(255,202,40,.25)}.chest.open .chsv{filter:saturate(.75) brightness(.9)}.chest.open small{color:#ffd54f}
+.chest.open .chlid,.chhero .chlid.o{transform-box:view-box;transform-origin:60px 50px;transform:translate(-6px,-30px) rotate(-16deg)}.chest.open .chgl{opacity:.25}
+.chest.next{border:1.5px dashed rgba(255,202,40,.55)}.chest.next .chsv{filter:grayscale(.6) brightness(.8)}.chest.next small{color:#fff}
+.chest.rdy{cursor:pointer;background:radial-gradient(circle at 50% 45%,rgba(255,213,79,.35),rgba(255,152,0,.08) 70%);border-color:#ffca28;box-shadow:0 0 10px rgba(255,202,40,.45)}
+.chest.rdy .chsv{filter:drop-shadow(0 0 5px rgba(255,213,79,.8));animation:chrdy 1.4s ease-in-out infinite}.chest.rdy small{color:#ffe082}
+@keyframes chrdy{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-3px) rotate(-4deg)}40%{transform:translateY(0) rotate(3deg)}60%{transform:translateY(-1px) rotate(0)}}
+.chhero{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:16px;border:2px solid #ffca28;background:linear-gradient(135deg,rgba(255,213,79,.28),rgba(255,143,0,.12));color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 16px rgba(255,202,40,.35)}
+.chhero .chhi{flex:none;width:70px}.chhero .chsv{width:70px;height:78px;filter:drop-shadow(0 0 8px rgba(255,213,79,.8));animation:chrdy 1.4s ease-in-out infinite}
+.chhero .chht{display:flex;flex-direction:column;gap:3px}.chhero b{font-size:16px;color:#ffe082}.chhero small{font-size:12px;opacity:.85}
+.echest{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;margin:6px 0 2px;border-radius:14px;border:2px solid #ffca28;background:linear-gradient(135deg,rgba(255,213,79,.3),rgba(255,143,0,.12));color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 14px rgba(255,202,40,.35);animation:chpop .5s cubic-bezier(.2,1.5,.4,1) both .3s}
+.echest .echi{flex:none;width:52px}.echest .chsv{width:52px;height:58px;filter:drop-shadow(0 0 6px rgba(255,213,79,.8));animation:chrdy 1.4s ease-in-out infinite}
+.echest .echt{flex:1;display:flex;flex-direction:column;gap:2px}.echest b{color:#ffe082;font-size:15px}.echest small{font-size:12px;opacity:.85}.echest i{font-style:normal;font-size:24px;color:#ffca28}
+@keyframes chpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+/* chest opening */
+#cho{z-index:320;background:radial-gradient(circle at 50% 52%,rgba(70,45,10,.92),rgba(6,8,4,.96) 70%);padding:0;overflow:hidden}
+.chst{position:relative;width:100%;max-width:420px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;box-sizing:border-box}
+.chtl{display:flex;flex-direction:column;align-items:center;z-index:3;text-shadow:0 2px 6px rgba(0,0,0,.6)}.chtl b{font-size:24px;color:#ffe082;letter-spacing:.5px}.chtl small{font-size:14px;opacity:.8;color:#fff}
+.chamt{z-index:4;display:flex;align-items:center;gap:6px;height:64px;font:900 54px system-ui;color:#fff;text-shadow:0 3px 0 #bf360c,0 0 18px rgba(255,202,40,.8);opacity:0;transform:scale(.5);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.chamt svg{width:50px;height:50px;filter:drop-shadow(0 0 8px rgba(255,202,40,.9))}.chamt.on{opacity:1;transform:none}.chamt.bump{animation:chbump .18s}
+@keyframes chbump{50%{transform:scale(1.15)}}
+.chwrap{position:relative;z-index:2;width:240px;height:268px;display:flex;align-items:flex-end;justify-content:center}
+.chbig{width:240px;cursor:pointer;animation:chdrop .55s cubic-bezier(.2,1.4,.4,1) both,chbob 1.8s ease-in-out .55s infinite}
+.chbig .chsv{width:240px;height:268px;overflow:visible;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
+.chbig .chlid{transform-box:view-box;transform-origin:60px 50px;transition:transform .45s cubic-bezier(.2,1.7,.4,1)}
+.chbig .chgl{opacity:0;transition:opacity .3s}
+@keyframes chdrop{from{transform:translateY(-120px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes chbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.chbig.shk{animation:chshk .85s ease-in-out both}
+@keyframes chshk{0%,100%{transform:none}10%{transform:rotate(-6deg) scale(1.03)}22%{transform:rotate(6deg) scale(1.05)}34%{transform:rotate(-7deg) scale(1.06)}46%{transform:rotate(7deg) scale(1.08)}58%{transform:rotate(-5deg) scale(1.1,1.02)}70%{transform:rotate(4deg) scale(1.12,.96)}85%{transform:scale(1.16,.88)}}
+.chbig.opn{animation:chburst .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes chburst{0%{transform:scale(1.16,.88)}40%{transform:scale(.94,1.1) translateY(-8px)}100%{transform:none}}
+.chbig.opn .chlid{transform:translate(-8px,-40px) rotate(-18deg)}.chbig.opn .chgl{opacity:1;animation:chglow 1.4s ease-in-out infinite alternate}
+@keyframes chglow{from{opacity:.8}to{opacity:1}}
+.chbeam{position:absolute;left:50%;bottom:150px;width:190px;height:360px;transform:translateX(-50%);background:linear-gradient(to top,rgba(255,236,150,.85),rgba(255,213,79,.35) 45%,rgba(255,213,79,0));clip-path:polygon(22% 100%,78% 100%,100% 0,0 0);opacity:0;mix-blend-mode:screen;pointer-events:none;transition:opacity .35s}
+#cho.opn .chbeam{opacity:1;animation:chbeam 1.6s ease-in-out infinite alternate}
+@keyframes chbeam{from{opacity:.75}to{opacity:1}}
+.chrays{position:absolute;left:50%;top:56%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,215,110,.22) 0 9deg,rgba(255,215,110,0) 9deg 20deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);opacity:0;transition:opacity .5s;pointer-events:none}
+#cho.opn .chrays{opacity:1;animation:chspin 16s linear infinite}
+@keyframes chspin{to{transform:rotate(360deg)}}
+.chflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,#fff 0,rgba(255,240,180,.85) 22%,rgba(255,200,80,0) 60%);opacity:0;pointer-events:none;z-index:5}
+#cho.opn .chflash{animation:chflash .6s ease-out both}
+@keyframes chflash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+.chfx{position:absolute;inset:0;pointer-events:none;z-index:6}
+.chfx .cs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;animation:chstar 1.25s cubic-bezier(.25,.8,.35,1) both}
+.chfx .cs svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(255,213,79,.9))}
+@keyframes chstar{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}10%{opacity:1}55%{transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(var(--r));opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.4) rotate(calc(var(--r)*2));opacity:0}}
+.chfx .tw{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:chtw 1.6s ease-in-out infinite;opacity:0}
+@keyframes chtw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.chhint{z-index:3;font-weight:800;font-size:16px;color:#ffe082;animation:chhint 1.2s ease-in-out infinite;min-height:22px}
+@keyframes chhint{50%{opacity:.45}}
+#chok{z-index:7;width:min(280px,80%);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+#cho.done #chok{opacity:1;transform:none;pointer-events:auto}#cho.done .chhint,#cho.go .chhint{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.chbig,.chbig.shk,.chbig.opn,.chest.rdy .chsv,.chhero .chsv,.echest .chsv,#cho.opn .chrays{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.rww *,.rww *::after{animation:none!important}}
 
 /* ===== Worlds & Levels screen ===== */
@@ -864,6 +921,9 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 .estat .ok{border-color:rgba(102,187,106,.6);background:rgba(76,175,80,.16)}.estat .ok b{color:#a5d6a7}
 .estat .no b{color:#ef9a9a}
 .egain .rwwt b{font-size:28px}
+.lsrw{position:relative}.lsrw .bdg{position:absolute;top:50%;right:14px;transform:translateY(-50%);min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#43a047;color:#fff;font:900 12px/22px system-ui;font-style:normal}
+.etile .bdg{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#43a047;color:#fff;font:900 12px/20px system-ui;box-shadow:0 2px 6px rgba(0,0,0,.35);animation:mbdg 1.4s ease-in-out infinite}
+.etile{position:relative}.etile.hot{box-shadow:0 0 0 2px #ffca28,0 0 14px rgba(255,202,40,.55)}
 .erow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .etile{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;justify-content:center;border-radius:14px;font:800 12px system-ui;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.03));border:1.5px solid color-mix(in srgb,var(--c) 40%,rgba(255,255,255,.06));transition:transform .1s}
 .etile span{font-size:20px}.etile:active{transform:scale(.94)}
@@ -1016,7 +1076,7 @@ body.bub #goals{font-size:14px}
   <div class="mfoot"><button class="mchip" id="msnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="mvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
 </div></div>
 
-<div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Ads:</b> Lot Flip shows ads from Google AdMob to help pay for the game: a short ad between some levels (from Level 6), and optional reward ads you choose to watch. To show and measure ads, Google may collect your device's advertising ID (only if you allow tracking), approximate location from your IP address, and how you interact with ads. Lot Flip itself has no accounts or analytics and doesn't sell your data. You can say no to tracking and still play; you'll just see less personalized ads.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. It stays until you delete the app, which erases it. Because nothing is sent to us, there is nothing for us to keep or delete.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>Questions? Use the support link below, which also has the full policy.</p><button class="mbtn line" id="abpv" style="display:none;margin:4px 0">🛡️ Ad privacy choices</button><button class="mchip" id="abvt" style="margin:4px 0">📳 Test vibration</button><h3>Support</h3><p><a href="https://lotflipapp.github.io/Support/Support.html" target="_blank" rel="noopener">lotflipapp.github.io/support</a><br><a href="https://lotflipapp.github.io/Privacy/Privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
+<div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Ads:</b> Lot Flip shows ads from Google AdMob to help pay for the game: a short ad between some levels (from Level 6), and optional reward ads you choose to watch. To show and measure ads, Google may collect your device's advertising ID (only if you allow tracking), approximate location from your IP address, and how you interact with ads. Lot Flip itself has no accounts or analytics and doesn't sell your data. You can say no to tracking and still play; you'll just see less personalized ads.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. It stays until you delete the app, which erases it. Because nothing is sent to us, there is nothing for us to keep or delete.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>Questions? Use the support link below, which also has the full policy.</p><button class="mbtn line" id="abpv" style="display:none;margin:4px 0">🛡️ Ad privacy choices</button><h3>Support</h3><p><a href="https://lotflipapp.github.io/Support/Support.html" target="_blank" rel="noopener">lotflipapp.github.io/support</a><br><a href="https://lotflipapp.github.io/Privacy/Privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
 
 <div class="ov pzw" id="pz" style="display:none"><div class="box">
   <button class="sx" id="pzc" aria-label="Resume">✕</button>
@@ -1029,6 +1089,7 @@ body.bub #goals{font-size:14px}
 
 <div class="ov rww gscr" id="end" style="display:none"><div class="box" id="endbox"></div></div>
 <div class="ov rww gscr" id="lc" style="display:none"><div class="box"><div id="lch"></div><div id="lcs"></div><div class="lcd" id="lcd"></div><button class="mbtn race" id="lcr" style="display:none">⏱ Race for ⭐⭐⭐</button><button class="mbtn" id="lcn">▶ Next Level</button><button class="mbtn line" id="lck">🏗️ Keep Building</button></div></div>
+<div class="ov" id="cho" style="display:none"><div class="chst" id="chst"><div class="chrays"></div><div class="chflash"></div><div class="chtl"><b>Milestone Chest</b><small id="chts">Level 5</small></div><div class="chamt" id="chamt"><span id="chn">0</span><svg viewBox="0 0 40 40"><path id="chsp" fill="#ffca28" stroke="#bf360c" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="chwrap"><div class="chbeam"></div><div class="chbig" id="chbig"></div></div><div class="chfx" id="chfx"></div><div class="chhint" id="chhint">Tap the chest to open it!</div><button class="mbtn gold" id="chok">Collect</button></div></div>
 <div class="ov" id="scf" style="display:none;background:rgba(0,0,0,.65);z-index:300"><div class="box scfb"><div class="scfi" id="scfi">⭐</div><h2 id="scft">Spend stars?</h2><p id="scfd"></p><div class="scfs" id="scfs"></div><button class="mbtn gold" id="scfy">Buy</button><button class="mbtn line" id="scfn">Cancel</button></div></div>
 <div class="ov" id="buy" style="display:none;background:rgba(0,0,0,.6)"><div class="box"><button class="sx" id="buyx" aria-label="Cancel">✕</button><h2 id="buyt"></h2><p id="buyd"></p><button class="mbtn" id="buyok"></button></div></div>
 <button class="mbtn" id="nxt" style="display:none;position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;padding:0 16px;box-shadow:0 4px 14px rgba(0,0,0,.5)">✅ Next Level ▶</button>
@@ -1036,6 +1097,7 @@ body.bub #goals{font-size:14px}
 <div class="ov rww gscr" id="ls" style="display:none"><div class="box">
   <div id="lshd"></div>
   <div id="lsm"></div>
+  <button class="mbtn line lsrw" id="lsrw">⭐ Rewards &amp; upgrades</button>
   <button class="mbtn gold gbig" id="lsgo">▶ Start Level</button>
 </div></div>
 <div class="ov rww gscr" id="wi" style="display:none"><div class="box">
@@ -1245,7 +1307,7 @@ function build(){
   sc.append(row(0),rd,row(5));if(lots.length>10){const r2=rd.cloneNode(true);sc.append(r2,row(10))}els=[...sc.querySelectorAll(".lot")];initRoadTraffic();fxLayers();
 }
 
-function startLevel(){adCont=0;
+function startLevel(){adCont=0;lsArmed=true;
   lv=Math.max(1,Math.min(100,lv));applyWorld();if(typeof amb!=="undefined")amb.sn=0;race=false;lvDone=false;doneAt=null;$("nxt").style.display="none";$("lc").style.display="none";$("buy").style.display="none";
   twist=twistFor(lv);N=lv>=4?15:10;tutOn=lv===1&&!store.get("lot_flip_tut");lots=Array.from({length:N},mkLot);closeSheet();
   const goalOrder=MILE;
@@ -1299,8 +1361,18 @@ function levelSplash(){const np=t=>t.replace(/ \(\d+\/\d+\)/g,""),wn=worldOf(lv)
   const sb=$("ls").querySelector(".box");sb.style.setProperty("--wc",wc());
   $("lshd").innerHTML=signH("LEVEL "+lv,W().ic+" World "+wn+" · "+W().n,6)+'<div class="lsrib"><span class="lswi">'+W().ic+'</span><span><small>World '+wn+' of 10</small><b>'+W().n+'</b></span><span class="lsbest">'+((best&&best[lv])?"Best "+"★".repeat(best[lv])+"☆".repeat(3-best[lv]):"New level")+'</span></div>';
   $("lsm").innerHTML='<div class="rwsec">🏁 To clear the level</div>'+g+'<div class="rwsec">⭐ Extra stars & rules</div>'+x;
+  {const n=upAfford()+cosAfford()+chReady(),b=$("lsrw");b.innerHTML="⭐ Rewards &amp; upgrades"+(n?'<i class="bdg">'+n+"</i>":"")}
   paused=true;$("scene").classList.add("pz");$("ls").style.display="flex";sb.scrollTop=0}
-$("lsgo").onclick=()=>{$("ls").style.display="none";paused=false;$("scene").classList.remove("pz");last=performance.now();if(lv===4)note("🏘️ New row of lots unlocked!")};
+let lsSnap=null,lsArmed=false;
+const lsUp=()=>({cash:upT("cash"),team:upT("team"),crew:upT("crew"),boost:meta.boost||0});
+$("lsrw").onclick=()=>{lsSnap=lsUp();showRw("ls")};
+function lsApply(){if(!lsSnap||!lsArmed)return;const a=lsSnap,b=lsUp();lsSnap=null;let add=0;
+  if(b.cash>a.cash){add+=Math.round(100*(b.cash-a.cash)*(1-.04*meta.pr))}
+  if(b.team>a.team)builders+=b.team-a.team;
+  if(b.crew!==a.crew)speed=(1+.1*b.crew)*(twist&&twist.k==="rush"?1.5:1);
+  if(b.boost&&!a.boost&&!meta.hard){add+=BOOST.cash;meta.boost=0;saveMeta()}
+  if(add){money+=add;note("💵 +"+fmt(add)+" starting cash from your upgrades.")}draw()}
+$("lsgo").onclick=()=>{lsArmed=false;$("ls").style.display="none";paused=false;$("scene").classList.remove("pz");last=performance.now();if(lv===4)note("🏘️ New row of lots unlocked!")};
 function maybeWorldIntro(){const w=worldOf(lv),d=WORLDS[w],key=w+(d.ready?"r":"");if(!w||meta.ws[key])return false;meta.ws[key]=1;saveMeta();
   $("wi").querySelector(".box").style.setProperty("--wc",WCOL[d.k]||"#4caf50");$("wit").innerHTML=signH("WORLD "+(w+1),"New world unlocked",6);$("wid").innerHTML='<div class="wihero"><span class="wiic">'+d.ic+'</span><b>'+d.n+'</b><small>Levels '+(w*10+1)+'–'+(w*10+10)+'</small><p>'+d.d+'</p></div>';
   $("wim").innerHTML='<div class="rwsec">✨ What’s new here</div>'+(w===1?["✈️ Your Suburbs airport is open. You just flew in to start flipping somewhere new!"]:[]).concat(d.m||["🎨 New scenery for this world","🏠 New homes and rules to master"]).map(x=>{const m=x.match(/^(\S+)\s+(.*)$/);return gCard(m?m[1]:"✨",m?m[2]:x,"k-new","")}).join("");
@@ -1370,6 +1442,89 @@ const sfx={
  rumble(){noise(.9,.12);tone(60,.9,"sawtooth",.05,0,35)},
  lose(){[440,370,311,262].forEach((f,k)=>tone(f,.25,"sawtooth",.06,k*.15))}
 };
+/* ===== Weather & disaster sounds: built live with Web Audio (no sound files).
+   A looping "bed" plays while a storm/disaster event is on, matched to the world's version of it,
+   plus one-shot hits (thunder, gusts, waves, zaps, eruption boom). Follows the Sound switch,
+   pausing, leaving the level and the app going to the background. ===== */
+const ENV_VOL=1,ENV_HIT=1.3;// beds sit under the game's own sound effects; hits a bit above
+let envNB=null,envCur=null,envKey=null;
+function envNoise(c){if(envNB&&envNB.sampleRate===c.sampleRate)return envNB;const n=Math.floor(c.sampleRate*3),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let p=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;p=p*.2+w*.8;d[i]=p}envNB=b;return b}
+function eSrc(c,t0){const s=c.createBufferSource();s.buffer=envNoise(c);s.loop=true;s.start(t0||0,Math.random()*2.5);return s}
+function eF(c,type,f,q){const x=c.createBiquadFilter();x.type=type;x.frequency.value=f;if(q!=null)x.Q.value=q;return x}
+function eG(c,v){const g=c.createGain();g.gain.value=v;return g}
+function eLfo(c,rate,depth,param,type){const o=c.createOscillator(),g=eG(c,depth);o.type=type||"sine";o.frequency.value=rate;o.connect(g);g.connect(param);o.start();return o}
+function eChain(a){for(let i=0;i<a.length-1;i++)a[i].connect(a[i+1]);return a[a.length-1]}
+// ---- looping layers (each returns the nodes it started, so they can be stopped) ----
+const ELAY={
+ wind(c,out,o){const s=eSrc(c),f=eF(c,"bandpass",(o.lo+o.hi)/2,o.q||1.1),g=eG(c,o.v),gm=eG(c,1);eChain([s,f,g,gm,out]);
+  const l1=eLfo(c,o.rate||.13,(o.hi-o.lo)/2,f.frequency),l2=eLfo(c,(o.rate||.13)*1.7,o.v*.55,g.gain);return[s,l1,l2]},
+ whistle(c,out,o){const s=eSrc(c),f=eF(c,"bandpass",o.f,o.q||22),g=eG(c,o.v);eChain([s,f,g,out]);
+  const l1=eLfo(c,o.rate||.09,o.f*.22,f.frequency),l2=eLfo(c,.21,o.v*.7,g.gain);return[s,l1,l2]},
+ rain(c,out,o){const s=eSrc(c),h=eF(c,"highpass",1400,.5),l=eF(c,"lowpass",7500,.5),g=eG(c,o.v);eChain([s,h,l,g,out]);
+  const s2=eSrc(c),b=eF(c,"bandpass",4200,2.5),g2=eG(c,o.v*.5);eChain([s2,b,g2,out]);const l1=eLfo(c,.23,o.v*.25,g.gain);return[s,s2,l1]},
+ hiss(c,out,o){const s=eSrc(c),h=eF(c,"highpass",o.f||5200,.6),g=eG(c,o.v);eChain([s,h,g,out]);return[s]},
+ bed(c,out,o){const s=eSrc(c),l=eF(c,"lowpass",o.f||140,.8),g=eG(c,o.v);eChain([s,l,g,out]);const l1=eLfo(c,o.rate||.17,o.v*.45,g.gain);return[s,l1]},
+ sub(c,out,o){const s=c.createOscillator(),g=eG(c,o.v);s.type="sine";s.frequency.value=o.f||34;eChain([s,g,out]);s.start();const l1=eLfo(c,o.trem||2.8,o.v*.5,g.gain);return[s,l1]},
+ surf(c,out,o){const s=eSrc(c),l=eF(c,"lowpass",o.f||480,.7),g=eG(c,o.v*.55);eChain([s,l,g,out]);const l1=eLfo(c,o.rate||.11,o.v*.5,g.gain);return[s,l1]},
+ gurgle(c,out,o){const s=eSrc(c),b=eF(c,"bandpass",260,4),g=eG(c,o.v);eChain([s,b,g,out]);const l1=eLfo(c,1.3,140,b.frequency),l2=eLfo(c,.37,o.v*.4,g.gain);return[s,l1,l2]},
+ grit(c,out,o){const s=eSrc(c),b=eF(c,"bandpass",3200,.9),g=eG(c,o.v*.6);eChain([s,b,g,out]);const l1=eLfo(c,13,o.v*.5,g.gain,"square"),l2=eLfo(c,.19,o.v*.3,g.gain);return[s,l1,l2]},
+ hum(c,out,o){const a=c.createOscillator(),b=c.createOscillator(),g=eG(c,o.v);a.type="sawtooth";a.frequency.value=o.f||55;b.type="sine";b.frequency.value=(o.f||55)*2;
+  const lp=eF(c,"lowpass",420,.7);a.connect(lp);b.connect(lp);eChain([lp,g,out]);a.start();b.start();const l1=eLfo(c,5.5,o.v*.35,g.gain);return[a,b,l1]},
+ static(c,out,o){const s=eSrc(c),b=eF(c,"bandpass",2600,1.4),g=eG(c,o.v*.6);eChain([s,b,g,out]);const l1=eLfo(c,7,o.v*.5,g.gain,"square");return[s,l1]},
+ cicada(c,out,o){const s=eSrc(c),b=eF(c,"bandpass",5200,9),g=eG(c,o.v*.5);eChain([s,b,g,out]);const l1=eLfo(c,42,o.v*.5,g.gain,"square"),l2=eLfo(c,.16,o.v*.45,g.gain);return[s,l1,l2]}
+};
+// ---- one-shots ----
+function eBurst(c,out,t,dur,type,f0,f1,v,atk){const s=c.createBufferSource();s.buffer=envNoise(c);const f=eF(c,type,f0,.8),g=eG(c,0);eChain([s,f,g,out]);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(atk||.02));g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+ if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);s.start(t,Math.random()*2);s.stop(t+dur+.05)}
+function eTone(c,out,t,dur,type,f0,f1,v){const o=c.createOscillator(),g=eG(c,0);o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);eChain([o,g,out]);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.start(t);o.stop(t+dur+.05)}
+const EHIT={
+ thunder(c,o,t,far){const k=far?.45:1;eBurst(c,o,t,.18,"highpass",2400,0,.22*k,.005);eBurst(c,o,t+.04,3.2,"lowpass",520,90,.55*k,.08);eBurst(c,o,t+.5,2.4,"lowpass",260,70,.35*k,.3)},
+ gust(c,o,t){eBurst(c,o,t,1.8,"bandpass",380,1500,.45,.5);eBurst(c,o,t+.6,1.6,"bandpass",1500,500,.3,.2)},
+ wave(c,o,t){eBurst(c,o,t,2.2,"lowpass",300,1600,.5,.35);eBurst(c,o,t+.5,1.6,"highpass",1800,0,.18,.1)},
+ zap(c,o,t){eTone(c,o,t,.45,"sawtooth",1600,70,.12);eBurst(c,o,t,.25,"highpass",3000,0,.2,.005);eBurst(c,o,t+.12,.18,"bandpass",2200,0,.14,.005)},
+ sand(c,o,t){eBurst(c,o,t,1.6,"bandpass",900,3500,.45,.4)},
+ boom(c,o,t){eTone(c,o,t,1.6,"sine",78,26,.55);eBurst(c,o,t,.25,"lowpass",900,0,.5,.005);eBurst(c,o,t+.05,3.6,"lowpass",300,60,.6,.15)},
+ ash(c,o,t){eBurst(c,o,t,2.2,"lowpass",220,70,.4,.2);for(let i=0;i<10;i++)eBurst(c,o,t+.2+Math.random()*1.8,.06,"bandpass",900+Math.random()*1800,0,.18,.003)},
+ slide(c,o,t){eBurst(c,o,t,2.4,"lowpass",160,90,.45,.9);for(let i=0;i<14;i++)eBurst(c,o,t+.3+Math.random()*2,.07,"bandpass",500+Math.random()*1400,0,.16,.003)},
+ roar(c,o,t){eBurst(c,o,t,4.5,"lowpass",180,1400,.5,1.6);eTone(c,o,t+1.6,2.6,"sawtooth",60,40,.06)},
+ powerdown(c,o,t){eTone(c,o,t,1.3,"sawtooth",340,38,.12);eBurst(c,o,t,.2,"highpass",2500,0,.15,.005)}
+};
+// world-specific storm name -> recipe
+function envKind(k){if(!k)return null;const w=W().k;
+ if(k==="storm")return w==="beach"||w==="tropical"?"hurricane":w==="mountain"?"blizzard":w==="desert"?"sandstorm":w==="lake"?"flood":w==="future"?"solar":"thunder";
+ return k==="volcano"?"volcano":k==="rocks"?"rocks":k==="snow"?"snow":k==="heat"?"heat":null}
+const EREC={
+ thunder:{n:0.177,L:[["rain",{v:.32}],["wind",{lo:180,hi:600,v:.12,rate:.08}]],T:["thunder",8,14,1]},
+ hurricane:{n:0.169,L:[["wind",{lo:280,hi:1100,v:.42,rate:.12}],["wind",{lo:110,hi:320,v:.32,rate:.07}],["whistle",{f:1150,v:.05}],["rain",{v:.42}],["surf",{v:.4}]],T:["thunder",11,17,1],G:["gust",6,10]},
+ blizzard:{n:0.456,L:[["wind",{lo:520,hi:1650,v:.36,rate:.1,q:1.8}],["whistle",{f:1700,v:.07,q:18}],["hiss",{v:.06,f:5600}]],G:["gust",7,12]},
+ sandstorm:{n:0.503,L:[["wind",{lo:150,hi:520,v:.38,rate:.09}],["grit",{v:.12}],["hiss",{v:.03,f:4200}]],G:["sand",5,9]},
+ flood:{n:0.204,L:[["rain",{v:.26}],["surf",{v:.42,f:600,rate:.1}],["gurgle",{v:.09}]],G:["wave",7,12]},
+ solar:{n:0.408,L:[["hum",{v:.06,f:55}],["static",{v:.05}]],G:["zap",2.5,6]},
+ volcano:{n:0.312,L:[["bed",{v:.5,f:95,rate:.12}],["sub",{v:.12,f:33,trem:3}]],G:["ash",6,11]},
+ rocks:{n:0.69,L:[["bed",{v:.32,f:150,rate:.3}]]},
+ snow:{n:0.625,L:[["wind",{lo:380,hi:900,v:.11,rate:.06}],["hiss",{v:.025,f:6200}]]},
+ heat:{n:1.97,L:[["cicada",{v:.09}]]}
+};
+function envBuild(c,dest,kind){const r=EREC[kind];if(!r)return null;const out=eG(c,0),hit=eG(c,ENV_HIT);out.connect(dest);hit.connect(dest);const nodes=[];
+ r.L.forEach(([n,o])=>nodes.push(...ELAY[n](c,out,o)));return{out,hit,nodes,r,timers:[],tg:ENV_VOL*(r.n||1)}}
+function envSched(e,c){const r=e.r;[r.T,r.G].forEach(x=>{if(!x)return;const[n,a,b,far]=x;const go=()=>{if(envCur!==e)return;try{EHIT[n](c,e.hit,c.currentTime+.05,far)}catch(z){}e.timers.push(setTimeout(go,(a+Math.random()*(b-a))*1000))};e.timers.push(setTimeout(go,(a*.5+Math.random()*a*.5)*1000))})}
+function envStopCur(fade){const e=envCur;envCur=null;envKey=null;if(!e)return;e.timers.forEach(clearTimeout);try{const c=ctx(),t=c.currentTime;e.out.gain.cancelScheduledValues(t);e.out.gain.setValueAtTime(e.out.gain.value,t);e.out.gain.linearRampToValueAtTime(0,t+(fade||1.5));
+ setTimeout(()=>{e.nodes.forEach(n=>{try{n.stop()}catch(z){}});try{e.out.disconnect()}catch(z){}setTimeout(()=>{try{e.hit.disconnect()}catch(z){}},5000)},(fade||1.5)*1000+200)}catch(z){}}
+function envSync(){let want=null;try{want=snd&&run&&!paused&&!document.hidden&&ev&&ev.k&&ev.t>1.2?envKind(ev.k):null}catch(z){}
+ const key=want?want+":"+W().k:null;if(key===envKey)return;envStopCur(want?1:1.6);if(!want)return;
+ try{const c=ctx(),e=envBuild(c,c.destination,want);if(!e)return;envCur=e;envKey=key;const t=c.currentTime;e.out.gain.setValueAtTime(0,t);e.out.gain.linearRampToValueAtTime(e.tg,t+2.2);envSched(e,c)}catch(z){}}
+setInterval(envSync,300);document.addEventListener("visibilitychange",envSync);
+// one-shot for an event's moment (start of the event, a strike or a hit)
+function envHit(n,far){if(!snd)return;try{const c=ctx(),o=eG(c,ENV_HIT);o.connect(c.destination);EHIT[n](c,o,c.currentTime+.02,far);setTimeout(()=>{try{o.disconnect()}catch(z){}},7000)}catch(z){}}
+function envEventStart(k){const kind=envKind(k);
+ if(kind==="volcano")envHit("boom");else if(kind==="thunder")envHit("thunder",1);else if(kind==="hurricane")envHit("gust");else if(kind==="solar")envHit("zap");
+ if(k==="launch")envHit("roar");if(k==="blackout")envHit("powerdown")}
+function envStrike(){const kind=envKind("storm");
+ ({thunder:()=>envHit("thunder"),hurricane:()=>{envHit("gust");envHit("thunder")},blizzard:()=>envHit("gust"),sandstorm:()=>envHit("sand"),flood:()=>envHit("wave"),solar:()=>envHit("zap")}[kind]||(()=>{}))()}
+
+
 function fx(i,t){
   const e=els[i];if(!e)return;
   if(t==="done"){sfx.done();buzz(20);const s=e.querySelector("svg");s.classList.remove("pi");void s.getBoundingClientRect();s.classList.add("pi");
@@ -1382,7 +1537,7 @@ function flash(){const m=$("money");m.classList.remove("flash");void m.offsetWid
 function tapLot(i){
   if(!run||paused)return;if(lots[i]&&lots[i].st==="merged"&&lots[i].par!=null)return tapLot(lots[i].par);const l=lots[i],e=els[i];e.classList.add("tap");setTimeout(()=>e.classList.remove("tap"),180);sfx.tap();
   if(l.st==="off_market")return toast("This lot has been taken off the market for now. Watch for it to return!");
-  if(l.st==="empty"){if(money<l.land)return toast("Need "+fmt(l.land)+" to buy this lot.");return showBuy(i)}
+  if(l.st==="empty"){if(money<l.land)return note("💰 Need "+fmt(l.land-money)+" more to buy Lot "+(i+1)+" ("+fmt(l.land)+").");return showBuy(i)}
   if(l.st==="ai_owned")return toast(W().k==="themepark"?"A neighbor owns this. Watch for it to go up for sale!":"A neighbor lives here. Watch for it to go up for sale!");
   if(l.st==="demo")return toast("Demolition in progress…");if(l.st==="clearing")return toast(HIS()?"🔨 Restoring the old house…":DRY()?"💧 Drilling a well…":"🪓 Clearing trees…");if(l.st==="working"||l.st==="reno_working")return toast("Under construction…");
   if(l.st==="sold")return;
@@ -1392,13 +1547,17 @@ function tapLot(i){
 
 let buyIdx=null;
 function showBuy(i){const l=lots[i];buyIdx=i;closeSheet();$("buyt").textContent="🏷️ Buy Lot "+(i+1)+"?";
-  $("buyd").textContent="Price "+fmt(l.land)+" · You'll have "+fmt(money-l.land)+" left."+(W().sea&&i<5?" 🌊 Beachfront lot.":"")+(l.forest&&HIS()?" 🏚️ Fixer-upper: restoring it into a Victorian costs "+fmt(clearFee())+". Restored homes get +25% value.":l.forest?(DRY()?" 💧 Dry lot: drilling a well costs ":" 🌲 Forest lot: clearing the trees costs ")+fmt(clearFee())+" before you can build.":"")+(W().k==="mountain"&&i<5?" 🏞️ Mountain view.":"");$("buyok").textContent="Buy for "+fmt(l.land);$("buy").style.display="flex"}
+  $("buyd").textContent="Price "+fmt(l.land)+" · You'll have "+fmt(money-l.land)+" left."+(W().sea&&i<5?" 🌊 Beachfront lot.":"")+(l.forest&&HIS()?" 🏚️ Fixer-upper: restoring it into a Victorian costs "+fmt(clearFee())+". Restored homes get +25% value.":l.forest?(DRY()?" 💧 Dry lot: drilling a well costs ":" 🌲 Forest lot: clearing the trees costs ")+fmt(clearFee())+" before you can build.":"")+(W().k==="mountain"&&i<5?" 🏞️ Mountain view.":"");$("buyok").textContent="Buy for "+fmt(l.land);$("buyok").classList.toggle("dim",money<l.land);$("buy").style.display="flex"}
 $("buyx").onclick=()=>{$("buy").style.display="none";buyIdx=null};
 $("buyok").onclick=()=>{const i=buyIdx,l=lots[i];$("buy").style.display="none";buyIdx=null;if(!run||!l)return;
-  if(l.st!=="empty")return toast("Lot "+(i+1)+" is no longer for sale.");if(money<l.land)return toast("Need "+fmt(l.land)+" to buy this lot.");
+  if(l.st!=="empty")return toast("Lot "+(i+1)+" is no longer for sale.");if(money<l.land)return note("💰 Need "+fmt(l.land-money)+" more to buy this lot.");
   money-=l.land;l.st="owned";sfx.coin();toast("Lot bought! Tap it to build.");draw()};
 // Keep an open menu current: options light up the moment you can afford them.
-function liveSheet(){const sh=$("sheet");if(!sh.firstChild)return;sh.querySelectorAll("[data-need]").forEach(b=>{const d=!!b.dataset.blk||money<+b.dataset.need;if(b.classList.contains("dim")!==d)b.classList.toggle("dim",d)});const fb=sh.querySelector(".fbn");if(fb){const t=String(builders-busy());if(fb.textContent!==t)fb.textContent=t}}
+function affordUI(){lots.forEach((l,i)=>{const e=els[i];if(!e)return;const pr=l.st==="empty"?l.land:l.st==="ai_for_sale"?l.aiP:0,c=pr>0&&money<pr;
+  if(e.classList.contains("cant")!==c){e.classList.toggle("cant",c);if(!c&&pr>0){e.classList.remove("lit");void e.offsetWidth;e.classList.add("lit");setTimeout(()=>e.classList.remove("lit"),1000)}}});
+  if($("buy").style.display==="flex"&&buyIdx!=null&&lots[buyIdx]){const b=$("buyok"),need=lots[buyIdx].land,d=money<need;if(b.classList.contains("dim")!==d){b.classList.toggle("dim",d);if(!d){b.classList.remove("lit");void b.offsetWidth;b.classList.add("lit")}}
+   const t=d?"Need "+fmt(need-money)+" more":"Buy for "+fmt(need);if(b.textContent!==t)b.textContent=t}}
+function liveSheet(){const sh=$("sheet");if(!sh.firstChild)return;sh.querySelectorAll("[data-need]").forEach(b=>{const d=!!b.dataset.blk||money<+b.dataset.need;if(b.classList.contains("dim")!==d){b.classList.toggle("dim",d);if(!d){b.classList.remove("lit");void b.offsetWidth;b.classList.add("lit")}}});const fb=sh.querySelector(".fbn");if(fb){const t=String(builders-busy());if(fb.textContent!==t)fb.textContent=t}}
 function closeSheet(){sel=null;$("sheet").innerHTML="";document.body.classList.remove("so")}
 function sheet(i,conf){
   const l=lots[i];sel=i;document.body.classList.add("so");
@@ -1406,7 +1565,7 @@ function sheet(i,conf){
   if(l.st==="owned"&&l.forest&&HIS()){const f=clearFee();h=hd("Lot "+(i+1)+" · Fixer-Upper","This old Victorian needs work. Restore it and it's ready to rent with +25% value. Restored homes can't be demolished.")+'<div class="opts"><button class="opt'+(money<f?" dim":"")+'" data-need="'+f+'" data-a="clear"><b>🔨 Restore '+fmt(f)+"</b><small>Uses a builder for about 8 seconds</small></button></div>"}
   else if(l.st==="owned"&&l.forest){const f=clearFee();h=hd("Lot "+(i+1)+(DRY()?" · Dry Lot":" · Forest"),DRY()?"There's no water here yet. Drill a well before you can build.":"The trees must be cleared before you can build here.")+'<div class="opts"><button class="opt'+(money<f?" dim":"")+'" data-need="'+f+'" data-a="clear"><b>'+(DRY()?"💧 Drill well ":"🪓 Clear trees ")+fmt(f)+"</b><small>Uses a builder for a few seconds</small></button></div>"}
   else if(l.st==="owned"){h=hd("Lot "+(i+1)+" · Build","What should go here? Free builders: <span class=\"fbn\">"+(builders-busy())+"</span>"+(W().sea&&i<5?" · 🌊 Beachfront lot":""))+'<div class="opts">'+Object.keys(S).filter(k=>inWorld(k)).sort((a,b)=>S[a].unlock-S[b].unlock).map(k=>{const locked=!unlocked(k),limit=buildingLimit(k),count=buildingCount(k),capped=count>=limit;const pf=permitFee(k),nofit=!locked&&!capped&&S[k].span&&spanPair(i,k)<0,pe=!locked&&!capped?placeErr(k,i):"";return '<button class="opt'+(locked||capped||nofit||pe||money<S[k].cost+pf?" dim":"")+'" data-need="'+(S[k].cost+pf)+'"'+(locked||capped||nofit||pe?' data-blk="1"':'')+' data-a="'+k+'"'+(locked||capped?' disabled':'')+'><b>'+S[k].ic+" "+S[k].n+(locked?" 🔒":" "+fmt(S[k].cost)+(pf?(" +"+(W().k==="tropical"?"🚢":"📋"))+fmt(pf):""))+"</b><small>"+(locked?"Unlocks at Level "+S[k].unlock:capped?"MAX BUILT ("+count+"/"+limit+")":pe?pe:nofit?"🧩 Needs "+S[k].span+" side-by-side lots you own"+(S[k].front?" on the beachfront (top row)":"")+(S[k].mid?" in the middle row":"")+". Buy the lots next to this one.":(Number.isFinite(limit)?"Max "+limit+(count?" ("+count+" built)":"")+" · ":"")+S[k].d)+"</small></button>"}).join("")+cl+"</div>"}
-  else if(l.st==="ai_for_sale"){h=hd("Buy "+S[l.hs].n+" · Lot "+(i+1),"Asking "+fmt(l.aiP)+" · Value "+fmt(val(i)))+'<div class="opts"><button class="opt ok" data-a="buyai">🛒 Buy & Auto-Rent</button>'+cl+"</div>"}
+  else if(l.st==="ai_for_sale"){h=hd("Buy "+S[l.hs].n+" · Lot "+(i+1),"Asking "+fmt(l.aiP)+" · Value "+fmt(val(i)))+'<div class="opts"><button class="opt ok'+(money<l.aiP?" dim":"")+'" data-need="'+l.aiP+'" data-a="buyai">🛒 Buy & Auto-Rent '+fmt(l.aiP)+'</button>'+cl+"</div>"}
   else if(conf){h=hd("⚠️ Demolish Lot "+(i+1)+"?","Costs $100 and clears the property.")+'<div class="opts"><button class="opt no" data-a="demo2">Confirm Demolish</button><button class="opt x" data-a="demo0">Cancel</button></div>'}
   else if(["rented","listed","ready"].includes(l.st)){
     const inf=S[l.hs].cat==="i",nx=ORD.find(k=>!l.reno.includes(k));
@@ -1440,7 +1599,7 @@ function act(i,a){
   else if(a==="demo2"){if(money<100)return toast("Need $100 to demolish.");if(busy()>=builders)return toast("All builders are busy!");money-=100;if(l.offer)sendBuyerAway(i);l.offer=null;l.st="demo";l.dw=0;l.dp=0;l.dd=8/speed;sfx.crash();closeSheet();toast("Demolition crew on the way…");draw()}
   else if(a==="accept")resolveOffer(i,true);
   else if(a==="reject")resolveOffer(i,false);
-  else if(a==="buyai"&&l.st==="ai_for_sale"){if(money<l.aiP)return toast("Need "+fmt(l.aiP)+" to buy this house.");money-=l.aiP;[objective,bonus].forEach(o=>{if(o&&o.t==="buyai")o.c++});l.sp=0;l.st="rented";l.rent=rentOf(i);l.rt=3;closeSheet();fx(i,"done");toast("Bought the "+S[l.hs].n+"! Auto-renting for "+fmt(l.rent)+"/3s.");draw()}
+  else if(a==="buyai"&&l.st==="ai_for_sale"){if(money<l.aiP)return note("💰 Need "+fmt(l.aiP-money)+" more to buy this house ("+fmt(l.aiP)+").");money-=l.aiP;[objective,bonus].forEach(o=>{if(o&&o.t==="buyai")o.c++});l.sp=0;l.st="rented";l.rent=rentOf(i);l.rt=3;closeSheet();fx(i,"done");toast("Bought the "+S[l.hs].n+"! Auto-renting for "+fmt(l.rent)+"/3s.");draw()}
 }
 function startBuild(i,k){const s=S[k],l=lots[i];if(l&&l.forest)return toast(HIS()?"🔨 Restore the old house first.":DRY()?"💧 Drill a well first.":"🌲 Clear the trees first.");if(!s||!unlocked(k))return toast("Unlocks at Level "+(s?s.unlock:1)+".");const limit=buildingLimit(k);if(buildingCount(k)>=limit)return toast("Maximum reached: "+nN(s.n,limit).replace(/^an? /,"1 ")+" allowed.");if(busy()>=builders)return toast("All builders are busy!");{const pe=placeErr(k,i);if(pe)return toast(pe)}const fee=permitFee(k);if(money<s.cost+fee)return toast("Need "+fmt(s.cost+fee)+" for a "+s.n+(fee?" ("+fmt(s.cost)+" + "+fmt(fee)+" "+feeWord()+")":"")+".");if(s.span){const p=spanPair(i,k);if(p<0)return toast("🧩 "+s.n+" needs "+s.span+" side-by-side lots you own"+(s.front?" on the beachfront (top row)":"")+(s.mid?" in the middle row":"")+".");for(let q=p+1;q<p+s.span;q++){lots[q].st="merged";lots[q].par=p}return startBuild2(p,k,fee)}money-=s.cost+fee;meta.st.built++;l.hs=k;l.st="working";l.permit=fee?3:0;sfx.build();l.p=0;l.dur=s.dur/speed;closeSheet();toast(fee?(W().k==="tropical"?"🚢 Materials ordered ("+fmt(fee)+" shipping). Building "+s.n+" once the boat arrives…":"📋 Permit filed ("+fmt(fee)+"). Building "+s.n+" once it clears…"):"Building "+s.n+"…");draw()}
 const placeErr=(k,i)=>{if(W().k==="tropical"&&k==="gas"&&i>=5)return"⛽ Dockside Fuel can only be built on the coast (top row).";if(W().k==="beach"&&k==="civic"&&i>=5)return"🌅 Lighthouses can only be built on the coast (top row).";
@@ -1477,7 +1636,7 @@ function tick(now){
     elapsed+=dt;if(mode==="timed")timeVal-=dt;asv-=dt;if(asv<=0){asv=5;autosave()}
     syncOffers();
     if(ev.k){ev.t-=dt;if(ev.k==="storm"&&!ev.hit&&ev.t<=5){ev.hit=true;strike()}if(ev.k==="rocks"&&!ev.hit&&ev.t<=12.5){ev.hit=true;rockslide()}if(ev.k==="volcano"&&!ev.hit&&ev.t<=10){ev.hit=true;ashfall()}if(ev.k==="cruisein"&&ev.t<=0){ev.k="cruise";ev.t=18;note(evText("cruise"));sfx.coin&&sfx.coin();fxLayers()}if(ev.k==="fireworks"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=1.1;sceneBurst()}}if(ev.k==="party"||ev.k==="market"||ev.k==="parade"||ev.k==="game"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=.7;festFx()}}if(ev.t<=0){note(ev.k==="storm"?(W().k==="mountain"?"☀️ The blizzard has cleared.":W().k==="desert"?"☀️ The sandstorm has passed.":W().k==="lake"?"🌤️ The floodwater is going down.":W().k==="future"?"💡 The solar storm has passed. Power restored.":W().k==="tropical"?"🌤️ The cyclone has passed.":"☀️ The storm has passed."):ev.k==="snow"?"🌤️ Snow season is over.":ev.k==="rocks"?"🪨 The rockslide has settled.":ev.k==="peak"?"Peak season is over.":ev.k==="heat"?"🌤️ The heat wave has broken.":ev.k==="summer"?"Summer weekend is over.":ev.k==="expo"?"🎪 The Tech Expo has closed.":ev.k==="launch"?"🛰️ Successful launch! A new rocket is on the pad.":ev.k==="blackout"?"💡 Power is back on.":ev.k==="cruise"?"🛳️ The cruise ship has sailed.":ev.k==="luau"?"🌺 The luau is over.":ev.k==="volcano"?"🌋 The volcano has calmed down.":ev.k==="heritage"?"🎭 The Heritage Festival has wrapped up.":ev.k==="tours"?"The walking tours are done.":ev.k==="inspect"?"🔍 The inspector has left.":ev.k==="fishing"?"🏆 The fishing tournament is over.":ev.k==="mosquito"?"The mosquitoes are gone!":ev.k==="roadtrip"?"Road trip season is over.":ev.k==="offseason"?"🎟️ The tourists are back!":ev.k==="expansion"?"🚧 Park expansion complete.":ev.k==="fireworks"?"🎆 What a show!":"Market is back to normal.");ev.k=null;fxLayers()}}
-    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;note(evText(ev.k));fxLayers();if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<4;q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();buzz(20);showTip("storm","Storms can damage rented houses, cutting their rent in half. Tap a glowing red house to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
+    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;note(evText(ev.k));fxLayers();envEventStart(ev.k);if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<4;q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();buzz(20);showTip("storm","Storms can damage rented houses, cutting their rent in half. Tap a glowing red house to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
     updateTraffic(dt);ambient(dt);
     lots.forEach((l,i)=>{
       {const tr=traffic[i];if(tr&&tr.kind==="parked"&&!tr.truck&&tr.leaveIn==null){
@@ -1570,10 +1729,11 @@ function endGame(win){
   run=false;$("nxt").style.display="none";$("lc").style.display="none";$("buy").style.display="none";
   closeSheet();const tri=mode==="timed";if(!tri){store.del(KEY);setProg(win?lv+1:lv)}let h,adG=0;win?sfx.win():sfx.lose();
   const fin=win&&lv>=100;
-  if(win){race=false;const fe=Math.max(doneAt??elapsed,bonus&&bonus.done&&bonus.at!=null?bonus.at:0),st=starCount();const prev=best[lv]||0;best[lv]=Math.max(prev,st);const ps=meta.pr?Math.max(0,st-1):st,pp=meta.paid[lv]||0,lvG=Math.max(0,ps-pp),hdG=meta.hard&&!meta.hdp[lv]?2:0,twG=twist&&!meta.twp[lv]?2:0,gain=lvG+hdG+twG;adG=gain;meta.paid[lv]=Math.max(pp,ps);if(meta.hard)meta.hdp[lv]=1;if(twist)meta.twp[lv]=1;let chest=0;if(lv%5===0&&!meta.chest[lv]){meta.chest[lv]=1;chest=3+Math.floor(Math.random()*6)}if(!prev)meta.st.cleared++;if(st>=3)meta.st.three++;if(meta.hard)meta.st.hard++;if(twist)meta.st.tw++;meta.stars+=gain+chest;if(fin&&meta.pr>=10)meta.legend=1;let rec="";if(mode==="timed"){const T=meta.tm,ob=T.bt[lv];if(st>=3)T.l3[lv]=1;if(total-(doneAt??elapsed)<=10)T.photo++;T.s++;T.bs=Math.max(T.bs,T.s);T.top=Math.max(T.top,lv);if(!ob||fe<ob){T.bt[lv]=Math.round(fe);rec=ob?"new record!":"first record"}else rec="best "+ob+"s"}checkAch();store.set(BKEY,JSON.stringify(best));
+  if(win){race=false;const fe=Math.max(doneAt??elapsed,bonus&&bonus.done&&bonus.at!=null?bonus.at:0),st=starCount();const prev=best[lv]||0;best[lv]=Math.max(prev,st);const ps=meta.pr?Math.max(0,st-1):st,pp=meta.paid[lv]||0,lvG=Math.max(0,ps-pp),hdG=meta.hard&&!meta.hdp[lv]?2:0,twG=twist&&!meta.twp[lv]?2:0,gain=lvG+hdG+twG;adG=gain;meta.paid[lv]=Math.max(pp,ps);if(meta.hard)meta.hdp[lv]=1;if(twist)meta.twp[lv]=1;let chest=0,chE=0;if(lv%5===0&&!meta.chest[lv]&&!meta.chr[lv]){meta.chr[lv]=1;chE=1}if(!prev)meta.st.cleared++;if(st>=3)meta.st.three++;if(meta.hard)meta.st.hard++;if(twist)meta.st.tw++;meta.stars+=gain+chest;if(fin&&meta.pr>=10)meta.legend=1;let rec="";if(mode==="timed"){const T=meta.tm,ob=T.bt[lv];if(st>=3)T.l3[lv]=1;if(total-(doneAt??elapsed)<=10)T.photo++;T.s++;T.bs=Math.max(T.bs,T.s);T.top=Math.max(T.top,lv);if(!ob||fe<ob){T.bt[lv]=Math.round(fe);rec=ob?"new record!":"first record"}else rec="best "+ob+"s"}checkAch();store.set(BKEY,JSON.stringify(best));
     const bd=bonus&&bonus.done,pk=fe<=parT();
     h=signH("LEVEL "+lv,tri?"⏱ Time Trial won!":fin?"All 100 levels cleared! 🏆":"Complete! 🎉",6)+starsH(st)+'<div class="estat"><span'+(rec&&rec[0]!=="b"?' class="ok"':'')+'><i>⏱</i><b>'+Math.round(fe)+'s</b><small>'+(rec||"time")+'</small></span><span class="'+(bd?"ok":"no")+'"><i>🎯</i><b>'+(bd?"Done":"Missed")+'</b><small>bonus</small></span><span class="'+(pk?"ok":"no")+'"><i>⚡</i><b>'+parT()+'s</b><small>par</small></span><span><i>🏆</i><b>'+best[lv]+'/3</b><small>best</small></span></div>';
-    h+='<div class="rwwal egain"><div class="rwst"><svg viewBox="0 0 40 40" class="rwss"><path d="'+STARP+'" fill="#ffb300" stroke="#bf360c" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="rwwt"><b>+'+(gain+chest)+'</b><small>stars earned · total '+meta.stars+'</small></div><div class="rwchips">'+(lvG?'<span>⭐ +'+lvG+' new</span>':Math.max(pp,ps)>=(meta.pr?2:3)?'<span>✔ Level stars collected</span>':'<span>Beat '+(meta.pr?pp+1:pp)+'★ for more</span>')+(chest?'<span>🎁 Chest +'+chest+'</span>':'')+(hdG?'<span>💀 Hard +2</span>':'')+(twG?'<span>'+twist.ic+' Twist +2</span>':'')+'</div></div>';
+    h+='<div class="rwwal egain"><div class="rwst"><svg viewBox="0 0 40 40" class="rwss"><path d="'+STARP+'" fill="#ffb300" stroke="#bf360c" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="rwwt"><b>+'+(gain+chest)+'</b><small>stars earned · total '+meta.stars+'</small></div><div class="rwchips">'+(lvG?'<span>⭐ +'+lvG+' new</span>':Math.max(pp,ps)>=(meta.pr?2:3)?'<span>✔ Level stars collected</span>':'<span>Beat '+(meta.pr?pp+1:pp)+'★ for more</span>')+''+(hdG?'<span>💀 Hard +2</span>':'')+(twG?'<span>'+twist.ic+' Twist +2</span>':'')+'</div></div>';
+    if(chE)h+='<button class="echest" id="ech"><span class="echi">'+chestArt(0)+'</span><span class="echt"><b>Milestone chest earned!</b><small>Open it in Rewards</small></span><i>›</i></button>';
     if(win&&!tri&&lv%10===0&&!fin)h+='<div class="wihero sm" style="--wc:'+(WCOL[W(lv+1).k]||"#4caf50")+'"><span class="wiic">'+W(lv+1).ic+'</span><small>'+W().ic+' '+W().n+' complete!</small><b>Next: '+W(lv+1).n+'</b></div>';
     if(fin&&!tri)h+='<div class="lcd">'+(meta.pr>=10?'🏆 <b>Prestige 10 conquered. You are a Lot Flip Legend!</b> Thanks for playing every world.':'🌟 <b>All 10 worlds cleared!</b> Prestige from the Main Menu to start again at Rank '+(meta.pr+1)+'/10 for +10 ⭐. Each rank raises goals and trims your cash and time.')+'</div>'}
   else{const pc=Math.max(0,Math.min(100,Math.round(money/goal*100)));h=signH("TIME'S UP","⏱ Level "+lv+" Time Trial · so close!",99)+'<div class="lcd"><div class="rwsec">💰 Cash goal</div><span class="rwbar big"><i style="width:'+pc+'%"></i><span>'+fmt(money)+' of '+fmt(goal)+'</span></span><div class="rwsec" style="margin-top:8px">🏗️ Building goal</div><div>'+(objective&&objective.done?'✔ Complete':objLong())+'</div></div>'}
@@ -1582,7 +1742,7 @@ function endGame(win){
   h+='<button class="mbtn gold gbig" id="nx">'+nxt+'</button><div class="erow"><button class="etile" id="er" style="--c:#ffb300"><span>⭐</span>Rewards</button><button class="etile" id="el" style="--c:#29b6f6"><span>🗺️</span>Levels</button><button class="etile" id="em" style="--c:#8bc34a"><span>🏠</span>Menu</button></div>'+(win&&!tri?'<button class="etile ettr" id="et" style="--c:#ef5350"><span>⏱</span>Time Trial this level · beat the clock for exclusive rewards</button>':'');
   $("endbox").innerHTML='<button class="sx" id="ec" aria-label="Main menu">✕</button>'+h+adW+adL;$("end").style.display="flex";
   $("nx").onclick=()=>{if(tri)return startLevel();if(fin)return $("em").onclick();if(win)lv++;adMaybeInter(startLevel)};
-  if($("ead"))$("ead").onclick=()=>{const b=$("ead");if(win)adShowRw(()=>{meta.stars+=adG;saveMeta();menuRw();b.outerHTML='<div class="etile ettr" style="--c:#43a047"><span>✔</span>Stars doubled · +'+adG+' ⭐ added</div>';toast("🎬 Thanks for watching! +"+adG+" ⭐");sfx.coin()});else adShowRw(()=>{adCont=1;total+=30;timeVal=Math.max(0,timeVal)+30;$("end").style.display="none";run=true;paused=false;last=performance.now();toast("⏱ +30 seconds. Go!")})};if($("et"))$("et").onclick=()=>{mode="timed";startLevel()};$("el").onclick=()=>showLevels("end");$("er").onclick=()=>showRw("end");
+  if($("ead"))$("ead").onclick=()=>{const b=$("ead");if(win)adShowRw(()=>{meta.stars+=adG;saveMeta();menuRw();b.outerHTML='<div class="etile ettr" style="--c:#43a047"><span>✔</span>Stars doubled · +'+adG+' ⭐ added</div>';toast("🎬 Thanks for watching! +"+adG+" ⭐");sfx.coin()});else adShowRw(()=>{adCont=1;total+=30;timeVal=Math.max(0,timeVal)+30;$("end").style.display="none";run=true;paused=false;last=performance.now();toast("⏱ +30 seconds. Go!")})};if($("et"))$("et").onclick=()=>{mode="timed";startLevel()};$("el").onclick=()=>showLevels("end");$("er").onclick=()=>showRw("end");{const n=upAfford()+cosAfford()+chReady(),t=$("er");if(n){t.insertAdjacentHTML("beforeend",'<i class="bdg">'+n+"</i>");t.classList.add("hot")}}if($("ech"))$("ech").onclick=()=>{showRw("end");rwTab="bon";showRw("end",1);$("rw").querySelector(".box").scrollTop=0};
   $("em").onclick=()=>{mode="relaxed";$("end").style.display="none";$("ov").style.display="flex";updMenu()};$("ec").onclick=$("em").onclick;
 }
 
@@ -5123,7 +5283,7 @@ function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classL
   $("rent").textContent="$"+lots.reduce((a,l,i)=>a+(l.st==="rented"?rentOf(i)/3:0)+(l.hs&&S[l.hs].rev&&l.st==="ready"?S[l.hs].rev/3:0),0).toFixed(1)+"/s";
   const pc=Math.min(100,Math.round(money/goal*100));$("gbar").style.width=pc+"%";$("pct").textContent=pc+"%";
 
-  $("tut").textContent=tutText();setBonus();renderGoals();liveSheet();$("evt").textContent="";
+  $("tut").textContent=tutText();setBonus();renderGoals();liveSheet();affordUI();$("evt").textContent="";
   const cH=run&&money>=300&&builders<5,cT=run&&money>=250&&speed<2;
   $("hq").textContent=builders>=5?"MAX":"+$300";$("hire").classList.toggle("can",cH);$("hire").classList.toggle("off",builders>=5);
   $("spd").textContent=speed.toFixed(2).replace(/0$/,"")+"×";$("tq").textContent=speed>=2?"MAX":"$250";$("tools").classList.toggle("can",cT);$("tools").classList.toggle("off",speed>=2);
@@ -5222,15 +5382,9 @@ function canVib(){return!!((window.Capacitor&&window.Capacitor.isNativePlatform&
 function avUI(){const se=$("snd");if(se){se.textContent=snd?"🔊":"🔇";se.setAttribute("aria-label",snd?"Sound on":"Sound off")}
   ["msnd","psnd"].forEach(id=>{const e=$(id);if(e){e.textContent=(snd?"🔊 Sound: On":"🔇 Sound: Off");e.classList.toggle("on",snd)}});
   ["mvib","pvib"].forEach(id=>{const e=$(id);if(e){e.style.display=canVib()?"":"none";e.textContent=(vib?"📳 Vibration: On":"📴 Vibration: Off");e.classList.toggle("on",vib)}})}
-function vibTest(){const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
-  const native=!!(C&&C.isNativePlatform&&C.isNativePlatform()),avail=!!(C&&C.isPluginAvailable&&C.isPluginAvailable("Haptics"));
-  const info="App: "+(native?"yes":"no")+" · Haptics plugin: "+(H?(avail?"found":"found (not registered)"):"MISSING")+" · Vibration switch: "+(vib?"On":"Off");
-  if(!H){note("📳 "+info);return}
-  let p;try{p=H.impact({style:"HEAVY"})}catch(e){note("📳 "+info+" · Error: "+e.message);return}
-  Promise.resolve(p).then(()=>note("📳 Sent a buzz. "+info+" · If you felt nothing, check Settings → Sounds & Haptics → System Haptics.")).catch(e=>note("📳 "+info+" · Error: "+(e&&e.message||e)))}
 function setSnd(v){snd=v;store.set("lot_flip_snd",snd?"1":"0");avUI();if(snd)sfx.tap()}
 function setVib(v){vib=v;store.set("lot_flip_vib",vib?"1":"0");avUI();if(vib)buzz(30)}
-$("snd").onclick=()=>setSnd(!snd);{const t=$("abvt");if(t)t.onclick=vibTest}["msnd","psnd"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSnd(!snd)});["mvib","pvib"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setVib(!vib)});avUI();
+$("snd").onclick=()=>setSnd(!snd);["msnd","psnd"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSnd(!snd)});["mvib","pvib"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setVib(!vib)});avUI();
 
 /* ===== Rewards: permanent stars, upgrades, achievements, chests, daily streak, hard mode ===== */
 const TW={recession:{k:"recession",n:"Recession",ic:"📉",d:"Rents −40%"},rush:{k:"rush",n:"Rush Job",ic:"⚡",d:"Builds 1.5× faster, goal +30%"},squeeze:{k:"squeeze",n:"Tight Budget",ic:"💸",d:"Minimum starting cash"},storm:{k:"storm",n:"Storm Season",ic:"⛈️",d:"Frequent storms damage houses"}};
@@ -5404,7 +5558,7 @@ function spawnEmerg(kind,quiet){const k0=kind,wk=WORLDS[worldOf(lv)].k;kind=(EMA
  if(snd&&!QV.includes(kind)&&kind!=="cop"&&kind!=="aidcart"&&kind.charAt(0)!=="h"){tone(780,.28,"triangle",.03,0,560);tone(560,.28,"triangle",.03,.3,780)}
  if(!quiet)toast(wk==="future"?(EMSGF[k0]||EMSG[k0]):(EMSG[kind]||EMSG[k0]||EMSG.fire))}
 function repairCost(i){return Math.round(Math.max(80,val(i)*.1)*(1-.2*upT("shield"))*(fireReady()?.75:1))}
-function strike(){const o=$("stm");if(W().k==="desert"||W().k==="lake")noise(1.2,.08);else{if(o){o.classList.remove("bolt");void o.offsetWidth;o.classList.add("bolt")}sfx.rumble()}
+function strike(){envStrike();const o=$("stm");if(W().k==="desert"||W().k==="lake")noise(1.2,.08);else{if(o){o.classList.remove("bolt");void o.offsetWidth;o.classList.add("bolt")}sfx.rumble()}
  const c=lots.map((l,i)=>i).filter(i=>{const l=lots[i];return l.st==="rented"&&l.hs&&S[l.hs].cat==="h"&&!l.dmg});
  const beach=W().k==="beach"||W().k==="lake"||W().k==="tropical";let n=twist&&twist.k==="storm"||beach?2:1,hit=0;
  // Hurricanes in the beach world target beachfront (top row) homes first.
@@ -5460,10 +5614,10 @@ const WP_STALLS=[-49,-37,-25,-13,13,25,37,49],WP_TAKEN=[-49,-25,37,49],WP_FREE=W
 function sceneBurst(){const sc=$("scene");if(!sc)return;const W0=sc.clientWidth,x=W0*(.1+Math.random()*.8),y=10+Math.random()*60,h=Math.random()*360;tone(300+Math.random()*300,.2,"triangle",.03,0,100);
  for(let k=0;k<22;k++){const p=document.createElement("i");p.className="fwp";p.style.zIndex=90;const a=k/22*Math.PI*2,r=30+Math.random()*30;p.style.cssText+=";left:"+x+"px;top:"+y+"px;background:hsl("+(h+Math.random()*50)+",95%,62%);box-shadow:0 0 8px hsl("+h+",95%,62%);--dx:"+(Math.cos(a)*r).toFixed(0)+"px;--dy:"+(Math.sin(a)*r).toFixed(0)+"px";sc.appendChild(p);setTimeout(()=>p.remove(),1500)}}
 function quake(){const sc=$("scene");if(!sc)return;sc.classList.remove("quake");void sc.offsetWidth;sc.classList.add("quake");buzz(120);setTimeout(()=>sc.classList.remove("quake"),950)}
-function ashfall(){quake();const c=lots.map((l,i)=>i).filter(i=>{const l=lots[i];return l.st==="rented"&&l.hs&&S[l.hs].cat==="h"&&!l.dmg});sfx.rumble();buzz(40);
+function ashfall(){quake();envHit("ash");const c=lots.map((l,i)=>i).filter(i=>{const l=lots[i];return l.st==="rented"&&l.hs&&S[l.hs].cat==="h"&&!l.dmg});sfx.rumble();buzz(40);
  if(!c.length||Math.random()<.35)return toast("🌋 The ash blew out to sea. No damage!");const i=c[Math.floor(Math.random()*c.length)];lots[i].dmg=true;pop(i,"🌋",1);const e=els[i];if(e){e.classList.add("shk");setTimeout(()=>e.classList.remove("shk"),700)}
  toast("🌋 Falling ash damaged the "+S[lots[i].hs].n+" on Lot "+(i+1)+". Tap to repair.");draw()}
-function rockslide(){const c=lots.map((l,i)=>i).filter(i=>{const l=lots[i];return l.st==="rented"&&l.hs&&S[l.hs].cat==="h"&&!l.dmg}),fr=c.filter(i=>i<5),src=fr.length?fr:c;
+function rockslide(){envHit("slide");const c=lots.map((l,i)=>i).filter(i=>{const l=lots[i];return l.st==="rented"&&l.hs&&S[l.hs].cat==="h"&&!l.dmg}),fr=c.filter(i=>i<5),src=fr.length?fr:c;
  const t=[];for(let k=0;k<(Math.random()<.4?2:1)&&src.length;k++)t.push(src.splice(Math.floor(Math.random()*src.length),1)[0]);if(!t.length)t.push(-1);
  sfx.rumble();t.forEach((i,q)=>setTimeout(()=>dropRock(i,q===t.length-1),q*700))}
 function dropRock(i,last){if(!run)return;const sc=$("scene"),e=i>=0?els[i]:els[Math.floor(Math.random()*Math.min(5,els.length))];if(!e||!e.isConnected)return;
@@ -5505,7 +5659,7 @@ const ACH=[
 {id:"tm100",n:"Time Lord",d:"⏱ Win the Level 100 Time Trial",r:10,t:m=>m.tm.top>=100,un:"theme:victory"}];
 const MK="lot_flip_meta_v1",DST={flips:0,big:0,built:0,cleared:0,three:0,hard:0,tw:0};
 let meta=null,rwFrom="menu",twist=null;
-function loadMeta(){let d=null;try{d=JSON.parse(store.get(MK))}catch(e){}meta=Object.assign({stars:0,up:{},ach:{},chest:{},hard:false,pr:0,tips:{},streak:{day:"",n:0}},d||{});meta.st=Object.assign({},DST,meta.st||{});meta.up=meta.up||{};meta.ach=meta.ach||{};meta.chest=meta.chest||{};meta.streak=meta.streak||{day:"",n:0};meta.own=meta.own||{};meta.ws=meta.ws||{};meta.pr=Math.min(10,meta.pr||0);meta.eq=Object.assign({theme:"meadow",roof:"brick",car:"std"},meta.eq||{});meta.hdp=meta.hdp||{};meta.boost=meta.boost||0;
+function loadMeta(){let d=null;try{d=JSON.parse(store.get(MK))}catch(e){}meta=Object.assign({stars:0,up:{},ach:{},chest:{},hard:false,pr:0,tips:{},streak:{day:"",n:0}},d||{});meta.st=Object.assign({},DST,meta.st||{});meta.up=meta.up||{};meta.ach=meta.ach||{};meta.chest=meta.chest||{};meta.chr=meta.chr||{};meta.streak=meta.streak||{day:"",n:0};meta.own=meta.own||{};meta.ws=meta.ws||{};meta.pr=Math.min(10,meta.pr||0);meta.eq=Object.assign({theme:"meadow",roof:"brick",car:"std"},meta.eq||{});meta.hdp=meta.hdp||{};meta.boost=meta.boost||0;
   // Stars for each level are now paid once per prestige rank, shared by Timed and Relaxed. Older saves start from the best of both modes.
   if(!meta.paid){meta.paid={};meta.twp={};["timed","relaxed"].forEach(m=>{try{const b=JSON.parse(store.get("lot_flip_best_v1_"+m)||"{}");for(const k in b){const v=meta.pr?Math.max(0,b[k]-1):b[k];meta.paid[k]=Math.max(meta.paid[k]||0,v);if(b[k]>0)meta.twp[k]=1}}catch(e){}})}
   meta.twp=meta.twp||{};meta.tm=Object.assign({l3:{},photo:0,s:0,bs:0,top:0,bt:{}},meta.tm||{});
@@ -5518,7 +5672,7 @@ const dayStr=o=>new Date(Date.now()-(o||0)*864e5).toLocaleDateString("en-CA");
 const dailyDue=()=>meta.streak.day!==dayStr();
 function dailyAmt(){const n=meta.streak.day===dayStr(1)?meta.streak.n+1:1;return{n,r:[1,1,2,2,3,3,5][(n-1)%7]}}
 function claimDaily(){if(!dailyDue())return;const d=dailyAmt();meta.streak={day:dayStr(),n:d.n};meta.stars+=d.r;checkAch();toast("🎁 Day "+d.n+" streak! +"+d.r+" ⭐");sfx.coin();menuRw();remindSched()}
-function menuRw(){if(!meta)return;{const n=upAfford()+cosAfford();$("brw").innerHTML='<span class="ti">⭐</span>'+(n?'<i class="bdg g">'+n+'</i>':'')+'<b>Rewards</b><small>'+meta.stars+' ⭐</small>';$("brw").classList.toggle("hot",n>0);const nA=Object.keys(meta.ach).length;$("mst").innerHTML='<span class="ms1"><i>⭐</i>'+meta.stars+'<small>stars</small></span><span class="ms2"><i>🏆</i>'+nA+'/'+ACH.length+'<small>trophies</small></span><span class="ms3"><i>🔥</i>'+(meta.streak.n||0)+'<small>day streak</small></span>'+(meta.pr?'<span class="ms4"><i>👑</i>'+meta.pr+'<small>rank</small></span>':'')}const b=$("bdr"),due=dailyDue();b.style.display=due?"flex":"none";if(due){const d=dailyAmt();b.innerHTML='<span class="ti">🎁</span><i class="bdg">+'+d.r+'</i><b>Daily</b><small>Day '+d.n+'</small>'}{prc=false;const pg=getProg(),ok=!!(pg&&pg.lv>100&&meta.pr<10),b2=$("bpr");b2.style.display=ok?"flex":"none";if(ok)b2.innerHTML='<span class="ti">🔄</span><span class="pt"><b>Prestige → Rank '+(meta.pr+1)+'/10</b><small>+10 ⭐ · tougher run</small></span>'}$("bhd").classList.toggle("active",meta.hard);$("bhd").innerHTML='<span class="ti">💀</span><b>Hard</b><small><i class="sw"></i>'+(meta.hard?"ON":"OFF")+'</small>'}
+function menuRw(){if(!meta)return;{const n=upAfford()+cosAfford()+chReady();$("brw").innerHTML='<span class="ti">⭐</span>'+(n?'<i class="bdg g">'+n+'</i>':'')+'<b>Rewards</b><small>'+meta.stars+' ⭐</small>';$("brw").classList.toggle("hot",n>0);const nA=Object.keys(meta.ach).length;$("mst").innerHTML='<span class="ms1"><i>⭐</i>'+meta.stars+'<small>stars</small></span><span class="ms2"><i>🏆</i>'+nA+'/'+ACH.length+'<small>trophies</small></span><span class="ms3"><i>🔥</i>'+(meta.streak.n||0)+'<small>day streak</small></span>'+(meta.pr?'<span class="ms4"><i>👑</i>'+meta.pr+'<small>rank</small></span>':'')}const b=$("bdr"),due=dailyDue();b.style.display=due?"flex":"none";if(due){const d=dailyAmt();b.innerHTML='<span class="ti">🎁</span><i class="bdg">+'+d.r+'</i><b>Daily</b><small>Day '+d.n+'</small>'}{prc=false;const pg=getProg(),ok=!!(pg&&pg.lv>100&&meta.pr<10),b2=$("bpr");b2.style.display=ok?"flex":"none";if(ok)b2.innerHTML='<span class="ti">🔄</span><span class="pt"><b>Prestige → Rank '+(meta.pr+1)+'/10</b><small>+10 ⭐ · tougher run</small></span>'}$("bhd").classList.toggle("active",meta.hard);$("bhd").innerHTML='<span class="ti">💀</span><b>Hard</b><small><i class="sw"></i>'+(meta.hard?"ON":"OFF")+'</small>'}
 // Rewards screen: wallet header, tabs, upgrade cards, cosmetic previews, trophy progress, daily + chest tracker.
 let rwTab="up",rwLast=null;
 const UPC={shield:"#5c6bc0",cash:"#43a047",crew:"#fb8c00",buyer:"#ec407a",rent:"#8d6e63",permit:"#7e57c2",team:"#26a69a"};
@@ -5533,12 +5687,78 @@ function cosArt(cat,k,it){
   const car=(x,c)=>'<g transform="translate('+x+' 18)"><path d="M2 12 q0-5 5-5 h4 l4-5 h10 l5 5 h3 q3 0 3 3 v3 H2z" fill="'+c+'" stroke="#263238" stroke-width=".9"/><path d="M16 3 h8 l4 4 h-12z" fill="#b3e5fc"/><circle cx="9" cy="14" r="3" fill="#212121"/><circle cx="27" cy="14" r="3" fill="#212121"/><circle cx="9" cy="14" r="1.2" fill="#bdbdbd"/><circle cx="27" cy="14" r="1.2" fill="#bdbdbd"/></g>';
   const road='<rect width="80" height="44" fill="#cfd8dc"/><rect y="30" width="80" height="14" fill="#455a64"/><path d="M0 37 H80" stroke="#ffd54f" stroke-width="1.2" stroke-dasharray="5 4"/>';
   return '<svg viewBox="0 0 80 44" class="cart">'+road+(it.v?car(22,it.v):'<g transform="scale(.62) translate(4 18)">'+car(0,"#e53935")+car(40,"#1e88e5")+car(80,"#fdd835")+'</g>')+'</svg>'}
+const CHDEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
+'<linearGradient id="chWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8743a"/><stop offset=".55" stop-color="#8a4e22"/><stop offset="1" stop-color="#5e3214"/></linearGradient>'+
+'<linearGradient id="chLidW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98447"/><stop offset=".6" stop-color="#9a5a28"/><stop offset="1" stop-color="#6e3d18"/></linearGradient>'+
+'<linearGradient id="chGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".35" stop-color="#ffd54a"/><stop offset=".7" stop-color="#f0a818"/><stop offset="1" stop-color="#b86e00"/></linearGradient>'+
+'<linearGradient id="chGoldV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c47a00"/><stop offset=".3" stop-color="#ffe066"/><stop offset=".55" stop-color="#ffc928"/><stop offset="1" stop-color="#b56b00"/></linearGradient>'+
+'<radialGradient id="chGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8d0"/><stop offset=".45" stop-color="#ffd54a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9800" stop-opacity="0"/></radialGradient>'+
+'</defs></svg>';
+function chestArt(open){
+  const rv=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="1.9" fill="#fff6c8" stroke="#8a5300" stroke-width=".7"/>';
+  const body=
+   '<ellipse cx="60" cy="99" rx="50" ry="4.5" fill="#000" opacity=".28"/>'+
+   '<rect x="10" y="48" width="100" height="49" rx="6" fill="url(#chWood)" stroke="#3b1d08" stroke-width="2.6"/>'+
+   '<path d="M12 64.5H108M12 80.5H108" stroke="#3b1d08" stroke-opacity=".45" stroke-width="1.6"/>'+
+   '<path d="M34 54q8 2 16 0M64 70q10 2 18-1M38 86q8 2 14 0M80 56q6 1.5 10 0" stroke="#fff" stroke-opacity=".12" stroke-width="1.4" fill="none" stroke-linecap="round"/>'+
+   '<rect x="17" y="48" width="12" height="49" fill="url(#chGoldV)" stroke="#7a4600" stroke-width="1.4"/>'+
+   '<rect x="91" y="48" width="12" height="49" fill="url(#chGoldV)" stroke="#7a4600" stroke-width="1.4"/>'+
+   '<rect x="10" y="88" width="100" height="9" rx="3" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.4"/>'+
+   rv(23,55)+rv(23,72)+rv(97,55)+rv(97,72)+rv(16,92.5)+rv(104,92.5)+rv(46,92.5)+rv(74,92.5)+
+   '<path d="M47 50H73V66Q73 76 60 80Q47 76 47 66Z" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.6"/>'+
+   '<path d="M50 53H70V65Q70 72.5 60 76Q50 72.5 50 65Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>'+
+   '<circle cx="60" cy="62" r="3.6" fill="#3b1d08"/><path d="M58.4 63.5H61.6L62.6 71H57.4Z" fill="#3b1d08"/>'+
+   '<path d="M14 52Q14 50 16 50H104" stroke="#fff" stroke-opacity=".18" stroke-width="2" fill="none"/>';
+  const lid=
+   '<path d="M8 50V33Q8 12 60 12Q112 12 112 33V50Z" fill="url(#chLidW)" stroke="#3b1d08" stroke-width="2.6" stroke-linejoin="round"/>'+
+   '<path d="M16 46V33Q17 19 28 16.5V46Z" fill="url(#chGoldV)" stroke="#7a4600" stroke-width="1.4"/>'+
+   '<path d="M104 46V33Q103 19 92 16.5V46Z" fill="url(#chGoldV)" stroke="#7a4600" stroke-width="1.4"/>'+
+   '<path d="M20 22Q60 6 100 22" stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+   '<path d="M40 30q10 2 20 0M66 26q8 1.5 16 0" stroke="#fff" stroke-opacity=".12" stroke-width="1.4" fill="none" stroke-linecap="round"/>'+
+   '<rect x="6" y="43" width="108" height="9" rx="3.5" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.6"/>'+
+   rv(14,47.5)+rv(106,47.5)+rv(38,47.5)+rv(82,47.5)+rv(22,26)+rv(98,26)+
+   '<path d="M53 43H67V50Q60 54 53 50Z" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.3"/>';
+  const inner='<g class="chin"><path d="M12 50Q12 44 18 44H102Q108 44 108 50V54H12Z" fill="#2a1306" stroke="#3b1d08" stroke-width="2"/>'+
+   '<ellipse class="chgl" cx="60" cy="47" rx="44" ry="9" fill="url(#chGlow)"/></g>';
+  return '<svg viewBox="0 -30 120 134" class="chsv'+(open?' isopen':'')+'">'+(open?inner:'')+'<g class="chbd">'+body+'</g>'+
+   '<g class="chlid">'+lid+'</g></svg>';
+}
+
+document.body.insertAdjacentHTML("afterbegin",CHDEFS);
+const chReady=()=>meta&&meta.chr?Object.keys(meta.chr).length:0;
+let chS=null;
+function chestOpen(l){if(!meta.chr[l]||chS)return;const amt=3+Math.floor(Math.random()*6);
+  delete meta.chr[l];meta.chest[l]=1;meta.stars+=amt;saveMeta();checkAch();menuRw();  // stars saved before the show, so nothing is lost if the app closes
+  chS={l,amt,step:0,t:[]};const o=$("cho");o.className="ov";$("chts").textContent="Level "+l+" milestone";$("chsp").setAttribute("d",STARP);
+  $("chn").textContent="0";$("chamt").classList.remove("on");$("chfx").innerHTML="";$("chbig").className="chbig";$("chbig").innerHTML=chestArt(1);
+  $("chhint").textContent="Tap the chest to open it!";o.style.display="flex";if(snd)sfx.tap()}
+function chAt(ms,f){chS.t.push(setTimeout(f,ms))}
+function chGo(){if(!chS||chS.step)return;chS.step=1;const o=$("cho"),c=$("chbig"),red=matchMedia("(prefers-reduced-motion: reduce)").matches;o.classList.add("go");
+  if(red)return chEnd();
+  c.classList.add("shk");[0,280,560].forEach(t=>chAt(t,()=>{buzz(20);if(snd)sfx.tap()}));
+  chAt(850,()=>{c.classList.remove("shk");c.classList.add("opn");o.classList.add("opn");buzz(60);if(snd){sfx.win()}chBurst()});
+  chAt(2500,chEnd)}
+function chBurst(){const fx=$("chfx"),wr=$("chbig").getBoundingClientRect(),fr=fx.getBoundingClientRect(),am=$("chamt").getBoundingClientRect();
+  const x0=wr.left+wr.width/2-fr.left,y0=wr.top+wr.height*.5-fr.top,tx=am.left+am.width/2-fr.left-x0,ty=am.top+am.height/2-fr.top-y0;
+  const n=Math.min(18,Math.max(8,chS.amt*2));let h="";
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,d=90+Math.random()*90;
+    h+='<span class="cs" style="left:'+x0+'px;top:'+y0+'px;--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-30)+'px;--tx:'+Math.round(tx)+'px;--ty:'+Math.round(ty)+'px;--s:'+(.8+Math.random()*.6).toFixed(2)+';--r:'+Math.round((Math.random()-.5)*300)+'deg;animation-delay:'+(i*35)+'ms"><svg viewBox="0 0 40 40"><path d="'+STARP+'" fill="#ffca28" stroke="#bf360c" stroke-width="1.8"/></svg></span>'}
+  for(let i=0;i<8;i++){const a=Math.random()*Math.PI*2,d=70+Math.random()*90;h+='<i class="tw" style="left:'+(x0+Math.cos(a)*d)+'px;top:'+(y0-40+Math.sin(a)*d*.7)+'px;animation-delay:'+(Math.random()*1.6).toFixed(2)+'s"></i>'}
+  fx.innerHTML=h;
+  chAt(500,()=>$("chamt").classList.add("on"));
+  for(let k=1;k<=chS.amt;k++)chAt(650+k*Math.min(140,900/chS.amt),()=>{if(!chS)return;$("chn").textContent=k;const e=$("chamt");e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump");if(snd)sfx.coin()})}
+function chEnd(){if(!chS)return;chS.t.forEach(clearTimeout);chS.t=[];chS.step=2;const o=$("cho"),c=$("chbig");
+  c.classList.remove("shk");c.classList.add("opn");o.classList.add("opn","done","go");$("chn").textContent=chS.amt;$("chamt").classList.add("on");
+  if(!$("chfx").innerHTML){chBurst();chS.t.forEach(clearTimeout);chS.t=[];$("chamt").classList.add("on")}}
+function chClose(){if(!chS)return;chS.t.forEach(clearTimeout);chS=null;$("cho").style.display="none";$("cho").className="ov";$("chfx").innerHTML="";if(snd)sfx.tap();
+  if($("rw").style.display==="flex")showRw(rwFrom,1);menuRw()}
+$("cho").onclick=e=>{if(!chS)return;if(e.target.closest("#chok"))return chClose();if(chS.step===0)return chGo();if(chS.step===1)return chEnd()};
 function chestSvg(open){return open?'<svg viewBox="0 0 40 34"><path d="M5 14 L9 3 H31 L35 14z" fill="#8d5524" stroke="#3e2723" stroke-width="1.3"/><rect x="4" y="14" width="32" height="17" rx="2" fill="#a1662f" stroke="#3e2723" stroke-width="1.3"/><rect x="4" y="19" width="32" height="3" fill="#ffca28"/><circle cx="14" cy="13" r="3" fill="#ffd54f" stroke="#e65100" stroke-width=".8"/><circle cx="21" cy="11" r="3" fill="#ffd54f" stroke="#e65100" stroke-width=".8"/><circle cx="27" cy="13" r="3" fill="#ffd54f" stroke="#e65100" stroke-width=".8"/></svg>':'<svg viewBox="0 0 40 34"><path d="M4 15 q0-11 16-11 q16 0 16 11z" fill="#a1662f" stroke="#3e2723" stroke-width="1.3"/><rect x="4" y="15" width="32" height="16" rx="2" fill="#8d5524" stroke="#3e2723" stroke-width="1.3"/><rect x="4" y="13" width="32" height="3.5" fill="#ffca28" stroke="#3e2723" stroke-width=".8"/><rect x="17" y="12" width="6" height="8" rx="1" fill="#ffd54f" stroke="#3e2723" stroke-width="1"/><path d="M10 5 v26 M30 5 v26" stroke="#ffca28" stroke-width="2"/></svg>'}
 function showRw(from,keep){
-  if(!keep){rwFrom=from||"menu";rwTab="up";rwLast=null}
+  if(!keep){rwFrom=from||"menu";rwTab=chReady()?"bon":"up";rwLast=null}
   const box=$("rw").querySelector(".box"),sc=keep?box.scrollTop:0,ua=upAfford(),ca=cosAfford(),nA=Object.keys(meta.ach).length;
   $("rwsub").innerHTML='<div class="rwst"><svg viewBox="0 0 40 40" class="rwss"><path d="M20 2l5.3 11.2 12.2 1.5-9 8.5 2.3 12.1L20 29.4 9.2 35.3l2.3-12.1-9-8.5 12.2-1.5z" fill="#ffb300" stroke="#bf360c" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 7l3.6 7.6 6 .8" fill="none" stroke="#fff8e1" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg></div><div class="rwwt"><b class="rwn'+(keep&&rwLast?" bump":"")+'">'+meta.stars+'</b><small>stars to spend</small></div><div class="rwchips"><span>🏆 '+nA+'/'+ACH.length+'</span><span>🔥 '+(meta.streak.n||0)+'-day</span>'+(meta.pr?'<span>👑 Rank '+meta.pr+'</span>':'')+'</div>'+(meta.hard?'<div class="rwhard">💀 Hard Mode is ON, so upgrades are paused (you can still buy them).</div>':'');
-  const tb=[["up","⚡","Upgrades",ua],["cos","🎨","Style",ca],["ach","🏆","Trophies",0],["bon","🎁","Bonuses",dailyDue()?1:0]];
+  const tb=[["up","⚡","Upgrades",ua],["cos","🎨","Style",ca],["ach","🏆","Trophies",0],["bon","🎁","Bonuses",(dailyDue()?1:0)+chReady()]];
   let h='<div class="rwtabs">'+tb.map(t=>'<button class="rwt'+(rwTab===t[0]?" on":"")+'" data-tab="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+(t[3]?'<i>'+t[3]+'</i>':'')+'</button>').join("")+'</div><div class="rwpane">';
   if(rwTab==="up"){
     h+='<div class="rwhint">Permanent boosts for every level. Stars carry over between levels and modes.</div>';
@@ -5556,13 +5776,16 @@ function showRw(from,keep){
   else{
     const due=dailyDue(),dn=due?dailyAmt().n:meta.streak.n,wk=((dn-1)%7+7)%7,R=[1,1,2,2,3,3,5];
     h+='<div class="rwsec">🔥 Daily streak</div><div class="rwhint">Open the game each day. Day 7 pays the most, then the week starts over.</div><div class="dweek">'+R.map((r,i)=>{const st=i<wk||(!due&&i===wk)?"got":due&&i===wk?"now":"";return '<button class="dday '+st+'"'+(st==="now"?' data-daily="1"':'')+'><small>Day '+(i+1)+'</small><span>'+(i===6?"🎁":"⭐")+'</span><b>+'+r+'</b></button>'}).join("")+'</div>'+(due?'<button class="mbtn gold" data-daily="1">🎁 Claim today: +'+R[wk]+' ⭐</button>':'<div class="rwhint ok">✔ Claimed today. Come back tomorrow.</div>');
-    const opened=Object.keys(meta.chest).length,lvs=Array.from({length:20},(_,i)=>(i+1)*5),nxt=lvs.find(l=>!meta.chest[l]);
-    h+='<div class="rwsec">🧰 Milestone chests <span>'+opened+'/20</span></div><div class="rwhint">Clear Level 5, 10, 15… for a chest of 3–8 ⭐.</div><div class="chgrid">'+lvs.map(l=>'<div class="chest'+(meta.chest[l]?" open":l===nxt?" next":"")+'">'+chestSvg(!!meta.chest[l])+'<small>Lv '+l+'</small></div>').join("")+'</div>'}
-  $("rwb").innerHTML=h+'</div>';["ov","end"].forEach(x=>$(x).style.display="none");$("rw").style.display="flex";box.scrollTop=sc;rwLast=null}
-$("rwb").onclick=e=>{const tbb=e.target.closest("[data-tab]");if(tbb){rwTab=tbb.dataset.tab;showRw(rwFrom,1);$("rw").querySelector(".box").scrollTop=0;return}
+    const opened=Object.keys(meta.chest).length,lvs=Array.from({length:20},(_,i)=>(i+1)*5),rdy=lvs.filter(l=>meta.chr[l]),nxt=lvs.find(l=>!meta.chest[l]&&!meta.chr[l]);
+    h+='<div class="rwsec">🧰 Milestone chests <span>'+opened+'/20 opened</span></div>';
+    if(rdy.length)h+='<button class="chhero" data-chest="'+rdy[0]+'"><span class="chhi">'+chestArt(0)+'</span><span class="chht"><b>'+(rdy.length>1?rdy.length+' chests':'A chest')+' ready to open!</b><small>Level '+rdy[0]+' milestone · tap to open</small></span></button>';
+    else h+='<div class="rwhint">Clear Level 5, 10, 15… to earn a chest of 3–8 ⭐, then open it here.</div>';
+    h+='<div class="chgrid">'+lvs.map(l=>{const o=meta.chest[l],r=meta.chr[l];return'<div class="chest'+(o?" open":r?" rdy":l===nxt?" next":"")+'"'+(r?' data-chest="'+l+'"':'')+'>'+chestArt(!!o)+'<small>'+(o?"✓ ":"")+(r?"Open!":"Lv "+l)+'</small></div>'}).join("")+'</div>'}
+  $("rwb").innerHTML=h+'</div>';["ov","end","ls"].forEach(x=>$(x).style.display="none");$("rw").style.display="flex";box.scrollTop=sc;rwLast=null}
+$("rwb").onclick=e=>{{const cz=e.target.closest("[data-chest]");if(cz){chestOpen(+cz.dataset.chest);return}}const tbb=e.target.closest("[data-tab]");if(tbb){rwTab=tbb.dataset.tab;showRw(rwFrom,1);$("rw").querySelector(".box").scrollTop=0;return}
   if(e.target.closest("[data-daily]")){claimDaily();showRw(rwFrom,1);return}
   const cb=e.target.closest("[data-c]");if(cb){rwLast=cb.dataset.c;cosClick(cb.dataset.c);return}{const bb=e.target.closest("[data-boost]");if(bb){if(meta.boost)return toast("💼 Boost already waiting for your next level.");starConfirm("💼","Investor Boost","+"+fmt(BOOST.cash)+" starting cash on your next level. Used once.",BOOST.c,()=>{if(meta.boost)return;meta.stars-=BOOST.c;meta.boost=1;saveMeta();sfx.coin();showRw(rwFrom,1)});return}}const b=e.target.closest("[data-u]");if(!b)return;const k=b.dataset.u,u=UP[k],t=meta.up[k]||0;if(t>=u.c.length)return toast("Already maxed.");starConfirm(u.ic,u.n+" · Tier "+(t+1)+" of "+u.c.length,u.d,u.c[t],()=>{const t2=meta.up[k]||0;if(t2!==t)return;meta.stars-=u.c[t];meta.up[k]=t+1;saveMeta();sfx.coin();rwLast=k;showRw(rwFrom,1)})};
-$("rwx").onclick=()=>{$("rw").style.display="none";$(rwFrom==="end"?"end":"ov").style.display="flex";menuRw()};
+$("rwx").onclick=()=>{$("rw").style.display="none";if(rwFrom==="ls"){lsApply();levelSplash()}else $(rwFrom==="end"?"end":"ov").style.display="flex";menuRw()};
 $("brw").onclick=()=>showRw("menu");$("bdr").onclick=claimDaily;
 $("bhd").onclick=()=>{meta.hard=!meta.hard;saveMeta();menuRw();toast(meta.hard?"Hard Mode ON: upgrades off, +2 ⭐ the first time you beat each level on Hard.":"Hard Mode OFF.")};
 let tipT,prc=false;
