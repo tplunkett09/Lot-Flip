@@ -889,7 +889,8 @@ body.bub #lvl small{color:#fff59d}
 body.bub .hrow .pbtn{width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%;border:2px solid #3e2723;font-size:17px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffe082,#ffa000);color:#4e2a00;box-shadow:0 3px 0 #3e2723,inset 0 2px 0 rgba(255,255,255,.55)}
 body.bub .hrow #bp{background:linear-gradient(180deg,#64b5f6,#1e88e5);color:#fff}
 body.bub .hrow .pbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #3e2723,inset 0 2px 0 rgba(255,255,255,.55)}
-body.bub .hsub{gap:6px}
+body.bub .hsub{gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) auto}
+body.bub #tools,body.bub #hire{gap:3px}body.bub .hchip b{white-space:nowrap}body.bub .hchip em{white-space:nowrap}
 body.bub .hchip{position:relative;min-height:34px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);padding:2px 7px 2px 3px;gap:4px;min-width:0;overflow:hidden;font-size:12.5px;justify-content:flex-start;color:#fff}
 body.bub .hchip .hci{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-style:normal;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.3)}
 body.bub #hire{--c:#ff9800}body.bub #tools{--c:#29b6f6}
@@ -5686,12 +5687,12 @@ function adInit(){const M=adPlug();if(!M)return;
 function adShowRw(onEarn){const M=adPlug();if(!M||!adRw||adBusy)return toast("No ad is ready right now. Try again in a moment.");
   adBusy=true;adRw=false;let got=false,fin=false,h=null;
   const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadRw();if(got)onEarn();else toast("The ad closed before the end, so there's no reward this time.")};
-  M.addListener("onRewardedVideoAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
+  Promise.resolve(M.addListener("onRewardedVideoAdDismissed",end)).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showRewardVideoAd().then(()=>{got=true}).catch(()=>setTimeout(end,800))}
 // Between-levels ad: only after the player taps Next, never during play or Time Trials.
 function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.interFrom)return next();adN=(+store.get("lot_flip_adn")||0)+1;store.set("lot_flip_adn",String(adN));if(!adIn||adBusy||adN%ADMOB.interEvery)return next();
   adBusy=true;adIn=false;let fin=false,h=null;const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadIn();next()};
-  M.addListener("interstitialAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
+  Promise.resolve(M.addListener("interstitialAdDismissed",end)).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showInterstitial().catch(()=>end())}
 function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";vib=store.get("lot_flip_vib")!=="0";avUI()},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
