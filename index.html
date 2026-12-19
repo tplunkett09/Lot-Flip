@@ -593,6 +593,7 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 #bhd.active .sw{background:#e53935}#bhd.active .sw::after{transform:translateX(10px)}
 #bhd.active{background:rgba(229,57,53,.16);border-color:rgba(229,57,53,.5)}#bhd.active small{color:#ff8a80}
 #bhd:not(.active) .ti{filter:grayscale(.6) brightness(.8)}
+.pzset{margin:0 0 10px}
 .mfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px}
 .mchip{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.22);color:#e8f5e9;font:inherit;font-size:12px;font-weight:700;border-radius:999px;min-height:34px;padding:0 12px;cursor:pointer}
 .mchip.on{background:rgba(124,214,95,.25);border-color:#7ed65f}
@@ -1003,7 +1004,7 @@ body.bub #goals{font-size:14px}
     <div class="mplay"><button class="pbig gold" id="bc" style="display:none"></button><button class="pbig" id="go"></button></div>
   <div class="mdock"><button class="mtile" id="bl" style="display:none;--c:#29b6f6"><span class="ti">🗺️</span><b>Levels</b><small>Worlds</small></button><button class="mtile" id="brw" style="--c:#ffb300"></button><button class="mtile gift" id="bdr" style="display:none;--c:#ff7043"></button><button class="mtile" id="bhd" style="--c:#e53935"><b>Hard</b></button></div>
   <button class="mbanner" id="bpr" style="display:none"></button>
-  <div class="mfoot"><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
+  <div class="mfoot"><button class="mchip" id="msnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="mvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
 </div></div>
 
 <div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Ads:</b> Lot Flip shows ads from Google AdMob to help pay for the game: a short ad between some levels (from Level 6), and optional reward ads you choose to watch. To show and measure ads, Google may collect your device's advertising ID (only if you allow tracking), approximate location from your IP address, and how you interact with ads. Lot Flip itself has no accounts or analytics and doesn't sell your data. You can say no to tracking and still play; you'll just see less personalized ads.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. It stays until you delete the app, which erases it. Because nothing is sent to us, there is nothing for us to keep or delete.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>Questions? Use the support link below, which also has the full policy.</p><button class="mbtn line" id="abpv" style="display:none;margin:4px 0">🛡️ Ad privacy choices</button><h3>Support</h3><p><a href="https://lotflipapp.github.io/Support/Support.html" target="_blank" rel="noopener">lotflipapp.github.io/support</a><br><a href="https://lotflipapp.github.io/Privacy/Privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
@@ -1012,6 +1013,7 @@ body.bub #goals{font-size:14px}
   <button class="sx" id="pzc" aria-label="Resume">✕</button>
   <div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="pzic"><i></i><i></i></span><span class="mlt" style="--i:0">P</span><span class="mlt" style="--i:1">A</span><span class="mlt" style="--i:2">U</span><span class="mlt" style="--i:3">S</span><span class="mlt" style="--i:4">E</span><span class="mlt g" style="--i:5">D</span></h2><div class="mtag" id="pzi">Take a breather</div></div></div></div>
   <p class="pzf"><span class="zz">z</span><span class="zz">z</span><span class="zz">z</span> Timers and construction are frozen.</p>
+  <div class="mfoot pzset"><button class="mchip" id="psnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="pvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button></div>
   <button class="pbig" id="br"><span class="pi">▶</span><span class="pt"><b>Resume</b><small>Back to building</small></span></button>
   <div class="mdock"><button class="mtile" id="bs" style="--c:#29b6f6"><span class="ti">💾</span><b>Save</b><small>Keep progress</small></button><button class="mtile" id="brs" style="--c:#ff9800"><span class="ti">🔄</span><b>Restart</b><small>This level</small></button><button class="mtile" id="bm" style="--c:#66bb6a"><span class="ti">🏠</span><b>Menu</b><small>Main menu</small></button></div>
 </div></div>
@@ -1341,11 +1343,11 @@ function mergeModes(){try{if(store.get("lot_flip_progress_v2")!==null||store.get
   const b=B("timed"),br=B("relaxed");for(const k in br)b[k]=Math.max(b[k]||0,br[k]);store.set("lot_flip_best_v2",JSON.stringify(b));
   const sv=store.get("lot_flip_save_v2_"+far)||store.get("lot_flip_save_v2_"+oth);if(sv){const d=JSON.parse(sv);d.mode="relaxed";d.total=0;d.timeVal=0;store.set("lot_flip_save_v3",JSON.stringify(d))}}catch(e){}}
 
-let snd=store.get("lot_flip_snd")!=="0",AC=null;
+let snd=store.get("lot_flip_snd")!=="0",vib=store.get("lot_flip_vib")!=="0",AC=null;
 function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
 function tone(f,d,ty,v,dl,f2){if(!snd)return;try{const c=ctx(),t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}catch(e){}}
 function noise(d,v){if(!snd)return;try{const c=ctx(),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),g=c.createGain();g.gain.value=v||.1;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}catch(e){}}
-function buzz(ms){if(!snd)return;const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H){try{H.impact({style:ms>=50?"HEAVY":ms>=25?"MEDIUM":"LIGHT"})}catch(e){}return}if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+function buzz(ms){if(!vib)return;const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H){try{H.impact({style:ms>=50?"HEAVY":ms>=25?"MEDIUM":"LIGHT"})}catch(e){}return}if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 const sfx={
  tap(){tone(520,.06,"triangle",.05)},
  coin(){tone(880,.09,"square",.04);tone(1320,.12,"square",.04,.07)},
@@ -5206,7 +5208,13 @@ function devUI(){let b=$("devb");if(!DEV){if(b)b.remove();return}if(b)return;b=d
   b.onclick=()=>{if(run&&!paused){money+=5000;toast("🛠 +$5,000");draw()}else if(meta){meta.stars+=100;saveMeta();menuRw();toast("🛠 +100 ⭐")}};document.body.appendChild(b)}
 {let tc=0,tt0=0;$("ttl").addEventListener("click",()=>{const t=Date.now();tc=t-tt0<800?tc+1:1;tt0=t;if(tc>=7&&DEV){tc=0;DEV=false;try{localStorage.removeItem("lot_flip_dev")}catch(e){}devUI();updMenu();toast("Dev mode OFF")}})}
 devUI();
-$("snd").textContent=snd?"🔊":"🔇";$("snd").onclick=()=>{snd=!snd;store.set("lot_flip_snd",snd?"1":"0");$("snd").textContent=snd?"🔊":"🔇";if(snd)sfx.tap()};
+function canVib(){return!!((window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||navigator.vibrate)}
+function avUI(){const se=$("snd");if(se){se.textContent=snd?"🔊":"🔇";se.setAttribute("aria-label",snd?"Sound on":"Sound off")}
+  ["msnd","psnd"].forEach(id=>{const e=$(id);if(e){e.textContent=(snd?"🔊 Sound: On":"🔇 Sound: Off");e.classList.toggle("on",snd)}});
+  ["mvib","pvib"].forEach(id=>{const e=$(id);if(e){e.style.display=canVib()?"":"none";e.textContent=(vib?"📳 Vibration: On":"📴 Vibration: Off");e.classList.toggle("on",vib)}})}
+function setSnd(v){snd=v;store.set("lot_flip_snd",snd?"1":"0");avUI();if(snd)sfx.tap()}
+function setVib(v){vib=v;store.set("lot_flip_vib",vib?"1":"0");avUI();if(vib)buzz(30)}
+$("snd").onclick=()=>setSnd(!snd);["msnd","psnd"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSnd(!snd)});["mvib","pvib"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setVib(!vib)});avUI();
 
 /* ===== Rewards: permanent stars, upgrades, achievements, chests, daily streak, hard mode ===== */
 const TW={recession:{k:"recession",n:"Recession",ic:"📉",d:"Rents −40%"},rush:{k:"rush",n:"Rush Job",ic:"⚡",d:"Builds 1.5× faster, goal +30%"},squeeze:{k:"squeeze",n:"Tight Budget",ic:"💸",d:"Minimum starting cash"},storm:{k:"storm",n:"Storm Season",ic:"⛈️",d:"Frequent storms damage houses"}};
@@ -5681,11 +5689,11 @@ function adShowRw(onEarn){const M=adPlug();if(!M||!adRw||adBusy)return toast("No
   M.addListener("onRewardedVideoAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showRewardVideoAd().then(()=>{got=true}).catch(()=>setTimeout(end,800))}
 // Between-levels ad: only after the player taps Next, never during play or Time Trials.
-function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.interFrom)return next();adN++;if(!adIn||adBusy||adN%ADMOB.interEvery)return next();
+function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.interFrom)return next();adN=(+store.get("lot_flip_adn")||0)+1;store.set("lot_flip_adn",String(adN));if(!adIn||adBusy||adN%ADMOB.interEvery)return next();
   adBusy=true;adIn=false;let fin=false,h=null;const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadIn();next()};
   M.addListener("interstitialAdDismissed",end).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showInterstitial().catch(()=>end())}
-function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";$("snd").textContent=snd?"🔊":"🔇"},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
+function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";vib=store.get("lot_flip_vib")!=="0";avUI()},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
 </script>
 <script>
