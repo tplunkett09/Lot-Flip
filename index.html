@@ -785,7 +785,9 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 .chest .chsv{width:46px;height:51px;filter:grayscale(1) brightness(.5) contrast(.9)}
 .chest small{font:800 9.5px system-ui;color:var(--mut)}
 .chest.open{background:rgba(255,202,40,.08);border-color:rgba(255,202,40,.25)}.chest.open .chsv{filter:saturate(.75) brightness(.9)}.chest.open small{color:#ffd54f}
-.chest.open .chlid,.chhero .chlid.o{transform-box:view-box;transform-origin:60px 50px;transform:translate(-6px,-30px) rotate(-16deg)}.chest.open .chgl{opacity:.25}
+/* The lid is hinged along the back edge. As it swings up, its front face folds away upward while its inside rises from the hinge. */
+.chlid,.chlin{transform-box:fill-box;transform-origin:50% 100%}.chlin{transform:scaleY(0)}
+.chest.open .chlid,.chbig.opn .chlid{transform:translateY(-60px) scaleY(0);visibility:hidden}.chest.open .chlin,.chbig.opn .chlin{transform:none}.chest.open .chgl{opacity:.25}
 .chest.next{border:1.5px dashed rgba(255,202,40,.55)}.chest.next .chsv{filter:grayscale(.6) brightness(.8)}.chest.next small{color:#fff}
 .chest.rdy{cursor:pointer;background:radial-gradient(circle at 50% 45%,rgba(255,213,79,.35),rgba(255,152,0,.08) 70%);border-color:#ffca28;box-shadow:0 0 10px rgba(255,202,40,.45)}
 .chest.rdy .chsv{filter:drop-shadow(0 0 5px rgba(255,213,79,.8));animation:chrdy 1.4s ease-in-out infinite}.chest.rdy small{color:#ffe082}
@@ -807,7 +809,6 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 .chwrap{position:relative;z-index:2;width:240px;height:268px;display:flex;align-items:flex-end;justify-content:center}
 .chbig{width:240px;cursor:pointer;animation:chdrop .55s cubic-bezier(.2,1.4,.4,1) both,chbob 1.8s ease-in-out .55s infinite}
 .chbig .chsv{width:240px;height:268px;overflow:visible;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
-.chbig .chlid{transform-box:view-box;transform-origin:60px 50px;transition:transform .45s cubic-bezier(.2,1.7,.4,1)}
 .chbig .chgl{opacity:0;transition:opacity .3s}
 @keyframes chdrop{from{transform:translateY(-120px) scale(.7);opacity:0}to{transform:none;opacity:1}}
 @keyframes chbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -815,7 +816,10 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 @keyframes chshk{0%,100%{transform:none}10%{transform:rotate(-6deg) scale(1.03)}22%{transform:rotate(6deg) scale(1.05)}34%{transform:rotate(-7deg) scale(1.06)}46%{transform:rotate(7deg) scale(1.08)}58%{transform:rotate(-5deg) scale(1.1,1.02)}70%{transform:rotate(4deg) scale(1.12,.96)}85%{transform:scale(1.16,.88)}}
 .chbig.opn{animation:chburst .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes chburst{0%{transform:scale(1.16,.88)}40%{transform:scale(.94,1.1) translateY(-8px)}100%{transform:none}}
-.chbig.opn .chlid{transform:translate(-8px,-40px) rotate(-18deg)}.chbig.opn .chgl{opacity:1;animation:chglow 1.4s ease-in-out infinite alternate}
+.chbig.opn .chlid{animation:chlidO .7s both}.chbig.opn .chlin{animation:chlidI .7s both}
+@keyframes chlidO{0%{transform:translateY(0) scaleY(1);visibility:visible;animation-timing-function:cubic-bezier(.3,.1,.45,1)}60%{transform:translateY(-60px) scaleY(0);visibility:visible}61%,100%{transform:translateY(-60px) scaleY(0);visibility:hidden}}
+@keyframes chlidI{0%{transform:scaleY(0);animation-timing-function:cubic-bezier(.3,.1,.45,1)}60%{transform:scaleY(1)}76%{transform:scaleY(.93)}90%{transform:scaleY(1.02)}100%{transform:none}}
+.chbig.opn .chgl{opacity:1;animation:chglow 1.4s ease-in-out infinite alternate}
 @keyframes chglow{from{opacity:.8}to{opacity:1}}
 .chbeam{position:absolute;left:50%;bottom:150px;width:190px;height:360px;transform:translateX(-50%);background:linear-gradient(to top,rgba(255,236,150,.85),rgba(255,213,79,.35) 45%,rgba(255,213,79,0));clip-path:polygon(22% 100%,78% 100%,100% 0,0 0);opacity:0;mix-blend-mode:screen;pointer-events:none;transition:opacity .35s}
 #cho.opn .chbeam{opacity:1;animation:chbeam 1.6s ease-in-out infinite alternate}
@@ -836,7 +840,7 @@ button.opt.ok{box-shadow:0 0 12px rgba(76,175,80,.35)}
 @keyframes chhint{50%{opacity:.45}}
 #chok{z-index:7;width:min(280px,80%);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 #cho.done #chok{opacity:1;transform:none;pointer-events:auto}#cho.done .chhint,#cho.go .chhint{visibility:hidden}
-@media(prefers-reduced-motion:reduce){.chbig,.chbig.shk,.chbig.opn,.chest.rdy .chsv,.chhero .chsv,.echest .chsv,#cho.opn .chrays{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.chbig,.chbig.shk,.chbig.opn,.chest.rdy .chsv,.chhero .chsv,.echest .chsv,#cho.opn .chrays,.chbig.opn .chlid,.chbig.opn .chlin{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.rww *,.rww *::after{animation:none!important}}
 
 /* ===== Worlds & Levels screen ===== */
@@ -1222,7 +1226,7 @@ const festHost={market:"civic",party:"park",parade:"school",game:"sports"};
 const festW=k=>{const f=(FESTW[W().k]||{})[k];return f?{lbl:f[0],ic:f[1],txt:f[1]+" "+f[2].replace("{n}",S[festHost[k]].n.replace(/\u00ad/g,""))}:null};
 const evText=k=>evText0(k).replace(/\u00ad/g,"");const evText0=k=>festHost[k]&&festW(k)?festW(k).txt:k==="market"?(W().k==="themepark"?"🎟️ Ticket rush at "+S.civic.n+"! Its income doubles":"🧺 Farmers market at the "+S.civic.n+"! Its income doubles"):k==="party"?"🎉 Party at the "+S.park.n+"! Nearby rents +60%":k==="game"?"🏟️ Big event at the "+S.sports.n+"! Its income doubles":k==="parade"?(W().k==="future"?"🏆 "+S.school.n+" robot contest! Buyer offers +20%":"🎺 "+S.school.n+" parade! Buyer offers +20%"):k==="storm"&&W().k==="beach"?"🌀 Hurricane warning! Beachfront homes are most at risk":k==="storm"&&W().k==="mountain"?"🌨️ Blizzard incoming! Snow may damage houses and slow traffic":k==="storm"&&W().k==="desert"?"🌪️ Sandstorm incoming! Dust may damage houses and slows traffic":k==="storm"&&W().k==="future"?"🌞 Solar storm! The power grid is down: every business earns nothing and flares may damage homes":k==="storm"&&W().k==="tropical"?"🌀 Cyclone! Beachfront homes are most at risk":k==="heat"&&readyOf("solar")?"🔥 Heat wave! Your Solar Farm keeps the air running: no rent cut, and homes next to an Oasis still earn +20%":k==="mosquito"&&readyOf("campground")?"🦟 Mosquito season, but your Campground keeps the bugs away: no rent cut":k==="storm"&&W().k==="lake"?"🌊 Spring flood! The lake is rising. Lakefront homes are most at risk":EV[k];
 /* ===== Dev mode: open with ?dev=1 to unlock every level. ?dev=0 (or tapping the menu title 7 times) turns it off. ===== */
-const BUILD="2026.12.19-1";// bump on every published change so dev mode shows which version is loaded
+const BUILD="2026.12.19-3";// bump on every published change so dev mode shows which version is loaded
 let DEV=false;try{const q=new URLSearchParams(location.search).get("dev");if(q==="1")localStorage.setItem("lot_flip_dev","1");if(q==="0")localStorage.removeItem("lot_flip_dev");DEV=localStorage.getItem("lot_flip_dev")==="1"}catch(e){}
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())DEV=false;
 let KEY,BKEY,PKEY,N=10;let asv=5,traffic={},roadTraffic=[];
@@ -1432,7 +1436,7 @@ function mergeModes(){try{if(store.get("lot_flip_progress_v2")!==null||store.get
   const b=B("timed"),br=B("relaxed");for(const k in br)b[k]=Math.max(b[k]||0,br[k]);store.set("lot_flip_best_v2",JSON.stringify(b));
   const sv=store.get("lot_flip_save_v2_"+far)||store.get("lot_flip_save_v2_"+oth);if(sv){const d=JSON.parse(sv);d.mode="relaxed";d.total=0;d.timeVal=0;store.set("lot_flip_save_v3",JSON.stringify(d))}}catch(e){}}
 
-var svr=store.get("lot_flip_bat")==="1",pwKey="",pwT=0,pwF=0;
+var svr=store.get("lot_flip_bat")!=="0",pwKey="",pwT=0,pwF=0;
 let snd=store.get("lot_flip_snd")!=="0",vib=store.get("lot_flip_vib")!=="0",AC=null;
 function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
 function tone(f,d,ty,v,dl,f2){if(!snd)return;try{const c=ctx(),t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -5727,6 +5731,7 @@ function cosArt(cat,k,it){
 const CHDEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
 '<linearGradient id="chWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8743a"/><stop offset=".55" stop-color="#8a4e22"/><stop offset="1" stop-color="#5e3214"/></linearGradient>'+
 '<linearGradient id="chLidW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98447"/><stop offset=".6" stop-color="#9a5a28"/><stop offset="1" stop-color="#6e3d18"/></linearGradient>'+
+'<linearGradient id="chLidIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1c0a"/><stop offset=".6" stop-color="#5a2f13"/><stop offset="1" stop-color="#7c4519"/></linearGradient>'+
 '<linearGradient id="chGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".35" stop-color="#ffd54a"/><stop offset=".7" stop-color="#f0a818"/><stop offset="1" stop-color="#b86e00"/></linearGradient>'+
 '<linearGradient id="chGoldV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c47a00"/><stop offset=".3" stop-color="#ffe066"/><stop offset=".55" stop-color="#ffc928"/><stop offset="1" stop-color="#b56b00"/></linearGradient>'+
 '<radialGradient id="chGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8d0"/><stop offset=".45" stop-color="#ffd54a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9800" stop-opacity="0"/></radialGradient>'+
@@ -5755,7 +5760,17 @@ function chestArt(open){
    '<rect x="6" y="43" width="108" height="9" rx="3.5" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.6"/>'+
    rv(14,47.5)+rv(106,47.5)+rv(38,47.5)+rv(82,47.5)+rv(22,26)+rv(98,26)+
    '<path d="M53 43H67V50Q60 54 53 50Z" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.3"/>';
-  const inner='<g class="chin"><path d="M12 50Q12 44 18 44H102Q108 44 108 50V54H12Z" fill="#2a1306" stroke="#3b1d08" stroke-width="2"/>'+
+  // Inside of the lid, seen once it stands open behind the chest. Its bottom edge (y 46) is the hinge.
+  const lin='<g class="chlin"><path d="M8 46V4Q8 -8 20 -8H100Q112 -8 112 4V46Z" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/>'+
+   '<path d="M15 46V6Q15 -1 22 -1H98Q105 -1 105 6V46Z" fill="url(#chLidIn)" stroke="#3b1d08" stroke-width="1.8" stroke-linejoin="round"/>'+
+   '<path d="M16 11H104M16 23H104M16 35H104" stroke="#1d0c03" stroke-opacity=".55" stroke-width="1.5"/>'+
+   '<path d="M27 -1H37V46H27ZM83 -1H93V46H83Z" fill="#8a5a14" stroke="#3b1d08" stroke-width="1.1"/>'+
+   '<path d="M16 8Q16 0 23 0H97Q104 0 104 8Q60 1 16 8Z" fill="#000" opacity=".3"/>'+
+   '<g opacity=".6"><ellipse class="chgl" cx="60" cy="27" rx="43" ry="19" fill="url(#chGlow)"/></g>'+
+   '<path d="M20 -5.4H100" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>'+
+   rv(11.5,12)+rv(108.5,12)+rv(11.5,34)+rv(108.5,34)+rv(38,-4.5)+rv(82,-4.5)+
+   '<path d="M53 -1V-9Q53 -13 60 -13Q67 -13 67 -9V-1Z" fill="url(#chGold)" stroke="#7a4600" stroke-width="1.3"/></g>';
+  const inner=lin+'<g class="chin"><path d="M12 50Q12 44 18 44H102Q108 44 108 50V54H12Z" fill="#2a1306" stroke="#3b1d08" stroke-width="2"/>'+
    '<ellipse class="chgl" cx="60" cy="47" rx="44" ry="9" fill="url(#chGlow)"/></g>';
   return '<svg viewBox="0 -30 120 134" class="chsv'+(open?' isopen':'')+'">'+(open?inner:'')+'<g class="chbd">'+body+'</g>'+
    '<g class="chlid">'+lid+'</g></svg>';
@@ -5999,7 +6014,7 @@ function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.
   adBusy=true;adIn=false;let fin=false,h=null;const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadIn();next()};
   Promise.resolve(M.addListener("interstitialAdDismissed",end)).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showInterstitial().catch(()=>end())}
-function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";vib=store.get("lot_flip_vib")!=="0";svr=store.get("lot_flip_bat")==="1";avUI()},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
+function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";vib=store.get("lot_flip_vib")!=="0";svr=store.get("lot_flip_bat")!=="0";avUI()},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
 </script>
 <script>
