@@ -33,6 +33,8 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 #scene.pz *,#scene.pz *::before,#scene.pz *::after,#scene.frz,#scene.frz *,#scene.frz *::before,#scene.frz *::after{animation-play-state:paused!important}
 /* Art that is scrolled off screen, or frozen by Battery saver */
 .pwo,.pwo *,.pwo *::before,.pwo *::after{animation-play-state:paused!important}
+/* One-time animations still play: frozen on their first frame they would leave a new building small, or hide the SOLD stamp. */
+.pwo.pi,.pwo .stamp,#scene.launching:not(.frz):not(.pz) .rkt,#scene.launching:not(.frz):not(.pz) .rfl,#scene.launching:not(.frz):not(.pz) .rsm{animation-play-state:running!important}
 .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
 .road{height:38px;background:#33383b;border-radius:6px;position:relative;z-index:1;overflow:hidden;border:2px solid #222;border-top:4px solid #a7aaa1;border-bottom:4px solid #a7aaa1;box-shadow:inset 0 4px rgba(255,255,255,.035),inset 0 -4px rgba(0,0,0,.12)}
 .road::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px dashed #f5d061}
@@ -1049,10 +1051,14 @@ body.bub #wtag{align-self:center;position:relative;z-index:2;margin:0 0 2px;padd
 body.bub #bonus [data-on]{outline:0;box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,255,255,.7);transform:translateY(-1px)}
 body.bub #goals{font-size:14px}
 
+/* The storm layer is see-through between storms. Switch it fully off then, so its rain isn't drawn when nobody can see it. */
+#stm{visibility:hidden;transition:opacity .8s,visibility 0s .8s}#stm.on{visibility:visible;transition:opacity .8s}
+#stm:not(.on) *{animation-play-state:paused!important}
 /* ===== Battery saver: no live blurs or moving shadows, fewer falling leaves and flakes, still menu scenery ===== */
 html.svr .ov,html.svr .ov .box{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.svr .traffic-car,html.svr .road-traffic-car,html.svr .deer,html.svr .mcl,html.svr #gsky .gcl{filter:none}
 html.svr #lfs i:nth-child(n+6),html.svr #snw i:nth-child(n+11){display:none}
+html.svr body.bub .hchip.can,html.svr body.bub .hud .bar i::after{animation:none}
 html.svr .msc *,html.svr #gsky *,html.rest #gsky *{animation-play-state:paused!important}
 </style>
 </head>
@@ -1226,7 +1232,7 @@ const festHost={market:"civic",party:"park",parade:"school",game:"sports"};
 const festW=k=>{const f=(FESTW[W().k]||{})[k];return f?{lbl:f[0],ic:f[1],txt:f[1]+" "+f[2].replace("{n}",S[festHost[k]].n.replace(/\u00ad/g,""))}:null};
 const evText=k=>evText0(k).replace(/\u00ad/g,"");const evText0=k=>festHost[k]&&festW(k)?festW(k).txt:k==="market"?(W().k==="themepark"?"🎟️ Ticket rush at "+S.civic.n+"! Its income doubles":"🧺 Farmers market at the "+S.civic.n+"! Its income doubles"):k==="party"?"🎉 Party at the "+S.park.n+"! Nearby rents +60%":k==="game"?"🏟️ Big event at the "+S.sports.n+"! Its income doubles":k==="parade"?(W().k==="future"?"🏆 "+S.school.n+" robot contest! Buyer offers +20%":"🎺 "+S.school.n+" parade! Buyer offers +20%"):k==="storm"&&W().k==="beach"?"🌀 Hurricane warning! Beachfront homes are most at risk":k==="storm"&&W().k==="mountain"?"🌨️ Blizzard incoming! Snow may damage houses and slow traffic":k==="storm"&&W().k==="desert"?"🌪️ Sandstorm incoming! Dust may damage houses and slows traffic":k==="storm"&&W().k==="future"?"🌞 Solar storm! The power grid is down: every business earns nothing and flares may damage homes":k==="storm"&&W().k==="tropical"?"🌀 Cyclone! Beachfront homes are most at risk":k==="heat"&&readyOf("solar")?"🔥 Heat wave! Your Solar Farm keeps the air running: no rent cut, and homes next to an Oasis still earn +20%":k==="mosquito"&&readyOf("campground")?"🦟 Mosquito season, but your Campground keeps the bugs away: no rent cut":k==="storm"&&W().k==="lake"?"🌊 Spring flood! The lake is rising. Lakefront homes are most at risk":EV[k];
 /* ===== Dev mode: open with ?dev=1 to unlock every level. ?dev=0 (or tapping the menu title 7 times) turns it off. ===== */
-const BUILD="2026.12.19-3";// bump on every published change so dev mode shows which version is loaded
+const BUILD="2026.12.19-6";// bump on every published change so dev mode shows which version is loaded
 let DEV=false;try{const q=new URLSearchParams(location.search).get("dev");if(q==="1")localStorage.setItem("lot_flip_dev","1");if(q==="0")localStorage.removeItem("lot_flip_dev");DEV=localStorage.getItem("lot_flip_dev")==="1"}catch(e){}
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())DEV=false;
 let KEY,BKEY,PKEY,N=10;let asv=5,traffic={},roadTraffic=[];
@@ -1651,7 +1657,7 @@ function tick(now){
     elapsed+=dt;if(mode==="timed")timeVal-=dt;asv-=dt;if(asv<=0){asv=5;autosave()}
     syncOffers();
     if(ev.k){ev.t-=dt;if(ev.k==="storm"&&!ev.hit&&ev.t<=5){ev.hit=true;strike()}if(ev.k==="rocks"&&!ev.hit&&ev.t<=12.5){ev.hit=true;rockslide()}if(ev.k==="volcano"&&!ev.hit&&ev.t<=10){ev.hit=true;ashfall()}if(ev.k==="cruisein"&&ev.t<=0){ev.k="cruise";ev.t=18;note(evText("cruise"));sfx.coin&&sfx.coin();fxLayers()}if(ev.k==="fireworks"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=1.1;sceneBurst()}}if(ev.k==="party"||ev.k==="market"||ev.k==="parade"||ev.k==="game"){ev.fx=(ev.fx||0)-dt;if(ev.fx<=0){ev.fx=.7;festFx()}}if(ev.t<=0){note(ev.k==="storm"?(W().k==="mountain"?"☀️ The blizzard has cleared.":W().k==="desert"?"☀️ The sandstorm has passed.":W().k==="lake"?"🌤️ The floodwater is going down.":W().k==="future"?"💡 The solar storm has passed. Power restored.":W().k==="tropical"?"🌤️ The cyclone has passed.":"☀️ The storm has passed."):ev.k==="snow"?"🌤️ Snow season is over.":ev.k==="rocks"?"🪨 The rockslide has settled.":ev.k==="peak"?"Peak season is over.":ev.k==="heat"?"🌤️ The heat wave has broken.":ev.k==="summer"?"Summer weekend is over.":ev.k==="expo"?"🎪 The Tech Expo has closed.":ev.k==="launch"?"🛰️ Successful launch! A new rocket is on the pad.":ev.k==="blackout"?"💡 Power is back on.":ev.k==="cruise"?"🛳️ The cruise ship has sailed.":ev.k==="luau"?"🌺 The luau is over.":ev.k==="volcano"?"🌋 The volcano has calmed down.":ev.k==="heritage"?"🎭 The Heritage Festival has wrapped up.":ev.k==="tours"?"The walking tours are done.":ev.k==="inspect"?"🔍 The inspector has left.":ev.k==="fishing"?"🏆 The fishing tournament is over.":ev.k==="mosquito"?"The mosquitoes are gone!":ev.k==="roadtrip"?"Road trip season is over.":ev.k==="offseason"?"🎟️ The tourists are back!":ev.k==="expansion"?"🚧 Park expansion complete.":ev.k==="fireworks"?"🎆 What a show!":"Market is back to normal.");ev.k=null;fxLayers()}}
-    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;note(evText(ev.k));fxLayers();envEventStart(ev.k);if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<4;q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();buzz(20);showTip("storm","Storms can damage rented houses"+(bizStormChance()?" and businesses, cutting their income":", cutting their rent")+" in half. Tap a glowing red "+(bizStormChance()?"building":"house")+" to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
+    else{ev.next-=dt;if(ev.next<=0){const pool=twist&&twist.k==="storm"?["storm","storm","boom","rent"]:lv>=4?["boom","crash","rent","storm","storm"]:["boom","crash","rent"];if(!(twist&&twist.k==="storm")){if(readyOf("park"))pool.push("party");if(readyOf("civic"))pool.push("market");if(readyOf("school"))pool.push("parade");if(readyOf("sports"))pool.push("game")}if(W().k==="beach")pool.push("season","season");if(W().k==="city")pool.push("rushhr","rushhr");if(W().k==="mountain")pool.push("snow","snow","rocks");if(W().k==="themepark")pool.push("peak","peak","offseason","expansion","fireworks");if(W().k==="desert")pool.push("heat","roadtrip","roadtrip");if(W().k==="future"){pool.push("expo","expo","blackout");if(readyOf("spaceport"))pool.push("launch","launch")}if(W().k==="tropical")pool.push("cruise","cruise","luau","volcano");if(W().k==="historic")pool.push("heritage","tours","tours","inspect");if(W().k==="lake")pool.push("summer","summer","fishing","mosquito");ev.n=(ev.n||0)+1;ev.k=lv>=4&&!ev.s&&ev.n>=2?"storm":pool[Math.floor(Math.random()*pool.length)];if(W().k==="tropical"&&!ev.v&&ev.n===1)ev.k="volcano";if(ev.k==="cruise")ev.k="cruisein";if(ev.k==="volcano")ev.v=true;if(ev.k==="storm")ev.s=true;ev.hit=false;ev.t=ev.k==="storm"?9:ev.k==="cruisein"?14:15;ev.next=(twist&&twist.k==="storm"?22:35)+Math.random()*20;note(evText(ev.k));fxLayers();envEventStart(ev.k);if(ev.k==="volcano"){quake();sfx.rumble()}if(ev.k==="launch"){setTimeout(()=>{quake();sfx.rumble()},1800)}if(ev.k==="rushhr")for(let q=0;q<(svr?2:4);q++)queueEmerg("taxi",.4+q*1.6);if(ev.k==="storm"){sfx.rumble();buzz(20);showTip("storm","Storms can damage rented houses"+(bizStormChance()?" and businesses, cutting their income":", cutting their rent")+" in half. Tap a glowing red "+(bizStormChance()?"building":"house")+" to repair it. A Fire Station makes repairs cheaper.")}if(ev.k==="parade")queueEmerg("bus",1);if(["party","market","parade","game"].includes(ev.k))showTip("fest","Neighborhood events give a temporary bonus when you own the matching building (Park, Civic Center or School).")}}
     updateTraffic(dt);ambient(dt);
     lots.forEach((l,i)=>{
       {const tr=traffic[i];if(tr&&tr.kind==="parked"&&!tr.truck&&tr.leaveIn==null){
@@ -1731,7 +1737,7 @@ function tick(now){
     updObjective();
     if(race&&lvDone){if(bonus&&bonus.done)raceEnd(true);else if(elapsed>parT())raceEnd(false)}
     if(!lvDone&&money>=goal&&objective&&objective.done)celebrate();else if(!lvDone&&mode==="timed"&&timeVal<=0){run=false;meta.tm.s=0;saveMeta();endGame(false)}
-    draw();
+    drawTick(now);
   }
   }catch(e){reportErr(e)}
 }
@@ -4869,18 +4875,23 @@ function truckMarkup(){
 function makeVehicle(color,cls,truck){
   const el=document.createElement("div");el.className=cls;el.setAttribute("aria-hidden","true");el.innerHTML=truck?truckMarkup():vehicleMarkup(carSkin(color));return el;
 }
+// Each street has one regular car per direction. Battery saver keeps one car per street, alternating direction.
+const LANES=[{dir:1,pos:.24},{dir:-1,pos:.76}],laneRests=(ri,li)=>svr&&li!==ri%2;
+function addRoadCar(road,ri,li,x){
+  const sc=$("scene"),colors=["#d84343","#2878bd","#f5b82e","#f3f4ef","#8e5cb7","#279b86"],dir=LANES[li].dir;
+  const color=W().k==="city"&&li===0?"#f5c400":colors[(ri*2+li+1)%colors.length],el=makeVehicle(color,"road-traffic-car");
+  sc.appendChild(el);
+  const speed=42+(ri*4)+(li*3);roadTraffic.push({road,dir,x,speed,speedFactor:1,actualSpeed:speed,color,el,lane:ri+"-"+li});
+}
 function initRoadTraffic(){
-  const sc=$("scene"),roads=[...sc.querySelectorAll(".road")],colors=["#d84343","#2878bd","#f5b82e","#f3f4ef","#8e5cb7","#279b86"];
-  roadTraffic=[];const width=sc.clientWidth||600;
-  roads.forEach((road,ri)=>{
-    [{dir:1,pos:.24},{dir:-1,pos:.76}].forEach((lane,li)=>{
-      const color=W().k==="city"&&li===0?"#f5c400":colors[(ri*2+li+1)%colors.length],el=makeVehicle(color,"road-traffic-car");
-      sc.appendChild(el);
-      const speed=42+(ri*4)+(li*3);roadTraffic.push({road,dir:lane.dir,x:width*lane.pos+(ri?17:-9),speed,speedFactor:1,actualSpeed:speed,color,el});
-    });
-  });
+  const sc=$("scene"),width=sc.clientWidth||600;roadTraffic=[];
+  [...sc.querySelectorAll(".road")].forEach((road,ri)=>LANES.forEach((lane,li)=>{if(!laneRests(ri,li))addRoadCar(road,ri,li,width*lane.pos+(ri?17:-9))}));
   renderRoadTraffic();
 }
+// Battery saver switched during a level: extra cars drive off the edge and don't return, or new ones drive in.
+function syncRoadCars(){const sc=$("scene");if(!sc||!run)return;const width=sc.clientWidth||600;
+  [...sc.querySelectorAll(".road")].forEach((road,ri)=>LANES.forEach((lane,li)=>{const c=roadTraffic.find(x=>x.lane===ri+"-"+li&&!x.done);
+    if(c)c.tmp=laneRests(ri,li);else if(!laneRests(ri,li))addRoadCar(road,ri,li,lane.dir===1?-18:width+18)}))}
 function roadVehiclePose(car,x){
   const sc=$("scene"),scRect=sc.getBoundingClientRect(),rd=car.road.getBoundingClientRect();
   const originY=scRect.top+sc.clientTop;
@@ -5291,17 +5302,21 @@ function fitLbl(box,e){if(!box||!box.firstChild||!box.offsetParent)return;const 
   const nmE=box.querySelector(".nm");if(nmE){let f=9.5;box.style.fontSize=f+"px";nmE.style.overflowWrap="";nmE.style.whiteSpace=one?"nowrap":"";
     while(f>(one?5:6)&&(nmE.scrollWidth>nmE.clientWidth+.5||nmE.offsetHeight>f*1.05*(one?1:2)+2||(cap&&box.offsetHeight>cap))){f-=.5;box.style.fontSize=f+"px"}
     if(nmE.scrollWidth>nmE.clientWidth+.5)nmE.style.overflowWrap="anywhere"}}
+// Cars move every frame. The rest of the board only needs a few refreshes a second, plus one right away when a lot or event changes.
+let dwT=0,dwS="";const setT=(e,v)=>{v=String(v);if(e.textContent!==v)e.textContent=v};
+const drawSig=()=>lots.map(l=>l.st+(l.offer?1:0)+(l.dmg?1:0)+l.reno.length+(l.forest?1:0)).join()+ev.k+lvDone+lv;
+function drawTick(now){const s=drawSig();if(s!==dwS||now-dwT>=(svr?160:80)){dwS=s;dwT=now;draw()}else renderTraffic()}
 function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classList.toggle("flood",ev.k==="storm")}const so=$("stm");if(so){so.classList.toggle("on",(ev.k==="storm"||ev.k==="volcano")&&run);so.classList.toggle("ashy",ev.k==="volcano");so.classList.toggle("snowy",W().k==="mountain");so.classList.toggle("dusty",W().k==="desert");so.classList.toggle("windy",W().k==="tropical");so.classList.toggle("hur",W().k==="beach"&&ev.k==="storm"&&run);so.classList.toggle("typ",W().k==="tropical"&&ev.k==="storm"&&run);so.classList.toggle("solar",W().k==="future")}{const sc0=$("scene");if(sc0){sc0.classList.toggle("launching",ev.k==="launch");sc0.classList.toggle("blackout",ev.k==="blackout"||ev.k==="storm"&&W().k==="future")}}{const tp=document.querySelector("#scene .trp");if(tp){const sh=tp.querySelector(".ship");if(sh){if((ev.k==="cruise"||ev.k==="cruisein")&&!sh.classList.contains("in")){sh.classList.remove("out");void sh.offsetWidth;sh.classList.add("in")}else if(ev.k!=="cruise"&&ev.k!=="cruisein"&&sh.classList.contains("in")){sh.classList.remove("in");sh.classList.add("out");clearTimeout(sh._t);sh._t=setTimeout(()=>sh.classList.remove("out"),14200)}}tp.classList.toggle("cruise",ev.k==="cruise");tp.classList.toggle("erupt",ev.k==="volcano")}}
-  $("money").textContent=fmt(money);$("goal").textContent=fmt(goal);
-  $("time").textContent=Math.max(0,Math.ceil(mode==="timed"?timeVal:elapsed))+"s";{const lh="<b>"+W().ic+" Lv "+lv+"</b><small>⭐"+(meta?meta.stars:0)+(meta&&meta.pr?" · P"+meta.pr:"")+"</small>";if($("lvl")._h!==lh){$("lvl")._h=lh;$("lvl").innerHTML=lh}}{const wt=W().ic+" World "+(worldOf(lv)+1)+" · "+W().n;if($("wtag")._t!==wt){$("wtag")._t=wt;$("wtag").textContent=wt}}
-  $("bld").textContent=(builders-busy())+"/"+builders;
-  $("rent").textContent="$"+lots.reduce((a,l,i)=>a+(l.st==="rented"?rentOf(i)/3:0)+(l.hs&&S[l.hs].rev&&l.st==="ready"?S[l.hs].rev/3*(l.dmg?.5:1):0),0).toFixed(1)+"/s";
-  const pc=Math.min(100,Math.round(money/goal*100));$("gbar").style.width=pc+"%";$("pct").textContent=pc+"%";
+  setT($("money"),fmt(money));setT($("goal"),fmt(goal));
+  setT($("time"),Math.max(0,Math.ceil(mode==="timed"?timeVal:elapsed))+"s");{const lh="<b>"+W().ic+" Lv "+lv+"</b><small>⭐"+(meta?meta.stars:0)+(meta&&meta.pr?" · P"+meta.pr:"")+"</small>";if($("lvl")._h!==lh){$("lvl")._h=lh;$("lvl").innerHTML=lh}}{const wt=W().ic+" World "+(worldOf(lv)+1)+" · "+W().n;if($("wtag")._t!==wt){$("wtag")._t=wt;$("wtag").textContent=wt}}
+  setT($("bld"),(builders-busy())+"/"+builders);
+  setT($("rent"),"$"+lots.reduce((a,l,i)=>a+(l.st==="rented"?rentOf(i)/3:0)+(l.hs&&S[l.hs].rev&&l.st==="ready"?S[l.hs].rev/3*(l.dmg?.5:1):0),0).toFixed(1)+"/s");
+  const pc=Math.min(100,Math.round(money/goal*100));$("gbar").style.width=pc+"%";setT($("pct"),pc+"%");
 
-  $("tut").textContent=tutText();setBonus();renderGoals();liveSheet();affordUI();$("evt").textContent="";
+  setT($("tut"),tutText());setBonus();renderGoals();liveSheet();affordUI();setT($("evt"),"");
   const cH=run&&money>=300&&builders<5,cT=run&&money>=250&&speed<2;
-  $("hq").textContent=builders>=5?"MAX":"+$300";$("hire").classList.toggle("can",cH);$("hire").classList.toggle("off",builders>=5);
-  $("spd").textContent=speed.toFixed(2).replace(/0$/,"")+"×";$("tq").textContent=speed>=2?"MAX":"$250";$("tools").classList.toggle("can",cT);$("tools").classList.toggle("off",speed>=2);
+  setT($("hq"),builders>=5?"MAX":"+$300");$("hire").classList.toggle("can",cH);$("hire").classList.toggle("off",builders>=5);
+  setT($("spd"),speed.toFixed(2).replace(/0$/,"")+"×");setT($("tq"),speed>=2?"MAX":"$250");$("tools").classList.toggle("can",cT);$("tools").classList.toggle("off",speed>=2);
   
   if(lv>=2&&cH&&builders<=2)showTip("hire","Tap 👷 in the top bar to hire more builders, so you can build several things at once.");
   lots.forEach((l,i)=>{
@@ -5323,9 +5338,9 @@ function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classL
       pk.querySelector(".pc").innerHTML=h}}
     e.classList.toggle("business-parking",hasBuilding&&hasBusinessParking(l));e.classList.toggle("cpad",hasBuilding&&isHomePad(l));
     const mine=["owned","working","reno_working","demo","ready","rented","listed","clearing"].includes(l.st);
-    e.classList.toggle("purchased",mine);if(W().k==="future"){const pw=powered(i),bz=!!l.hs&&l.st!=="merged"&&done(l);{const np=bz&&!!S[l.hs].rev&&!pw;e.classList.toggle("nopow",np);const sv=e.querySelector("svg");if(sv&&sv._np!==np){sv._np=np;pwT=0}}e.classList.toggle("dk",bz&&(ev.k==="storm"||ev.k==="blackout"&&!pw))}else e.classList.remove("nopow","dk");e.classList.toggle("ai-owned",ai);e.title=(l.st!=="empty"&&!ai?"YOUR PROPERTY · ":"")+"Lot "+(i+1)+(l.hs?" · "+S[l.hs].n:"");
+    e.classList.toggle("purchased",mine);if(W().k==="future"){const pw=powered(i),bz=!!l.hs&&l.st!=="merged"&&done(l);{const np=bz&&!!S[l.hs].rev&&!pw;e.classList.toggle("nopow",np);const sv=e.querySelector("svg");if(sv&&sv._np!==np){sv._np=np;pwT=0}}e.classList.toggle("dk",bz&&(ev.k==="storm"||ev.k==="blackout"&&!pw))}else e.classList.remove("nopow","dk");e.classList.toggle("ai-owned",ai);{const tt=(l.st!=="empty"&&!ai?"YOUR PROPERTY · ":"")+"Lot "+(i+1)+(l.hs?" · "+S[l.hs].n:"");if(e.title!==tt)e.title=tt}
     const bp=Math.round(nBoost(i)*100),bb=e.querySelector(".bb");bb.style.display="none";
-    const ab=e.querySelector(".ab");ab.style.display=ai&&!(l.st==="ai_for_sale"&&!streetAbove)?"block":"none";ab.textContent=l.st==="ai_for_sale"?"FOR SALE":"NEIGHBOR";ab.classList.toggle("nb",l.st!=="ai_for_sale");
+    const ab=e.querySelector(".ab");ab.style.display=ai&&!(l.st==="ai_for_sale"&&!streetAbove)?"block":"none";setT(ab,l.st==="ai_for_sale"?"FOR SALE":"NEIGHBOR");ab.classList.toggle("nb",l.st!=="ai_for_sale");
     const key=[l.st,l.hs,Math.round((l.st==="reno_working"?l.rp:l.st==="demo"?l.dp*3:l.p)*15),(l.st==="empty"||l.st==="off_market")?l.land:0,l.reno.join(),l.paint,meta.eq.roof,l.dmg?1:0,festOf(l),l.forest?1:0,l.st==="clearing"?Math.round(l.cp*6):0,traffic[i]?(traffic[i].kind+"-"+(traffic[i].secondParked?"2":"1")):"",W().k].join("|");
     if(e._k!==key){e._k=key;const sv0=e.querySelector("svg");sv0.innerHTML=art(l,i);sv0._fd=0;sv0._lm=0}
     {const sv0=e.querySelector("svg");if(sv0&&!sv0._lm)liftMuntins(sv0)}
@@ -5401,7 +5416,7 @@ function avUI(){const se=$("snd");if(se){se.textContent=snd?"🔊":"🔇";se.set
 function setSnd(v){snd=v;store.set("lot_flip_snd",snd?"1":"0");avUI();if(snd)sfx.tap()}
 function setVib(v){vib=v;store.set("lot_flip_vib",vib?"1":"0");avUI();if(vib)buzz(30)}
 $("snd").onclick=()=>setSnd(!snd);["msnd","psnd"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSnd(!snd)});["mvib","pvib"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setVib(!vib)});["mbat","pbat"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSvr(!svr)});avUI();
-function setSvr(v){svr=v;store.set("lot_flip_bat",svr?"1":"0");avUI();pwSync();sfx.tap()}
+function setSvr(v){svr=v;store.set("lot_flip_bat",svr?"1":"0");avUI();pwSync();syncRoadCars();sfx.tap()}
 
 /* ===== Power: rest the art whenever nobody can see it =====
    CSS can't pause the <animate> tags inside the drawings, so each drawing's own clock is stopped here.
@@ -5462,16 +5477,16 @@ function ambient(dt){
  twL=twL.filter(o=>{o.a+=dt;if(o.a>=o.d||!o.el.isConnected){o.el.remove();return false}return true});
  if((!W().pal&&meta.eq.theme==="desert")||W().k==="desert"){amb.w-=dt;if(amb.w<=0){amb.w=4+Math.random()*9;if(twL.length<3)spawnWeed(sc)}}
  harbor(sc,dt);
- if(W().k==="future"){amb.fv=(amb.fv==null?3:amb.fv)-dt;if(amb.fv<=0){amb.fv=5+Math.random()*7;if(roadTraffic.filter(c=>c.emerg).length<2)spawnEmerg(["pod","pod","hover","hover","abus"][Math.floor(Math.random()*5)],true)}}
- if(W().k==="tropical"){amb.tv=(amb.tv==null?4:amb.tv)-dt;if(amb.tv<=0){amb.tv=6+Math.random()*8;if(roadTraffic.filter(c=>c.emerg).length<2)spawnEmerg(["golfcart","golfcart","shuttle","scooter","scooter"][Math.floor(Math.random()*5)],true)}}
- if(W().k==="historic"){amb.hv=(amb.hv==null?4:amb.hv)-dt;if(amb.hv<=0){amb.hv=6+Math.random()*8;if(roadTraffic.filter(c=>c.emerg).length<2)spawnEmerg(["trolley","carriage","carriage","hbus"][Math.floor(Math.random()*4)],true)}}
- if(W().k==="lake"){amb.lv=(amb.lv==null?4:amb.lv)-dt;if(amb.lv<=0){amb.lv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<2)spawnEmerg(["boattow","boattow","canoesuv","guide"][Math.floor(Math.random()*4)],true)}lakeDocks(sc,dt)}
- if(W().k==="desert"){amb.dv=(amb.dv==null?4:amb.dv)-dt;if(amb.dv<=0){amb.dv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<2)spawnEmerg(["rv","rv","jeep","freight"][Math.floor(Math.random()*4)],true)}}
- if(W().k==="themepark"){amb.tv=(amb.tv==null?4:amb.tv)-dt;if(amb.tv<=0){amb.tv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<2)spawnEmerg(["tram","tram","tour","icecream"][Math.floor(Math.random()*4)],true)}}
+ if(W().k==="future"){amb.fv=(amb.fv==null?3:amb.fv)-dt;if(amb.fv<=0){amb.fv=5+Math.random()*7;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2))spawnEmerg(["pod","pod","hover","hover","abus"][Math.floor(Math.random()*5)],true)}}
+ if(W().k==="tropical"){amb.tv=(amb.tv==null?4:amb.tv)-dt;if(amb.tv<=0){amb.tv=6+Math.random()*8;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2))spawnEmerg(["golfcart","golfcart","shuttle","scooter","scooter"][Math.floor(Math.random()*5)],true)}}
+ if(W().k==="historic"){amb.hv=(amb.hv==null?4:amb.hv)-dt;if(amb.hv<=0){amb.hv=6+Math.random()*8;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2))spawnEmerg(["trolley","carriage","carriage","hbus"][Math.floor(Math.random()*4)],true)}}
+ if(W().k==="lake"){amb.lv=(amb.lv==null?4:amb.lv)-dt;if(amb.lv<=0){amb.lv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2))spawnEmerg(["boattow","boattow","canoesuv","guide"][Math.floor(Math.random()*4)],true)}lakeDocks(sc,dt)}
+ if(W().k==="desert"){amb.dv=(amb.dv==null?4:amb.dv)-dt;if(amb.dv<=0){amb.dv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2))spawnEmerg(["rv","rv","jeep","freight"][Math.floor(Math.random()*4)],true)}}
+ if(W().k==="themepark"){amb.tv=(amb.tv==null?4:amb.tv)-dt;if(amb.tv<=0){amb.tv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2))spawnEmerg(["tram","tram","tour","icecream"][Math.floor(Math.random()*4)],true)}}
  if(W().k==="mountain"){const tg=ev.k==="storm"?1:ev.k==="snow"?.85:0,cur=amb.sn||0;amb.sn=tg>cur?Math.min(tg,cur+dt*(ev.k==="storm"?.12:.05)):Math.max(0,cur-dt*.012);applySnow();
-  amb.mv=(amb.mv==null?5:amb.mv)-dt;if(amb.mv<=0){amb.mv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<2){const snowy=ev.k==="snow"||ev.k==="storm"||(amb.sn||0)>.3;spawnEmerg(snowy&&Math.random()<.5?"plow":Math.random()<.55?"ranger":"logtruck",true)}}
+  amb.mv=(amb.mv==null?5:amb.mv)-dt;if(amb.mv<=0){amb.mv=7+Math.random()*9;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2)){const snowy=ev.k==="snow"||ev.k==="storm"||(amb.sn||0)>.3;spawnEmerg(snowy&&Math.random()<.5?"plow":Math.random()<.55?"ranger":"logtruck",true)}}
   amb.dr=(amb.dr==null?12:amb.dr)-dt;if(amb.dr<=0){amb.dr=18+Math.random()*20;spawnDeer(sc)}}
- if(W().k==="city"){amb.cv=(amb.cv==null?4:amb.cv)-dt;if(amb.cv<=0){amb.cv=6+Math.random()*10;if(roadTraffic.filter(c=>c.emerg).length<2)spawnEmerg(Math.random()<.55?"cbus":"cop",true)}
+ if(W().k==="city"){amb.cv=(amb.cv==null?4:amb.cv)-dt;if(amb.cv<=0){amb.cv=6+Math.random()*10;if(roadTraffic.filter(c=>c.emerg).length<(svr?1:2))spawnEmerg(Math.random()<.55?"cbus":"cop",true)}
   amb.ad=(amb.ad==null?5:amb.ad)-dt;if(amb.ad<=0){amb.ad=5;amb.ai=(amb.ai||0)+1;sc.querySelectorAll(".bbd b").forEach((b,q)=>{const a=ADS[(amb.ai*2+q)%ADS.length];b.style.opacity=0;setTimeout(()=>{b.textContent=a[0];b.style.background=a[1];b.style.color=a[2];b.style.opacity=1},300)})}}
  amb.b=(amb.b==null?8:amb.b)-dt;if(amb.b<=0){amb.b=22+Math.random()*20;lots.forEach((l,i)=>{if(l.hs==="bank"&&l.st==="ready"&&!traffic[i])startArmoredArrival(i)})}
  amb.q=amb.q.filter(o=>{o.t-=dt;if(o.t<=0){o.k==="taxi"?spawnTaxi():spawnEmerg(o.k);return false}return true});
