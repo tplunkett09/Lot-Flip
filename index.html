@@ -1232,7 +1232,7 @@ const festHost={market:"civic",party:"park",parade:"school",game:"sports"};
 const festW=k=>{const f=(FESTW[W().k]||{})[k];return f?{lbl:f[0],ic:f[1],txt:f[1]+" "+f[2].replace("{n}",S[festHost[k]].n.replace(/\u00ad/g,""))}:null};
 const evText=k=>evText0(k).replace(/\u00ad/g,"");const evText0=k=>festHost[k]&&festW(k)?festW(k).txt:k==="market"?(W().k==="themepark"?"🎟️ Ticket rush at "+S.civic.n+"! Its income doubles":"🧺 Farmers market at the "+S.civic.n+"! Its income doubles"):k==="party"?"🎉 Party at the "+S.park.n+"! Nearby rents +60%":k==="game"?"🏟️ Big event at the "+S.sports.n+"! Its income doubles":k==="parade"?(W().k==="future"?"🏆 "+S.school.n+" robot contest! Buyer offers +20%":"🎺 "+S.school.n+" parade! Buyer offers +20%"):k==="storm"&&W().k==="beach"?"🌀 Hurricane warning! Beachfront homes are most at risk":k==="storm"&&W().k==="mountain"?"🌨️ Blizzard incoming! Snow may damage houses and slow traffic":k==="storm"&&W().k==="desert"?"🌪️ Sandstorm incoming! Dust may damage houses and slows traffic":k==="storm"&&W().k==="future"?"🌞 Solar storm! The power grid is down: every business earns nothing and flares may damage homes":k==="storm"&&W().k==="tropical"?"🌀 Cyclone! Beachfront homes are most at risk":k==="heat"&&readyOf("solar")?"🔥 Heat wave! Your Solar Farm keeps the air running: no rent cut, and homes next to an Oasis still earn +20%":k==="mosquito"&&readyOf("campground")?"🦟 Mosquito season, but your Campground keeps the bugs away: no rent cut":k==="storm"&&W().k==="lake"?"🌊 Spring flood! The lake is rising. Lakefront homes are most at risk":EV[k];
 /* ===== Dev mode: open with ?dev=1 to unlock every level. ?dev=0 (or tapping the menu title 7 times) turns it off. ===== */
-const BUILD="2026.12.21-1";// bump on every published change so dev mode shows which version is loaded
+const BUILD="2026.12.22-1";// bump on every published change so dev mode shows which version is loaded
 let DEV=false;try{const q=new URLSearchParams(location.search).get("dev");if(q==="1")localStorage.setItem("lot_flip_dev","1");if(q==="0")localStorage.removeItem("lot_flip_dev");DEV=localStorage.getItem("lot_flip_dev")==="1"}catch(e){}
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())DEV=false;
 let KEY,BKEY,PKEY,N=10;let asv=5,traffic={},roadTraffic=[];
@@ -1454,7 +1454,20 @@ function buzz(ms){if(!vib)return;const H=window.Capacitor&&window.Capacitor.Plug
 const sfx={
  tap(){tone(520,.06,"triangle",.05)},
  coin(){tone(880,.09,"square",.04);tone(1320,.12,"square",.04,.07)},
- build(){tone(220,.08,"square",.05,0,160);tone(240,.08,"square",.05,.12,170)},
+ build(){tone(220,.08,"square",.05,0,160);tone(240,.08,"square",.05,.12,170);this.saw(.3)},
+ // A few strokes of a hand saw: rasping noise whose pitch rises on the push and falls on the pull.
+ saw(dl){if(!snd)return;try{const c=ctx(),t0=c.currentTime+(dl||0),n=3,st=.3,end=t0+n*st+.1;
+  const s=c.createBufferSource();s.buffer=envNoise(c);s.loop=true;
+  const bp=c.createBiquadFilter();bp.type="bandpass";bp.Q.value=2.2;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=900;
+  const am=c.createGain(),lfo=c.createOscillator(),ld=c.createGain();lfo.type="square";lfo.frequency.value=58;ld.gain.value=.45;am.gain.value=.55;lfo.connect(ld);ld.connect(am.gain);
+  const g=c.createGain();g.gain.setValueAtTime(0,t0);
+  for(let k=0;k<n;k++){const a=t0+k*st,push=k%2===0;bp.frequency.setValueAtTime(push?1500:2600,a);bp.frequency.linearRampToValueAtTime(push?2600:1500,a+st*.85);
+   g.gain.linearRampToValueAtTime(.1,a+.05);g.gain.setValueAtTime(.1,a+st*.6);g.gain.linearRampToValueAtTime(.004,a+st*.92);}
+  s.connect(bp);bp.connect(hp);hp.connect(am);am.connect(g);g.connect(c.destination);s.start(t0,Math.random()*2);lfo.start(t0);s.stop(end);lfo.stop(end)}catch(e){}},
+ // Two short beeps of a small car horn, softer than the money sounds.
+ honk(){if(!snd)return;try{const c=ctx(),lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1700;lp.connect(c.destination);const p=.75+Math.random()*.4;
+  [[0,.13],[.19,.2]].forEach(([d,len])=>[415,523].forEach(f=>{const t=c.currentTime+d,o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=f*p;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.011,t+.012);g.gain.setValueAtTime(.011,t+len-.03);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g);g.connect(lp);o.start(t);o.stop(t+len+.02)}))}catch(e){}},
  done(){tone(523,.12,"triangle",.08);tone(659,.12,"triangle",.08,.1);tone(784,.2,"triangle",.08,.2)},
  sell(){[523,659,784,1047].forEach((f,k)=>tone(f,.15,"triangle",.09,k*.08))},
  offer(){tone(740,.1,"sine",.08);tone(988,.16,"sine",.08,.1)},
@@ -4915,6 +4928,9 @@ function safeVehicleStep(current,next,other){
   return false;
 }
 function clamp01(v){return Math.max(0,Math.min(1,v))}
+// A car held up for over a second may honk. Only one honk every 25 seconds across the whole town.
+let honkAt=-1e9;function honkCheck(v,follow,dt,x){if(!snd||!run||paused)return;v.hw=follow<.3?(v.hw||0)+dt:Math.min(v.hw||0,0);
+ if(v.hw<1.2)return;v.hw=-20;const now=performance.now(),sc=$("scene");if(now-honkAt<25000||!sc||x<0||x>sc.clientWidth)return;honkAt=now;sfx.honk()}
 // Brake faster than we accelerate so following cars create space before the collision guard
 // has to stop them. This avoids the old stop/start lockups on the road.
 function setSpeedFactor(vehicle,target,dt){
@@ -5145,6 +5161,7 @@ function updateTraffic(dt){
     if(laneInfo){
       targetFactor=followingTargetFactor({road:g.road,dir:laneInfo.dir,x:curPose.x,laneY:laneInfo.y,
         baseSpeed:roadSpeedFor(g,laneInfo.dir),trafficSelf:i});
+      honkCheck(tr,targetFactor,dt,curPose.x);
     }
     // Departures begin gently, then accelerate once clear. Followers use the same lane model to
     // slow before they catch a vehicle still completing its turn.
@@ -5178,6 +5195,8 @@ function updateRoadTraffic(dt){roadTraffic=roadTraffic.filter(c=>{if(c.done){c.e
     if(!(car.ghost>0))for(const k of Object.keys(traffic)){const tr=traffic[k];if(!tr||tr.exitCommitted||!["depart","leave"].includes(tr.kind)||(tr.cw||0)<1.2)continue;
       const g=trafficGeometry(+k);if(!g||g.road!==car.road)continue;const rt=trafficRoute(g,tr.dir,"depart"),clr=40+rt.turn+10,d=((g.x+tr.dir*20)-current.x)*car.dir-(car.len||20)/2;
       if(d>clr-4&&d<clr+36){targetFactor=0;break}}
+    // Honk when held up by a car ahead or by one pulling out of a driveway, never at people crossing.
+    if(!(car.ghost>0))honkCheck(car,targetFactor,dt,current.x);
     for(const cr of crossers){if(!cr.crossing||cr.road!==car.road)continue;const d=(cr.x-current.x)*car.dir-(car.len||20)/2-cr.half;if(d>-4&&d<44){targetFactor=0;car.stall=0;break}}
     if(car.ghost>0){car.ghost-=dt;targetFactor=1}
     const factor=setSpeedFactor(car,targetFactor,dt);
