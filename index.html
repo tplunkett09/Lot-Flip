@@ -39,7 +39,7 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 .road{height:38px;background:#33383b;border-radius:6px;position:relative;z-index:1;overflow:hidden;border:2px solid #222;border-top:4px solid #a7aaa1;border-bottom:4px solid #a7aaa1;box-shadow:inset 0 4px rgba(255,255,255,.035),inset 0 -4px rgba(0,0,0,.12)}
 .road::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px dashed #f5d061}
 .cw{position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(0deg,#fff,#fff 4px,transparent 4px,transparent 8px);opacity:.7}
-.traffic-car,.road-traffic-car{position:absolute;left:0;top:0;width:20px;height:11.25px;pointer-events:none;will-change:left,top,transform;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.traffic-car,.road-traffic-car{position:absolute;left:0;top:0;width:20px;height:11.25px;pointer-events:none;will-change:translate,transform;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 .traffic-car{z-index:65}
 .road-traffic-car{z-index:60}
 .traffic-car svg,.road-traffic-car svg{display:block;width:20px;height:11.25px;overflow:visible}
@@ -148,7 +148,7 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 .lt b{color:var(--gold)}.lt small{color:var(--mut);font-size:11px}.lt.cur{border-color:var(--gold)}.lt:disabled{opacity:.4}
 .wh{grid-column:1/-1;text-align:left;font-weight:800;color:var(--gold);font-size:13px;padding:6px 2px 0}
 .truck{position:absolute;left:0;top:0;width:40px;height:20px;z-index:60;pointer-events:none;will-change:transform}
-.traffic-car{position:absolute;left:0;top:0;width:20px;height:11.25px;z-index:65;pointer-events:none;will-change:left,top,transform;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.traffic-car{position:absolute;left:0;top:0;width:20px;height:11.25px;z-index:65;pointer-events:none;will-change:translate,transform;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 .traffic-car svg{display:block;width:20px;height:11.25px;overflow:visible}
 
 #tut{background:rgba(255,179,0,.15);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;text-align:center;animation:tp 1.6s infinite}
@@ -183,7 +183,7 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 .opt.dim,#buyok.dim{filter:grayscale(1) brightness(.85);opacity:.5}
 .opt.lit,#buyok.lit{animation:litup .9s ease-out}
 @keyframes litup{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,213,79,.95)}35%{transform:scale(1.05);box-shadow:0 0 0 6px rgba(255,213,79,.55)}100%{transform:none;box-shadow:0 0 0 14px rgba(255,213,79,0)}}
-.lot.cant>svg{filter:grayscale(.9) brightness(.82);transition:filter .35s}.lot>svg{transition:filter .35s}
+.lot.cant>svg,.lot.cant>.cvb{filter:grayscale(.9) brightness(.82);transition:filter .35s}.cvb{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 100%;transition:filter .35s}.lot.cv>svg{visibility:hidden}.lot.cv:not(.cvr)>svg *{animation:none!important}.lot:not(.cv)>.cvb{display:none}.lot>svg{transition:filter .35s}
 .lot.lit{animation:lotlit 1s ease-out}
 @keyframes lotlit{0%{box-shadow:0 0 0 0 rgba(255,213,79,.95)}40%{box-shadow:0 0 0 5px rgba(255,213,79,.7)}100%{box-shadow:0 0 0 12px rgba(255,213,79,0)}}.opt.x{align-items:center;text-align:center;font-weight:700}
 .opt.ok{background:rgba(76,175,80,.3);border-color:var(--acc);align-items:center;font-weight:800}
@@ -236,8 +236,8 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 #stm.windy.ashy .leaf{display:none}
 #scene.quake{animation:quake .9s linear}@keyframes quake{0%,100%{transform:translate(0,0)}8%{transform:translate(-5px,2px)}16%{transform:translate(5px,-2px)}24%{transform:translate(-4px,-3px)}32%{transform:translate(4px,3px)}40%{transform:translate(-4px,1px)}50%{transform:translate(3px,-2px)}60%{transform:translate(-3px,2px)}70%{transform:translate(2px,-1px)}80%{transform:translate(-2px,1px)}90%{transform:translate(1px,0)}}
 @keyframes ashf{to{transform:translate3d(58px,60px,0)}}@keyframes ashf2{to{transform:translate3d(44px,44px,0)}}#stm.snowy .rain{display:none}
-#stm .rain{position:absolute;left:-30%;right:-30%;top:-90px;bottom:-90px;opacity:.75;background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(200,222,255,.85) 11px 12px);-webkit-mask-image:repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 44px);mask-image:repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 44px);animation:rain .4s linear infinite}
-#stm .r2{opacity:.45;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(200,222,255,.8) 16px 17px);-webkit-mask-image:repeating-linear-gradient(180deg,#000 0 10px,transparent 10px 36px);mask-image:repeating-linear-gradient(180deg,#000 0 10px,transparent 10px 36px);animation-duration:.3s}
+#stm .rain{position:absolute;left:-30%;right:-30%;top:-90px;bottom:-90px;opacity:.75;will-change:transform;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='44'%3E%3Crect x='11' width='1' height='16' fill='rgb(200,222,255)' fill-opacity='.85'/%3E%3C/svg%3E") 0 0/12px 44px;animation:rain .4s linear infinite}
+#stm .r2{opacity:.45;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='36'%3E%3Crect x='16' width='1' height='10' fill='rgb(200,222,255)' fill-opacity='.8'/%3E%3C/svg%3E") 0 0/17px 36px;animation-duration:.3s}
 @keyframes rain{from{transform:rotate(14deg) translateY(0)}to{transform:rotate(14deg) translateY(44px)}}
 #stm .r2{animation-name:rain2}
 @keyframes rain2{from{transform:rotate(14deg) translateY(0)}to{transform:rotate(14deg) translateY(36px)}}
@@ -330,7 +330,7 @@ h1{font-size:20px;margin:0;font-weight:800;color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.mtn .gond{animation:none}}
 .mlit{position:absolute;z-index:11;pointer-events:none}
 .chan{position:absolute;z-index:9;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.35) 7px 8px),linear-gradient(180deg,#7fd3f5,#29a3e6 60%);border-left:3px solid #a1887f;border-right:3px solid #a1887f}
-.mboat{position:absolute;z-index:10;width:24px;height:10px;pointer-events:none;transition:transform .5s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}.mboat svg{display:block}.lot.mar .act{z-index:11}
+.mboat{position:absolute;left:0;top:0;will-change:translate,transform;z-index:10;width:24px;height:10px;pointer-events:none;transition:transform .5s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}.mboat svg{display:block}.lot.mar .act{z-index:11}
 .bob{animation:bob 2.2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(1.4px)}}
 @media(prefers-reduced-motion:reduce){.sea .wv1,.sea .wv2,.sea .boat,.bob{animation:none}}
 
@@ -1053,13 +1053,17 @@ body.bub #goals{font-size:14px}
 
 /* The storm layer is see-through between storms. Switch it fully off then, so its rain isn't drawn when nobody can see it. */
 #stm{visibility:hidden;transition:opacity .8s,visibility 0s .8s}#stm.on{visibility:visible;transition:opacity .8s}
-#stm:not(.on) *{animation-play-state:paused!important}
+#stm:not(.on) *{animation:none!important}
 /* ===== Battery saver: no live blurs or moving shadows, fewer falling leaves and flakes, still menu scenery ===== */
 html.svr .ov,html.svr .ov .box{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.svr .traffic-car,html.svr .road-traffic-car,html.svr .deer,html.svr .mcl,html.svr #gsky .gcl{filter:none}
 html.svr #lfs i:nth-child(n+6),html.svr #snw i:nth-child(n+11){display:none}
+html.svr .mboat{filter:none}
+/* Glows that change shape repaint the board on every frame. Battery saver holds them steady. */
+html.svr .emg{animation:none}html.svr .lot.offer{animation:none;box-shadow:0 0 14px 2px var(--blue)}html.svr .lot.offer .otk,html.svr .lot.hot{animation:none}
+html.svr #stm .rain.r2{display:none}html.svr #stm .aur{filter:none;mix-blend-mode:normal;opacity:.45}
 html.svr body.bub .hchip.can,html.svr body.bub .hud .bar i::after{animation:none}
-html.svr .msc *,html.svr #gsky *,html.rest #gsky *{animation-play-state:paused!important}
+html.svr .msc *,html.rest #gsky *{animation-play-state:paused!important}html.svr #gsky *{animation:none!important}html.svr #gsky .gcl{transform:translateX(0);will-change:auto}html.svr body.bub .pop{will-change:transform,opacity;box-shadow:none}html.svr #gsky .gcl+.gcl{transform:translateX(calc(63vw - 40px))}
 </style>
 </head>
 <body>
@@ -1090,7 +1094,7 @@ html.svr .msc *,html.svr #gsky *,html.rest #gsky *{animation-play-state:paused!i
     <div class="mplay"><button class="pbig gold" id="bc" style="display:none"></button><button class="pbig" id="go"></button></div>
   <div class="mdock"><button class="mtile" id="bl" style="display:none;--c:#29b6f6"><span class="ti">🗺️</span><b>Levels</b><small>Worlds</small></button><button class="mtile" id="brw" style="--c:#ffb300"></button><button class="mtile gift" id="bdr" style="display:none;--c:#ff7043"></button><button class="mtile" id="bhd" style="--c:#e53935"><b>Hard</b></button></div>
   <button class="mbanner" id="bpr" style="display:none"></button>
-  <div class="mfoot"><button class="mchip" id="msnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="mvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button><button class="mchip" id="mbat" aria-label="Battery saver">🔋 Battery saver: Off</button><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
+  <div class="mfoot"><button class="mchip" id="msnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="mvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button><button class="mchip" id="mbat" aria-label="Battery saver">🔋 Battery saver: Off</button><button class="mchip" id="mcvs" aria-label="New board for World 1">🎨 New board: On</button><button class="mchip" id="bgc" style="display:none">🎮 Game Center</button><button class="mchip" id="brm" style="display:none">🔔 Reminder: Off</button><button class="mchip" id="bab">ℹ️ About &amp; Privacy</button></div>
 </div></div>
 
 <div class="ov rww" id="ab" style="display:none"><div class="box"><button class="sx" id="abc" aria-label="Back">✕</button><h2 style="margin:4px 0 2px">🏡 Lot Flip</h2><div class="abv" id="abv">Version 1.0</div><div class="abt"><h3>How it works</h3><p>Buy lots, build homes that earn rent, and flip them for profit across 10 worlds and 100 levels, then prestige for a tougher run.</p><h3>Privacy Policy</h3><p><b>Ads:</b> Lot Flip shows ads from Google AdMob to help pay for the game: a short ad between some levels (from Level 6), and optional reward ads you choose to watch. To show and measure ads, Google may collect your device's advertising ID (only if you allow tracking), approximate location from your IP address, and how you interact with ads. Lot Flip itself has no accounts or analytics and doesn't sell your data. You can say no to tracking and still play; you'll just see less personalized ads.</p><p><b>Your progress</b> (levels, stars, upgrades and settings) is saved only on this device. It stays until you delete the app, which erases it. Because nothing is sent to us, there is nothing for us to keep or delete.</p><p><b>Game Center</b> is optional. If you are signed in, your achievements and leaderboard scores are sent to Apple's Game Center and handled under Apple's privacy policy. Lot Flip never sees your Apple ID.</p><p><b>Reminders</b> are optional and off by default. They are scheduled on your device only; nothing is sent to a server.</p><p>Questions? Use the support link below, which also has the full policy.</p><button class="mbtn line" id="abpv" style="display:none;margin:4px 0">🛡️ Ad privacy choices</button><h3>Support</h3><p><a href="https://lotflipapp.github.io/Support/Support.html" target="_blank" rel="noopener">lotflipapp.github.io/support</a><br><a href="https://lotflipapp.github.io/Privacy/Privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p></div><button class="mbtn line" id="abx">← Back</button></div></div>
@@ -1099,7 +1103,7 @@ html.svr .msc *,html.svr #gsky *,html.rest #gsky *{animation-play-state:paused!i
   <button class="sx" id="pzc" aria-label="Resume">✕</button>
   <div class="msign"><div class="beam"></div><div class="hang"><div class="board"><h2><span class="pzic"><i></i><i></i></span><span class="mlt" style="--i:0">P</span><span class="mlt" style="--i:1">A</span><span class="mlt" style="--i:2">U</span><span class="mlt" style="--i:3">S</span><span class="mlt" style="--i:4">E</span><span class="mlt g" style="--i:5">D</span></h2><div class="mtag" id="pzi">Take a breather</div></div></div></div>
   <p class="pzf"><span class="zz">z</span><span class="zz">z</span><span class="zz">z</span> Timers and construction are frozen.</p>
-  <div class="mfoot pzset"><button class="mchip" id="psnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="pvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button><button class="mchip" id="pbat" aria-label="Battery saver">🔋 Battery saver: Off</button></div>
+  <div class="mfoot pzset"><button class="mchip" id="psnd" aria-label="Sound">🔊 Sound: On</button><button class="mchip" id="pvib" aria-label="Vibration" style="display:none">📳 Vibration: On</button><button class="mchip" id="pbat" aria-label="Battery saver">🔋 Battery saver: Off</button><button class="mchip" id="pcvs" aria-label="New board for World 1">🎨 New board: On</button></div>
   <button class="pbig" id="br"><span class="pi">▶</span><span class="pt"><b>Resume</b><small>Back to building</small></span></button>
   <div class="mdock"><button class="mtile" id="bs" style="--c:#29b6f6"><span class="ti">💾</span><b>Save</b><small>Keep progress</small></button><button class="mtile" id="brs" style="--c:#ff9800"><span class="ti">🔄</span><b>Restart</b><small>This level</small></button><button class="mtile" id="bm" style="--c:#66bb6a"><span class="ti">🏠</span><b>Menu</b><small>Main menu</small></button></div>
 </div></div>
@@ -1232,7 +1236,7 @@ const festHost={market:"civic",party:"park",parade:"school",game:"sports"};
 const festW=k=>{const f=(FESTW[W().k]||{})[k];return f?{lbl:f[0],ic:f[1],txt:f[1]+" "+f[2].replace("{n}",S[festHost[k]].n.replace(/\u00ad/g,""))}:null};
 const evText=k=>evText0(k).replace(/\u00ad/g,"");const evText0=k=>festHost[k]&&festW(k)?festW(k).txt:k==="market"?(W().k==="themepark"?"🎟️ Ticket rush at "+S.civic.n+"! Its income doubles":"🧺 Farmers market at the "+S.civic.n+"! Its income doubles"):k==="party"?"🎉 Party at the "+S.park.n+"! Nearby rents +60%":k==="game"?"🏟️ Big event at the "+S.sports.n+"! Its income doubles":k==="parade"?(W().k==="future"?"🏆 "+S.school.n+" robot contest! Buyer offers +20%":"🎺 "+S.school.n+" parade! Buyer offers +20%"):k==="storm"&&W().k==="beach"?"🌀 Hurricane warning! Beachfront homes are most at risk":k==="storm"&&W().k==="mountain"?"🌨️ Blizzard incoming! Snow may damage houses and slow traffic":k==="storm"&&W().k==="desert"?"🌪️ Sandstorm incoming! Dust may damage houses and slows traffic":k==="storm"&&W().k==="future"?"🌞 Solar storm! The power grid is down: every business earns nothing and flares may damage homes":k==="storm"&&W().k==="tropical"?"🌀 Cyclone! Beachfront homes are most at risk":k==="heat"&&readyOf("solar")?"🔥 Heat wave! Your Solar Farm keeps the air running: no rent cut, and homes next to an Oasis still earn +20%":k==="mosquito"&&readyOf("campground")?"🦟 Mosquito season, but your Campground keeps the bugs away: no rent cut":k==="storm"&&W().k==="lake"?"🌊 Spring flood! The lake is rising. Lakefront homes are most at risk":EV[k];
 /* ===== Dev mode: open with ?dev=1 to unlock every level. ?dev=0 (or tapping the menu title 7 times) turns it off. ===== */
-const BUILD="2026.12.22-1";// bump on every published change so dev mode shows which version is loaded
+const BUILD="2026.12.24-3";// bump on every published change so dev mode shows which version is loaded
 let DEV=false;try{const q=new URLSearchParams(location.search).get("dev");if(q==="1")localStorage.setItem("lot_flip_dev","1");if(q==="0")localStorage.removeItem("lot_flip_dev");DEV=localStorage.getItem("lot_flip_dev")==="1"}catch(e){}
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())DEV=false;
 let KEY,BKEY,PKEY,N=10;let asv=5,traffic={},roadTraffic=[];
@@ -1308,7 +1312,7 @@ function val(i){const l=lots[i];return Math.max(1,Math.round((l.land+(l.hs?S[l.h
 function rentOf(i){const l=lots[i];if(!l.hs||S[l.hs].cat==="i"||l.st==="reno_working")return 0;return Math.round((1+.05*upT("rent"))*(l.dmg?.5:1)*val(i)*.035*S[l.hs].rm*(1+parkRB(i))*(ev.k==="rent"?1.5:1)*(ev.k==="season"?1.4:1)*(W().k==="city"?1.2:1)*(ev.k==="snow"?1.4:1)*(ev.k==="peak"?1.5:ev.k==="offseason"?.7:1)*(W().k==="themepark"&&i<5?1.25:1)*(ev.k==="roadtrip"?1.3:1)*(W().k==="future"?1.15:1)*(ev.k==="launch"?1.4:1)*(ev.k==="cruise"?1.3:1)*(ev.k==="luau"?(adj(i).some(n=>lots[n]&&["sports","park"].includes(lots[n].hs)&&done(lots[n]))?1.4:1):1)*(ev.k==="tours"?1.3:1)*(ev.k==="inspect"?(l.restored?1.3:.9):1)*(ev.k==="summer"?1.4:1)*(ev.k==="mosquito"?(readyOf("campground")||adj(i).some(n=>lots[n]&&lots[n].hs==="park"&&done(lots[n]))?1:.85):1)*(W().k==="lake"&&i<5&&readyOf("campground")?1.2:1)*(l.restored&&readyOf("depot")?1.25:1)*(W().k==="tropical"&&i<5&&readyOf("seaplane")?1.15:1)*(ev.k==="heat"?(adj(i).some(n=>lots[n]&&lots[n].hs==="pool"&&done(lots[n]))?1.2:readyOf("solar")?1:.8):1)*(twist&&twist.k==="recession"?.6:1)*(ev.k==="party"&&adj(i).some(n=>lots[n]&&lots[n].hs==="park"&&done(lots[n]))?1.6:1))}
 
 function build(){
-  const sc=$("scene");sc.innerHTML="";trk={};traffic={};roadTraffic=[];if(typeof amb!=="undefined")amb.q=[];
+  const sc=$("scene");sc.innerHTML="";geoT=-1e9;trk={};traffic={};roadTraffic=[];if(typeof amb!=="undefined")amb.q=[];
   const row=a=>{const r=document.createElement("div");r.className="row";for(let k=0;k<5;k++){const i=a+k,d=document.createElement("div"),side=Math.floor(i/5)===0?"to-bottom":"to-top";d.className="lot";d.innerHTML='<b class="bb"></b><b class="ab"></b><svg viewBox="0 0 100 90" preserveAspectRatio="none"></svg><div class="act"></div><div class="tg"></div><div class="pb"><i></i></div><div class="otk"><span></span></div><i class="bpg"></i><i class="evg"></i><i class="ckg">✓</i><div class="spk"><i class="dc"></i><b class="pc"></b></div><div class="ownership-frame"></div>';d.onclick=()=>tapLot(i);r.appendChild(d)}return r};
   const rd=document.createElement("div");rd.className="road";
   rd.innerHTML='<div class="cw" style="left:18%"></div><div class="cw" style="left:48%"></div><div class="cw" style="right:18%"></div>';
@@ -1325,7 +1329,7 @@ function build(){
 }
 
 function startLevel(){adCont=0;lsArmed=true;
-  lv=Math.max(1,Math.min(100,lv));applyWorld();if(typeof amb!=="undefined")amb.sn=0;race=false;lvDone=false;doneAt=null;$("nxt").style.display="none";$("lc").style.display="none";$("buy").style.display="none";
+  lv=Math.max(1,Math.min(100,lv));try{adLoadIn()}catch(e){}applyWorld();if(typeof amb!=="undefined")amb.sn=0;race=false;lvDone=false;doneAt=null;$("nxt").style.display="none";$("lc").style.display="none";$("buy").style.display="none";
   twist=twistFor(lv);N=lv>=4?15:10;tutOn=lv===1&&!store.get("lot_flip_tut");lots=Array.from({length:N},mkLot);closeSheet();
   const goalOrder=MILE;
   const requiredBuilding=goalOrder.filter(x=>lv>=x.lv).at(-1).k;
@@ -1442,7 +1446,7 @@ function mergeModes(){try{if(store.get("lot_flip_progress_v2")!==null||store.get
   const b=B("timed"),br=B("relaxed");for(const k in br)b[k]=Math.max(b[k]||0,br[k]);store.set("lot_flip_best_v2",JSON.stringify(b));
   const sv=store.get("lot_flip_save_v2_"+far)||store.get("lot_flip_save_v2_"+oth);if(sv){const d=JSON.parse(sv);d.mode="relaxed";d.total=0;d.timeVal=0;store.set("lot_flip_save_v3",JSON.stringify(d))}}catch(e){}}
 
-var svr=store.get("lot_flip_bat")!=="0",pwKey="",pwT=0,pwF=0;
+var cvs=store.get("lot_flip_cvs")!=="0",svr=store.get("lot_flip_bat")!=="0",pwKey="",pwT=0,pwF=0;
 let snd=store.get("lot_flip_snd")!=="0",vib=store.get("lot_flip_vib")!=="0",AC=null;
 function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();acUse=performance.now();if(AC.state!=="running"&&AC.state!=="closed")AC.resume();return AC}
 // A running audio engine keeps the phone's sound hardware awake even in silence. Switch it off after 8 quiet seconds,
@@ -1561,11 +1565,17 @@ function envStrike(){const kind=envKind("storm");
 
 function fx(i,t){
   const e=els[i];if(!e)return;
-  if(t==="done"){sfx.done();buzz(20);const s=e.querySelector("svg");s.classList.remove("pi");void s.getBoundingClientRect();s.classList.add("pi");
+  if(t==="done"){sfx.done();buzz(20);const s=e.querySelector("svg");s.classList.remove("pi");void s.getBoundingClientRect();s.classList.add("pi");{const q=e.querySelector(".cvb");if(q){q.classList.remove("pi");void q.offsetWidth;q.classList.add("pi")}}
     for(let k=0;k<7;k++){const d=document.createElement("span");d.className="dust";d.style.setProperty("--x",((k-3)*9)+"px");e.appendChild(d);setTimeout(()=>d.remove(),700)}}
   if(t==="sold"){sfx.sell();buzz(60)}if(t==="sold")for(let k=0;k<18;k++){const c=document.createElement("span");c.className="cf";c.style.cssText="--x:"+((Math.random()-.5)*130)+"px;--y:"+(-30-Math.random()*50)+"px;left:50%;top:55%;background:hsl("+Math.random()*360+",85%,60%)";e.appendChild(c);setTimeout(()=>c.remove(),900)}
 }
-function pop(i,t,big){const e=els[i];if(!e)return;const s=document.createElement("span");s.className="pop"+(big?" big":"");s.textContent=t;e.appendChild(s);setTimeout(()=>s.remove(),1100)}
+function pop(i,t,big){const e=els[i];if(!e)return;const s=document.createElement("span");s.className="pop"+(big?" big":"");s.textContent=t;e.appendChild(s);
+  if(svr&&run&&!paused){s.style.animation="none";s.style.opacity="0";popL.push({s,t:performance.now()})}else setTimeout(()=>s.remove(),1100)}
+// With Battery saver on, the floating "+$" pop-ups move together with the cars instead of each running its own full-speed animation.
+let popL=[];
+function popTick(now){if(!popL.length)return;popL=popL.filter(o=>{const p=(now-o.t)/1100;if(p>=1||!o.s.isConnected){o.s.remove();return false}
+  const mix=(a,b,u)=>a+(b-a)*(1-(1-u)*(1-u));let k,y,a;if(p<.2){const u=Math.max(0,p/.2);k=mix(.4,1.15,u);y=mix(4,0,u);a=mix(0,1,u)}else if(p<.35){k=mix(1.15,1,(p-.2)/.15);y=0;a=1}else{const u=(p-.35)/.65;k=1;y=mix(0,-30,u);a=1-u*u}
+  o.s.style.transform=(o.b||"")+"translateY("+y.toFixed(1)+"px) scale("+k.toFixed(3)+")";o.s.style.opacity=a.toFixed(2);return true})}
 function flash(){const m=$("money");m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash")}
 
 function tapLot(i){
@@ -1661,11 +1671,12 @@ function resolveOffer(i,acc){
 }
 
 function tick(now){
-  requestAnimationFrame(tick);
   // Battery saver draws about 30 frames a second. Game speed follows the clock, so it doesn't change.
-  if(svr&&now-pwF<30)return;pwF=now;
+  // On a menu or while paused nothing on the board moves, so the loop only checks in 5 times a second.
+  if(svr){const nap=pwStill()?200:26;setTimeout(()=>requestAnimationFrame(tick),nap)}else requestAnimationFrame(tick);
+  pwF=now;
   try{
-  pwTick(now);
+  pwTick(now);cvTick(now);popTick(now);bnPoll(now);
   // Recover from a stuck pause (paused with no pause or world card on screen).
   if(paused&&run&&["pz","wi","lc","ls"].every(x=>$(x).style.display==="none")){paused=false;$("scene").classList.remove("pz");last=now}
   const dt=Math.min(.1,(now-last)/1000);last=now;
@@ -4681,11 +4692,25 @@ function truck(i,l){
   t.el.style.transform="translate("+(x-20)+"px,"+(y-10)+"px) rotate("+r+"deg)";
   const h=Math.min(8,Math.max(0,(p-.34)*24));t.pile.setAttribute("points","16,3 20,"+(3-h)+" 30,"+(2-h)+" 36,3");
 }
+// Board layout, measured once and kept for half a second. Measuring it for every car on every frame made the phone
+// redo the page layout hundreds of times a second. All positions are relative to the board, so page scrolling doesn't matter.
+let geo=null,geoT=-1e9;
+function geoRead(){const sc=$("scene"),b=sc.getBoundingClientRect(),ox=b.left+sc.clientLeft,oy=b.top+sc.clientTop,m=new Map();
+  const add=e=>{if(!e)return;const r=e.getBoundingClientRect();m.set(e,{left:r.left-ox,top:r.top-oy,right:r.right-ox,bottom:r.bottom-oy,width:r.width,height:r.height})};
+  geo={m,add,w:sc.clientWidth,h:sc.clientHeight,W:b.width,roads:[...sc.querySelectorAll(".road")]};
+  geo.roads.forEach(add);els.forEach((e,i)=>{add(e);if(lots[i]&&lots[i].hs==="marina")add(e.querySelector("svg"))});add(sc.querySelector(".sea"));geoT=performance.now()}
+function geoAll(){if(!geo||performance.now()-geoT>500||!geo.roads.length||!geo.roads[0].isConnected)geoRead();return geo}
+function geoOf(e){const g=geoAll();if(!g.m.has(e))g.add(e);return g.m.get(e)}
+addEventListener("resize",()=>{geoT=-1e9});
+// Moves a vehicle without a page layout, and only when it really moved. Parked cars cost nothing.
+function still(el,on){if(el._st!==on){el._st=on;el.style.willChange=on?"auto":""}}
+function place(el,x,y,a){const p=x.toFixed(1)+"px "+y.toFixed(1)+"px",r="rotate("+(+a.toFixed(1))+"deg)";
+  if(el._p!==p){el._p=p;el.style.translate=p}if(el._r!==r){el._r=r;el.style.transform=r}}
 function trafficGeometry(i){
   const sc=$("scene"),lot=els[i];if(!sc||!lot)return null;
-  const svg=lot.querySelector("svg"),roads=[...sc.querySelectorAll(".road")];if(!svg||!roads.length)return null;
-  const scRect=sc.getBoundingClientRect(),lotRect=lot.getBoundingClientRect(),road=(i>=10?(roads[1]||roads[0]):roads[0]),roadRect=road.getBoundingClientRect();
-  const ox=scRect.left+sc.clientLeft,oy=scRect.top+sc.clientTop,row=Math.floor(i/5),streetAbove=row>0;
+  const G=geoAll(),roads=G.roads;if(!roads.length)return null;
+  const lotRect=geoOf(lot),road=(i>=10?(roads[1]||roads[0]):roads[0]),roadRect=geoOf(road);
+  const ox=0,oy=0,row=Math.floor(i/5),streetAbove=row>0;
   // Match the CSS parking-pad center exactly. Business bays are wider and
   // visitor cars use opposite halves rather than stopping on the lawn.
   if(lots[i]&&lots[i].hs&&S[lots[i].hs]&&S[lots[i].hs].lotpark){
@@ -4693,7 +4718,7 @@ function trafficGeometry(i){
     const st=(traffic[i]&&traffic[i].bay)||-13,pc=lotRect.left-ox+lotRect.width/2;
     // driving lane runs beside the street; stalls are on the park side of it
     const padTop=streetAbove?5:lotRect.height-6-34,laneY=streetAbove?padTop+7.5:padTop+26.5,stallY=streetAbove?padTop+24.5:padTop+10.5;
-    return {x:pc,parkX:pc+st,parkY:lotRect.top-oy+laneY,stallY:lotRect.top-oy+stallY,roadY:roadRect.top-oy+roadRect.height/2,road,towardLot:streetAbove?1:-1,width:sc.clientWidth,height:sc.clientHeight}}
+    return {x:pc,parkX:pc+st,parkY:lotRect.top-oy+laneY,stallY:lotRect.top-oy+stallY,roadY:roadRect.top-oy+roadRect.height/2,road,towardLot:streetAbove?1:-1,width:G.w,height:G.h}}
   const isBusiness=!!(lots[i]&&hasBusinessParking(lots[i]));
   const side=isBusiness&&traffic[i]&&traffic[i].visitor?(traffic[i].side||-1):0;
   const padWidth=isBusiness?68:40;
@@ -4706,7 +4731,7 @@ function trafficGeometry(i){
   const padHeight=isBusiness?34:cp?22:26;
   const parkY=lotRect.top-oy+padTop+padHeight/2;
   return {x:driveX,parkX,parkY,homePad:cp,roadY:roadRect.top-oy+roadRect.height/2,road,
-    towardLot:streetAbove?1:-1,width:sc.clientWidth,height:sc.clientHeight};
+    towardLot:streetAbove?1:-1,width:G.w,height:G.h};
 }
 function trafficColor(i){const colors=["#d84343","#2878bd","#f5b82e","#f3f4ef","#8e5cb7","#279b86"];return colors[(i+2)%colors.length]}
 // Match the speed of the two ordinary traffic lanes: 42–49 screen pixels per second.
@@ -4909,9 +4934,8 @@ function syncRoadCars(){const sc=$("scene");if(!sc||!run)return;const width=sc.c
   [...sc.querySelectorAll(".road")].forEach((road,ri)=>LANES.forEach((lane,li)=>{const c=roadTraffic.find(x=>x.lane===ri+"-"+li&&!x.done);
     if(c)c.tmp=laneRests(ri,li);else if(!laneRests(ri,li))addRoadCar(road,ri,li,lane.dir===1?-18:width+18)}))}
 function roadVehiclePose(car,x){
-  const sc=$("scene"),scRect=sc.getBoundingClientRect(),rd=car.road.getBoundingClientRect();
-  const originY=scRect.top+sc.clientTop;
-  return {x:x==null?car.x:x,y:rd.top-originY+rd.height/2+(car.dir===1?-8:8),a:car.dir===1?0:180,len:car.len||20};
+  const rd=geoOf(car.road);
+  return {x:x==null?car.x:x,y:rd.top+rd.height/2+(car.dir===1?-8:8),a:car.dir===1?0:180,len:car.len||20};
 }
 function carDims(p){
   const rad=(p.a||0)*Math.PI/180,c=Math.abs(Math.cos(rad)),sn=Math.abs(Math.sin(rad));
@@ -4930,7 +4954,7 @@ function safeVehicleStep(current,next,other){
 function clamp01(v){return Math.max(0,Math.min(1,v))}
 // A car held up for over a second may honk. Only one honk every 25 seconds across the whole town.
 let honkAt=-1e9;function honkCheck(v,follow,dt,x){if(!snd||!run||paused)return;v.hw=follow<.3?(v.hw||0)+dt:Math.min(v.hw||0,0);
- if(v.hw<1.2)return;v.hw=-20;const now=performance.now(),sc=$("scene");if(now-honkAt<25000||!sc||x<0||x>sc.clientWidth)return;honkAt=now;sfx.honk()}
+ if(v.hw<1.2)return;v.hw=-20;const now=performance.now(),sc=$("scene");if(now-honkAt<25000||!sc||x<0||x>geoAll().w)return;honkAt=now;sfx.honk()}
 // Brake faster than we accelerate so following cars create space before the collision guard
 // has to stop them. This avoids the old stop/start lockups on the road.
 function setSpeedFactor(vehicle,target,dt){
@@ -4961,7 +4985,7 @@ function laneStateForTraffic(i,tr,g,t){
 // Road traffic is treated as a continuous lane, while an exiting car is considered a leader only
 // after it has committed to a safe merge. That keeps stopped cars in driveways from deadlocking traffic.
 function followingTargetFactor({road,dir,x,laneY,baseSpeed,roadSelf=null,trafficSelf=null}){
-  let nearest=null;const sc=$("scene"),width=sc.clientWidth||600;
+  let nearest=null;const width=geoAll().w||600;
   const consider=(otherX,otherY,otherDir,otherSpeed,isLooping)=>{
     if(otherDir!==dir||Math.abs(otherY-laneY)>8)return;
     let gap=(otherX-x)*dir;
@@ -5031,7 +5055,7 @@ function safeRoadProgress(car,currentX,desiredX,currentPose,wrapped){
     return true;
   };
   if(safeAt(desiredX))return desiredX;
-  if(wrapped)return car.dir===1?(sc.clientWidth||600)+18:-18;
+  if(wrapped)return car.dir===1?(geoAll().w||600)+18:-18;
   let lo=0,hi=1;
   for(let n=0;n<10;n++){
     const f=(lo+hi)/2,x=currentX+(desiredX-currentX)*f;
@@ -5093,7 +5117,7 @@ function departureLaneBlocked(i,tr,g,dt){
   if(opposingDepartureBlocks(i,tr,g))return true;
 
   const mergeX=g.x+tr.dir*20,clearance=40+route.turn+10;
-  const sc=$("scene"),minX=-18,maxX=(sc.clientWidth||g.width)+18,span=maxX-minX;
+  const sc=$("scene"),minX=-18,maxX=(geoAll().w||g.width)+18,span=maxX-minX;
 
   // Check traffic in BOTH directions. A car on either lane close to the merge keeps this car
   // waiting. Predict one frame ahead, including vehicles wrapping around the scene edges.
@@ -5186,7 +5210,7 @@ function updateTraffic(dt){
   updateRoadTraffic(dt);
 }
 function updateRoadTraffic(dt){roadTraffic=roadTraffic.filter(c=>{if(c.done){c.el.remove();return false}return true});
-  const sc=$("scene"),width=sc.clientWidth;
+  const width=geoAll().w;
   roadTraffic.forEach(car=>{
     const currentX=car.x,current=roadVehiclePose(car,currentX),edge=width+18;
     let targetFactor=followingTargetFactor({road:car.road,dir:car.dir,x:current.x,laneY:current.y,
@@ -5215,7 +5239,7 @@ function renderRoadTraffic(){
   const sc=$("scene");if(!sc)return;
   roadTraffic.forEach(car=>{
     if(!car.el||!car.el.isConnected){car.el=makeVehicle(car.color,"road-traffic-car");if(car.emerg){if(!QV.includes(car.emerg))car.el.className+=" emg";if(car.len)car.el.classList.add("long");car.el.innerHTML=emergMarkup(car.emerg)}sc.appendChild(car.el)}
-    const p=roadVehiclePose(car);car.el.style.left=(p.x-(car.len||20)/2)+"px";car.el.style.top=(p.y-5.625)+"px";car.el.style.transform="rotate("+p.a+"deg)";
+    const p=roadVehiclePose(car);place(car.el,p.x-(car.len||20)/2,p.y-5.625,p.a);
   });
 }
 function renderTraffic(){
@@ -5225,17 +5249,18 @@ function renderTraffic(){
     if(!tr.el||!tr.el.isConnected){tr.el=makeVehicle(tr.color,"traffic-car",tr.truck);if(tr.armor)tr.el.innerHTML=armorMarkup();if(tr.cart)tr.el.innerHTML=ambCartMarkup();sc.appendChild(tr.el)}
     if(tr.truck){const ld=tr.el.querySelector(".ld"),L=lots[i];if(ld&&L)ld.style.opacity=L.st==="demo"?Math.min(1,L.dp*1.4):1}
     const g=trafficGeometry(i);if(!g)return;
+    still(tr.el,tr.kind==="parked");
     if(tr.kind==="parked"){
       const px=g.parkX??g.x,endA=(isHomePad(lots[i])&&!tr.truck)?(g.towardLot===1?90:-90):px>g.x+.5?0:px<g.x-.5?180:(tr.dir===1?0:180);
-      if(g.stallY!=null){tr.el.style.left=(g.parkX-10)+"px";tr.el.style.top=(g.stallY-5.625)+"px";tr.el.style.transform="rotate("+(g.towardLot===1?90:-90)+"deg)"}
-      else{tr.el.style.left=((g.parkX??g.x)-10)+"px";tr.el.style.top=(g.parkY-5.625)+"px";tr.el.style.transform="rotate("+endA+"deg)"}
+      if(g.stallY!=null){place(tr.el,g.parkX-10,g.stallY-5.625,g.towardLot===1?90:-90)}
+      else{place(tr.el,(g.parkX??g.x)-10,g.parkY-5.625,endA)}
     }else{
-      const pose=trafficPose(tr,g);tr.el.style.left=(pose.x-10)+"px";tr.el.style.top=(pose.y-5.625)+"px";tr.el.style.transform="rotate("+pose.a+"deg)";
+      const pose=trafficPose(tr,g);place(tr.el,pose.x-10,pose.y-5.625,pose.a);
     }
     if(tr.visitor&&tr.secondParked){
       if(!tr.secondEl||!tr.secondEl.isConnected){tr.secondColor="#2878bd";tr.secondEl=makeVehicle(tr.secondColor,"traffic-car");sc.appendChild(tr.secondEl)}
       const p2=trafficPose({kind:"arrive",t:Math.min(tr.secondArriveT||0,tr.secondArriveDur||1),dur:tr.secondArriveDur||1,dir:tr.dir},{...g,parkX:g.x+(tr.secondSide||1)*12});
-      tr.secondEl.style.left=(p2.x-10)+"px";tr.secondEl.style.top=(p2.y-5.625)+"px";tr.secondEl.style.transform="rotate("+p2.a+"deg)";
+      place(tr.secondEl,p2.x-10,p2.y-5.625,p2.a);
     }else if(tr.secondEl){tr.secondEl.remove();tr.secondEl=null}
   });
   renderRoadTraffic();
@@ -5327,8 +5352,9 @@ function fitLbl(box,e){if(!box||!box.firstChild||!box.offsetParent)return;const 
 // Cars move every frame. The rest of the board only needs a few refreshes a second, plus one right away when a lot or event changes.
 let dwT=0,dwS="";const setT=(e,v)=>{v=String(v);if(e.textContent!==v)e.textContent=v};
 const drawSig=()=>lots.map(l=>l.st+(l.offer?1:0)+(l.dmg?1:0)+l.reno.length+(l.forest?1:0)).join()+ev.k+lvDone+lv;
-function drawTick(now){const s=drawSig();if(s!==dwS||now-dwT>=(svr?160:80)){dwS=s;dwT=now;draw()}else renderTraffic()}
-function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classList.toggle("flood",ev.k==="storm")}const so=$("stm");if(so){so.classList.toggle("on",(ev.k==="storm"||ev.k==="volcano")&&run);so.classList.toggle("ashy",ev.k==="volcano");so.classList.toggle("snowy",W().k==="mountain");so.classList.toggle("dusty",W().k==="desert");so.classList.toggle("windy",W().k==="tropical");so.classList.toggle("hur",W().k==="beach"&&ev.k==="storm"&&run);so.classList.toggle("typ",W().k==="tropical"&&ev.k==="storm"&&run);so.classList.toggle("solar",W().k==="future")}{const sc0=$("scene");if(sc0){sc0.classList.toggle("launching",ev.k==="launch");sc0.classList.toggle("blackout",ev.k==="blackout"||ev.k==="storm"&&W().k==="future")}}{const tp=document.querySelector("#scene .trp");if(tp){const sh=tp.querySelector(".ship");if(sh){if((ev.k==="cruise"||ev.k==="cruisein")&&!sh.classList.contains("in")){sh.classList.remove("out");void sh.offsetWidth;sh.classList.add("in")}else if(ev.k!=="cruise"&&ev.k!=="cruisein"&&sh.classList.contains("in")){sh.classList.remove("in");sh.classList.add("out");clearTimeout(sh._t);sh._t=setTimeout(()=>sh.classList.remove("out"),14200)}}tp.classList.toggle("cruise",ev.k==="cruise");tp.classList.toggle("erupt",ev.k==="volcano")}}
+function drawTick(now){const s=drawSig();if(s!==dwS||now-dwT>=(svr?250:80)){dwS=s;dwT=now;draw()}else renderTraffic()}
+const cl=(e,c,on)=>{on=!!on;if(e.classList.contains(c)!==on)e.classList.toggle(c,on)};
+function draw(){{const lk=document.querySelector("#scene .lake");if(lk)cl(lk,"flood",ev.k==="storm")}const so=$("stm");if(so){cl(so,"on",(ev.k==="storm"||ev.k==="volcano")&&run);cl(so,"ashy",ev.k==="volcano");cl(so,"snowy",W().k==="mountain");cl(so,"dusty",W().k==="desert");cl(so,"windy",W().k==="tropical");cl(so,"hur",W().k==="beach"&&ev.k==="storm"&&run);cl(so,"typ",W().k==="tropical"&&ev.k==="storm"&&run);cl(so,"solar",W().k==="future")}{const sc0=$("scene");if(sc0){cl(sc0,"launching",ev.k==="launch");cl(sc0,"blackout",ev.k==="blackout"||ev.k==="storm"&&W().k==="future")}}{const tp=document.querySelector("#scene .trp");if(tp){const sh=tp.querySelector(".ship");if(sh){if((ev.k==="cruise"||ev.k==="cruisein")&&!sh.classList.contains("in")){sh.classList.remove("out");void sh.offsetWidth;sh.classList.add("in")}else if(ev.k!=="cruise"&&ev.k!=="cruisein"&&sh.classList.contains("in")){sh.classList.remove("in");sh.classList.add("out");clearTimeout(sh._t);sh._t=setTimeout(()=>sh.classList.remove("out"),14200)}}cl(tp,"cruise",ev.k==="cruise");cl(tp,"erupt",ev.k==="volcano")}}
   setT($("money"),fmt(money));setT($("goal"),fmt(goal));
   setT($("time"),Math.max(0,Math.ceil(mode==="timed"?timeVal:elapsed))+"s");{const lh="<b>"+W().ic+" Lv "+lv+"</b><small>⭐"+(meta?meta.stars:0)+(meta&&meta.pr?" · P"+meta.pr:"")+"</small>";if($("lvl")._h!==lh){$("lvl")._h=lh;$("lvl").innerHTML=lh}}{const wt=W().ic+" World "+(worldOf(lv)+1)+" · "+W().n;if($("wtag")._t!==wt){$("wtag")._t=wt;$("wtag").textContent=wt}}
   setT($("bld"),(builders-busy())+"/"+builders);
@@ -5337,32 +5363,32 @@ function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classL
 
   setT($("tut"),tutText());setBonus();renderGoals();liveSheet();affordUI();setT($("evt"),"");
   const cH=run&&money>=300&&builders<5,cT=run&&money>=250&&speed<2;
-  setT($("hq"),builders>=5?"MAX":"+$300");$("hire").classList.toggle("can",cH);$("hire").classList.toggle("off",builders>=5);
-  setT($("spd"),speed.toFixed(2).replace(/0$/,"")+"×");setT($("tq"),speed>=2?"MAX":"$250");$("tools").classList.toggle("can",cT);$("tools").classList.toggle("off",speed>=2);
+  setT($("hq"),builders>=5?"MAX":"+$300");cl($("hire"),"can",cH);cl($("hire"),"off",builders>=5);
+  setT($("spd"),speed.toFixed(2).replace(/0$/,"")+"×");setT($("tq"),speed>=2?"MAX":"$250");cl($("tools"),"can",cT);cl($("tools"),"off",speed>=2);
   
   if(lv>=2&&cH&&builders<=2)showTip("hire","Tap 👷 in the top bar to hire more builders, so you can build several things at once.");
   lots.forEach((l,i)=>{
     const e=els[i];if(!e)return;
     const spn=l.hs&&S[l.hs]&&S[l.hs].span&&l.st!=="sold"?S[l.hs].span:1;
-    const rnd=!!(l.hs&&S[l.hs]&&S[l.hs].round&&l.st!=="sold"),sk=spn+(rnd?"r":"");if(e._sp!==sk){e._sp=sk;e.style.gridColumn=spn>1?"span "+spn:"";const sv=e.querySelector("svg");sv.setAttribute("viewBox","0 0 "+(100*spn)+" 90");sv.setAttribute("preserveAspectRatio",rnd?"xMidYMax meet":"none");e._k=null}
-    const hid=l.st==="merged";if(e._hid!==hid){e._hid=hid;e.style.display=hid?"none":""}
+    const rnd=!!(l.hs&&S[l.hs]&&S[l.hs].round&&l.st!=="sold"),sk=spn+(rnd?"r":"");if(e._sp!==sk){e._sp=sk;geoT=-1e9;e.style.gridColumn=spn>1?"span "+spn:"";const sv=e.querySelector("svg");sv.setAttribute("viewBox","0 0 "+(100*spn)+" 90");sv.setAttribute("preserveAspectRatio",rnd?"xMidYMax meet":"none");e._k=null}
+    const hid=l.st==="merged";if(e._hid!==hid){e._hid=hid;geoT=-1e9;e.style.display=hid?"none":""}
     if(hid)return;
     const ai=l.st==="ai_owned"||l.st==="ai_for_sale";
     const hasBuilding=!!l.hs&&l.st!=="sold";
     const streetAbove=Math.floor(i/5)>0;
-    e.classList.toggle("to-bottom",!streetAbove);e.classList.toggle("to-top",streetAbove);
-    e.classList.toggle("has-parking",hasBuilding&&(!S[l.hs].tall||!!S[l.hs].lotpark)&&!S[l.hs].nopark);e.classList.toggle("lotpark",hasBuilding&&!!S[l.hs].lotpark);e.classList.toggle("mar",hasBuilding&&l.hs==="marina"&&l.st==="ready");
+    cl(e,"to-bottom",!streetAbove);cl(e,"to-top",streetAbove);
+    cl(e,"has-parking",hasBuilding&&(!S[l.hs].tall||!!S[l.hs].lotpark)&&!S[l.hs].nopark);cl(e,"lotpark",hasBuilding&&!!S[l.hs].lotpark);cl(e,"mar",hasBuilding&&l.hs==="marina"&&l.st==="ready");
     if(hasBuilding&&S[l.hs].lotpark){const on=l.st==="ready",up=streetAbove?90:-90,key=on+"|"+up+"|"+W().k;const pk=e.querySelector(".spk");if(pk&&pk._k!==key){pk._k=key;
       // stall centres are WP_STALLS px from the lot centre; parked cars sit nose-in toward the park
       const sy=streetAbove?23.5:9.5,car=(c,dx)=>'<div class="traffic-car" style="left:'+(55+dx-10)+'px;top:'+(sy-5.6)+'px;transform:rotate('+up+'deg)">'+vehicleMarkup(c)+'</div>';
       let h='<em></em><s></s>';[-55,-43,-31,-19,-7,7,19,31,43,55].forEach(x=>{if(1)h+='<u style="left:'+(55+x-.5)+'px"></u>'});
       if(on)WP_TAKEN.forEach((dx,q)=>{h+=car(["#8e5cb7","#279b86","#f5b82e","#d84343"][q%4],dx)});
       pk.querySelector(".pc").innerHTML=h}}
-    e.classList.toggle("business-parking",hasBuilding&&hasBusinessParking(l));e.classList.toggle("cpad",hasBuilding&&isHomePad(l));
+    cl(e,"business-parking",hasBuilding&&hasBusinessParking(l));cl(e,"cpad",hasBuilding&&isHomePad(l));
     const mine=["owned","working","reno_working","demo","ready","rented","listed","clearing"].includes(l.st);
-    e.classList.toggle("purchased",mine);if(W().k==="future"){const pw=powered(i),bz=!!l.hs&&l.st!=="merged"&&done(l);{const np=bz&&!!S[l.hs].rev&&!pw;e.classList.toggle("nopow",np);const sv=e.querySelector("svg");if(sv&&sv._np!==np){sv._np=np;pwT=0}}e.classList.toggle("dk",bz&&(ev.k==="storm"||ev.k==="blackout"&&!pw))}else e.classList.remove("nopow","dk");e.classList.toggle("ai-owned",ai);{const tt=(l.st!=="empty"&&!ai?"YOUR PROPERTY · ":"")+"Lot "+(i+1)+(l.hs?" · "+S[l.hs].n:"");if(e.title!==tt)e.title=tt}
+    cl(e,"purchased",mine);if(W().k==="future"){const pw=powered(i),bz=!!l.hs&&l.st!=="merged"&&done(l);{const np=bz&&!!S[l.hs].rev&&!pw;cl(e,"nopow",np);const sv=e.querySelector("svg");if(sv&&sv._np!==np){sv._np=np;pwT=0}}cl(e,"dk",bz&&(ev.k==="storm"||ev.k==="blackout"&&!pw))}else e.classList.remove("nopow","dk");cl(e,"ai-owned",ai);{const tt=(l.st!=="empty"&&!ai?"YOUR PROPERTY · ":"")+"Lot "+(i+1)+(l.hs?" · "+S[l.hs].n:"");if(e.title!==tt)e.title=tt}
     const bp=Math.round(nBoost(i)*100),bb=e.querySelector(".bb");bb.style.display="none";
-    const ab=e.querySelector(".ab");ab.style.display=ai&&!(l.st==="ai_for_sale"&&!streetAbove)?"block":"none";setT(ab,l.st==="ai_for_sale"?"FOR SALE":"NEIGHBOR");ab.classList.toggle("nb",l.st!=="ai_for_sale");
+    const ab=e.querySelector(".ab");ab.style.display=ai&&!(l.st==="ai_for_sale"&&!streetAbove)?"block":"none";setT(ab,l.st==="ai_for_sale"?"FOR SALE":"NEIGHBOR");cl(ab,"nb",l.st!=="ai_for_sale");
     const key=[l.st,l.hs,Math.round((l.st==="reno_working"?l.rp:l.st==="demo"?l.dp*3:l.p)*15),(l.st==="empty"||l.st==="off_market")?l.land:0,l.reno.join(),l.paint,meta.eq.roof,l.dmg?1:0,festOf(l),l.forest?1:0,l.st==="clearing"?Math.round(l.cp*6):0,traffic[i]?(traffic[i].kind+"-"+(traffic[i].secondParked?"2":"1")):"",W().k].join("|");
     if(e._k!==key){e._k=key;const sv0=e.querySelector("svg");sv0.innerHTML=art(l,i);sv0._fd=0;sv0._lm=0}
     {const sv0=e.querySelector("svg");if(sv0&&!sv0._lm)liftMuntins(sv0)}
@@ -5377,16 +5403,16 @@ function draw(){{const lk=document.querySelector("#scene .lake");if(lk)lk.classL
     if(l.offer)pb=l.offer.ttl/l.offer.max;
     // Top-row lots: the name sits in the empty strip above the building and the status pill sits low on the lot,
     // so neither covers the house. Tall buildings in the top row have no parking pad, so their name goes low instead.
-    const a=e.querySelector(".act"),tg=e.querySelector(".tg"),em=l.st==="empty",topRow=!streetAbove&&!!tg,tl=hasBuilding&&!!S[l.hs].tall;e.classList.toggle("tl",tl);e.classList.toggle("wd",hasBuilding&&!!S[l.hs].span);
+    const a=e.querySelector(".act"),tg=e.querySelector(".tg"),em=l.st==="empty",topRow=!streetAbove&&!!tg,tl=hasBuilding&&!!S[l.hs].tall;cl(e,"tl",tl);cl(e,"wd",hasBuilding&&!!S[l.hs].span);
     // tall homes (the Resort and the Penthouse) reach the top of the lot, so their top-row name stays on one line
-    e.classList.toggle("hi",hasBuilding&&l.hs==="mansion"&&(W().k==="themepark"||W().k==="city"));
+    cl(e,"hi",hasBuilding&&l.hs==="mansion"&&(W().k==="themepark"||W().k==="city"));
     const nh=em||!nm?"":'<b class="nm">'+nm.replace(/-/g,"\u2011")+"</b>",th=em?"":st,ah=topRow?nh:nh+th,gh=topRow?th:"";
     a.style.display=ah?"":"none";if(tg)tg.style.display=gh?"":"none";
     if(a._h!==ah||a._w!==e.offsetWidth||(tg&&tg._h!==gh)){a._h=ah;a._w=e.offsetWidth;a.innerHTML=ah;if(tg){tg._h=gh;tg.innerHTML=gh}fitLbl(a,e);fitLbl(tg,e)}
-    {const em=ai?1:Math.round(evMul(i)*20)/20,se=Math.abs(em-1)>.004,et=em<=0?"🚫 $0":(em>1?"📈 +":"📉 −")+Math.round(Math.abs(em-1)*100)+"%",eg=e.querySelector(".evg");e.classList.toggle("hasev",se);if(se&&eg._t!==et){eg._t=et;eg.textContent=et;eg.classList.toggle("dn",em<1)}}
-    {const sb=bp>0&&!ai,bt="+"+bp+"%",bg=e.querySelector(".bpg");e.classList.toggle("hasbp",sb);if(sb&&bg._t!==bt){bg._t=bt;bg.textContent=bt}e.classList.toggle("chal",inChallenge(l,i))}a.classList.toggle("ai",l.st==="ai_for_sale");a.classList.toggle("dmgl",!!l.dmg);e.classList.toggle("dmg",!!l.dmg);
+    {const em=ai?1:Math.round(evMul(i)*20)/20,se=Math.abs(em-1)>.004,et=em<=0?"🚫 $0":(em>1?"📈 +":"📉 −")+Math.round(Math.abs(em-1)*100)+"%",eg=e.querySelector(".evg");cl(e,"hasev",se);if(se&&eg._t!==et){eg._t=et;eg.textContent=et;cl(eg,"dn",em<1)}}
+    {const sb=bp>0&&!ai,bt="+"+bp+"%",bg=e.querySelector(".bpg");cl(e,"hasbp",sb);if(sb&&bg._t!==bt){bg._t=bt;bg.textContent=bt}cl(e,"chal",inChallenge(l,i))}cl(a,"ai",l.st==="ai_for_sale");cl(a,"dmgl",!!l.dmg);cl(e,"dmg",!!l.dmg);
     const bi=e.querySelector(".pb i");bi.style.width=pb*100+"%";bi.style.background=l.offer?"var(--blue)":"var(--gold)";
-    e.classList.toggle("offer",!!l.offer);e.classList.toggle("hot",false);
+    cl(e,"offer",!!l.offer);cl(e,"hot",false);
     {const ot=l.offer?("OFFER "+fmt(l.offer.price)+"  •  ").repeat(4):"",os=e.querySelector(".otk span");if(os&&os._t!==ot){os._t=ot;os.textContent=ot}}
   });
   renderTraffic();
@@ -5434,11 +5460,137 @@ function canVib(){return!!((window.Capacitor&&window.Capacitor.isNativePlatform&
 function avUI(){const se=$("snd");if(se){se.textContent=snd?"🔊":"🔇";se.setAttribute("aria-label",snd?"Sound on":"Sound off")}
   ["msnd","psnd"].forEach(id=>{const e=$(id);if(e){e.textContent=(snd?"🔊 Sound: On":"🔇 Sound: Off");e.classList.toggle("on",snd)}});
   ["mvib","pvib"].forEach(id=>{const e=$(id);if(e){e.style.display=canVib()?"":"none";e.textContent=(vib?"📳 Vibration: On":"📴 Vibration: Off");e.classList.toggle("on",vib)}});
+  ["mcvs","pcvs"].forEach(id=>{const e=$(id);if(e){e.textContent="🎨 New board (World 1): "+(cvs?"On":"Off");e.setAttribute("aria-pressed",cvs?"true":"false");e.classList.toggle("on",cvs)}});
   ["mbat","pbat"].forEach(id=>{const e=$(id);if(e){e.textContent="🔋 Battery saver: "+(svr?"On":"Off");e.setAttribute("aria-pressed",svr?"true":"false");e.classList.toggle("on",svr)}});document.documentElement.classList.toggle("svr",svr)}
 function setSnd(v){snd=v;store.set("lot_flip_snd",snd?"1":"0");avUI();if(snd)sfx.tap()}
 function setVib(v){vib=v;store.set("lot_flip_vib",vib?"1":"0");avUI();if(vib)buzz(30)}
-$("snd").onclick=()=>setSnd(!snd);["msnd","psnd"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSnd(!snd)});["mvib","pvib"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setVib(!vib)});["mbat","pbat"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSvr(!svr)});avUI();
+$("snd").onclick=()=>setSnd(!snd);["msnd","psnd"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSnd(!snd)});["mvib","pvib"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setVib(!vib)});["mbat","pbat"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setSvr(!svr)});["mcvs","pcvs"].forEach(id=>{const e=$(id);if(e)e.onclick=()=>setCvs(!cvs)});avUI();
 function setSvr(v){svr=v;store.set("lot_flip_bat",svr?"1":"0");avUI();pwSync();syncRoadCars();sfx.tap()}
+
+/* ===== Canvas board (World 1 so far) =====
+   The building art is still made by art() as SVG. On a canvas world each lot's drawing is taken apart once: everything that
+   stays still becomes one picture, and every moving piece (smoke, windows, birds, people) becomes its own small picture.
+   After that a frame only stamps those pictures in place, following the same CSS and SMIL animation timings as the SVG.
+   The SVG stays in the page, hidden and at rest, so sizes, taps and labels work as before and it can be switched back any time.
+   To convert another world, add its key to CVW. Anything the canvas can't play is listed in cvMiss, and that lot keeps its SVG. */
+const CVW=["suburbs"],CVX=5,CVY=6;
+let cvF=0,cvR=[],cvT=0,cvM=0,cvClock=null;const cvAtlas=new Map(),cvSmp=new Map(),cvMiss=new Set();
+const cvOn=()=>cvs&&CVW.includes(W().k);
+const cvEsc=t=>t.replace(/var\((--[\w-]+)[^)]*\)/g,(m,v)=>getComputedStyle($("scene")).getPropertyValue(v).trim()||"#5aa23e");
+const cvI=()=>new DOMMatrix();
+function cvAttrM(el){try{const c=el.transform&&el.transform.baseVal.consolidate();if(c){const m=c.matrix;return new DOMMatrix([m.a,m.b,m.c,m.d,m.e,m.f])}}catch(e){}return null}
+// CSS animation: read its position at evenly spaced moments of one full cycle, once per kind of animation, and reuse the table.
+function cvCss(el,a){const t=a.effect.getTiming(),d=+t.duration,alt=t.direction.indexOf("alternate")===0,P=alt?2*d:d,kf=a.effect.getKeyframes();
+  if(!(d>0))return null;const hasT=kf.some(k=>k.transform!=null),hasO=kf.some(k=>k.opacity!=null);
+  const odd=kf.reduce((s,k)=>s.concat(Object.keys(k)),[]).find(p=>!["offset","computedOffset","easing","composite","transform","opacity"].includes(p));if(odd)return cvMiss.add("css "+odd),null;
+  const key=[a.animationName,el.getAttribute("class"),d,t.direction].join("|");let s=cvSmp.get(key);
+  if(!s){const n=Math.min(160,Math.max(24,Math.round(P/1000*24))),was=a.currentTime,cs=getComputedStyle(el),skip=t.iterations===Infinity&&t.delay<0?P*Math.ceil(-t.delay/P):0;s={n,T:hasT?[]:null,O:hasO?[]:null};
+    for(let k=0;k<=n;k++){a.currentTime=t.delay+skip+(k===n?P-.01:P*k/n);if(hasT){const m=new DOMMatrix(cs.transform==="none"?"":cs.transform);s.T.push([m.a,m.b,m.c,m.d,m.e,m.f])}if(hasO)s.O.push(+cs.opacity)}
+    a.currentTime=was;cvSmp.set(key,s)}
+  let px=0,py=0;if(hasT){const cs=getComputedStyle(el),o=cs.transformOrigin.split(" ").map(parseFloat);px=o[0]||0;py=o[1]||0;
+    if(cs.transformBox!=="view-box"&&cs.transformBox!=="border-box"){const b=el.getBBox();px+=b.x;py+=b.y}}
+  const once=t.iterations!==Infinity,dove=el.classList.contains("dove");
+  return{s,P,px,py,delay:t.delay,end:once?t.iterations*d:0,born:once?1:dove?2:0}}
+// SMIL <animate...> tags, worked out from their own attributes.
+const cvSec=v=>{const m=/^\s*(-?[\d.]+)(ms|s)?/.exec(v||"");return m?+m[1]*(m[2]==="ms"?1:1000):0};
+function cvSmil(el,x){const g=n=>x.getAttribute(n),tag=x.tagName,at=g("attributeName"),d=cvSec(g("dur"));
+  if(!(d>0)||g("repeatCount")!=="indefinite")return cvMiss.add(tag+" once"),null;
+  const kind=tag==="animateTransform"?g("type"):tag==="animateMotion"?"motion":tag==="animate"&&at==="opacity"?"opacity":null;
+  if(!kind||kind==="skewX"||kind==="skewY")return cvMiss.add(tag+" "+at),null;
+  let v=null,path=null,len=0;
+  if(kind==="motion"){path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d",g("path"));len=path.getTotalLength();v=(g("keyPoints")||"0;1").split(";").map(p=>[+p])}
+  else v=(g("values")||(g("from")||"0")+";"+g("to")).split(";").filter(p=>p.trim()).map(p=>p.trim().split(/[\s,]+/).map(Number));
+  const kt=g("keyTimes")?g("keyTimes").split(";").map(Number):v.map((_,k)=>k/((v.length-1)||1)),mode=g("calcMode")||"linear";
+  const ks=mode==="spline"&&g("keySplines")?g("keySplines").split(";").map(p=>p.trim().split(/[\s,]+/).map(Number)):null;
+  return{kind,d,b:cvSec(g("begin")),v,kt,mode,ks,path,len,rot:g("rotate")==="auto",add:g("additive")==="sum"}}
+function cvBez(p,x){let lo=0,hi=1,t=x;for(let i=0;i<14;i++){t=(lo+hi)/2;const u=1-t,bx=3*u*u*t*p[0]+3*u*t*t*p[2]+t*t*t;bx<x?lo=t:hi=t}const u=1-t;return 3*u*u*t*p[1]+3*u*t*t*p[3]+t*t*t}
+function cvSmilAt(q,clock){const p=(((clock-q.b)%q.d)+q.d)%q.d/q.d,K=q.kt;let k=0;
+  if(q.mode==="discrete"){const n=q.v.length;k=q.kt.length===n&&K[n-1]<1?K.filter(t=>t<=p).length-1:Math.min(n-1,Math.floor(p*n));return q.v[Math.max(0,k)]}
+  while(k<K.length-2&&p>=K[k+1])k++;let u=(p-K[k])/((K[k+1]-K[k])||1);u=Math.max(0,Math.min(1,u));if(q.ks&&q.ks[k])u=cvBez(q.ks[k],u);
+  const a=q.v[k],b=q.v[k+1]||a;return a.map((x,j)=>x+((b[j]??x)-x)*u)}
+// Take one lot's drawing apart. Returns the list of pictures to make and how each one moves.
+function cvCompile(svg,bw,bh,dpr,fx,fy){
+  const A=new Map(),sub=new Set();let bad=false;const mark=e=>{for(let p=e;p&&p!==svg;p=p.parentNode)sub.add(p)};
+  const at=e=>{if(!A.has(e)){A.set(e,{css:[],smil:[]});mark(e)}return A.get(e)};
+  svg.getAnimations({subtree:true}).forEach(a=>{const e=a.effect&&a.effect.target;if(!e||e===svg||!a.animationName)return;const c=cvCss(e,a);c?at(e).css.push(c):bad=true});
+  svg.querySelectorAll("animate,animateTransform,animateMotion,set").forEach(x=>{const e=x.parentNode,c=cvSmil(e,x);c?at(e).smil.push(c):bad=true});
+  if(bad)return null;
+  const vb=svg.viewBox.baseVal,meet=svg.getAttribute("preserveAspectRatio")!=="none";let bx=bw/vb.width,by=bh/vb.height,ox=0,oy=0;
+  if(meet){const k=Math.min(bx,by);ox=(bw-vb.width*k)/2;oy=bh-vb.height*k;bx=by=k}
+  const base=[bx*dpr,0,0,by*dpr,(CVX+ox)*dpr+fx,(CVY+oy)*dpr+fy],CW=Math.ceil((bw+2*CVX)*dpr+fx),CH=Math.ceil((bh+CVY)*dpr+fy);
+  const ser=new XMLSerializer(),items=[];
+  const clean=(e,noT,noO)=>{const c=e;if(noT)c.removeAttribute("transform");if(noO)c.removeAttribute("opacity");return c};
+  const put=(nodes,chain,wraps,leaf)=>{const last=wraps.reduce((q,w,k)=>w.anim?k:q,-1);
+    let M=cvI();wraps.forEach((w,k)=>{if(k>last){const m=cvAttrM(w.el);if(m)M=M.multiply(m)}});
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const html=[];
+    nodes.forEach(n=>{if(getComputedStyle(n).display==="none")return;let b;try{b=n.getBBox()}catch(e){return}
+      const own=leaf?null:cvAttrM(n),m=own?M.multiply(own):M,sc=Math.max(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)),pad=(1+Math.max(parseFloat(getComputedStyle(n).strokeWidth)||0,n.querySelector("*")||n.tagName==="g"?3:0))*Math.max(1,sc);
+      if(b.width||b.height)[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].forEach(p=>{const X=m.a*p[0]+m.c*p[1]+m.e,Y=m.b*p[0]+m.d*p[1]+m.f;x0=Math.min(x0,X-pad);x1=Math.max(x1,X+pad);y0=Math.min(y0,Y-pad);y1=Math.max(y1,Y+pad)});
+      const c=n.cloneNode(true);if(leaf){clean(c,leaf.t,leaf.o);[...c.children].forEach(q=>/^(animate|set)/.test(q.tagName)&&q.remove())}html.push(ser.serializeToString(c))});
+    if(x1<=x0||!html.length)return;
+    let open="",close="";wraps.forEach((w,k)=>{const c=clean(w.el.cloneNode(false),k<=last,w.o);const t=ser.serializeToString(c),i=t.lastIndexOf("/>");open+=i===t.length-2?t.slice(0,i)+">":t.slice(0,t.lastIndexOf("</"));close="</"+w.el.tagName+">"+close});
+    let kx=base[0],ky=base[3];chain.forEach(n=>{kx*=Math.max(.3,Math.hypot(n.pre[0],n.pre[1]));ky*=Math.max(.3,Math.hypot(n.pre[2],n.pre[3]))});
+    let it;if(!chain.length){// still art: line it up with the screen's own pixels so it stays sharp
+      const l=Math.max(0,Math.floor(x0*base[0]+base[4])),t=Math.max(0,Math.floor(y0*base[3]+base[5])),r=Math.min(CW,Math.ceil(x1*base[0]+base[4])),b=Math.min(CH,Math.ceil(y1*base[3]+base[5]));if(r<=l||b<=t)return;
+      it={chain,w:r-l,h:b-t,px:l,py:t,vb:[(l-base[4])/base[0],(t-base[5])/base[3],(r-l)/base[0],(b-t)/base[3]]}}
+    else{const w=Math.ceil((x1-x0)*kx),h=Math.ceil((y1-y0)*ky);it={chain,w,h,vb:[x0,y0,w/kx,h/ky]}}
+    it.html=open+html.join("")+close;items.push(it)};
+  const visit=(par,chain,wraps)=>{let run=[];const flush=()=>{if(run.length)put(run,chain,wraps);run=[]};
+    [...par.children].forEach(c=>{if(/^(animate|set$|defs|title|style)/.test(c.tagName))return;
+      if(!sub.has(c)){run.push(c);return}flush();if(getComputedStyle(c).display==="none")return;const an=A.get(c);
+      if(!an){visit(c,chain,wraps.concat({el:c}));return}
+      const last=wraps.reduce((q,w,k)=>w.anim?k:q,-1);let pre=cvI();wraps.forEach((w,k)=>{if(k>last){const m=cvAttrM(w.el);if(m)pre=pre.multiply(m)}});
+      const swap=an.css.some(q=>q.s.T)||an.smil.some(q=>q.kind!=="opacity"&&q.kind!=="motion"&&!q.add),own=cvAttrM(c);if(own&&!swap)pre=pre.multiply(own);
+      const o=an.css.some(q=>q.s.O)||an.smil.some(q=>q.kind==="opacity"),node={pre:[pre.a,pre.b,pre.c,pre.d,pre.e,pre.f],css:an.css,smil:an.smil},ch=chain.concat(node);
+      if(c.tagName==="g"||c.tagName==="svg")visit(c,ch,wraps.concat({el:c,anim:1,o}));else put([c],ch,wraps.concat({el:document.createElementNS("http://www.w3.org/2000/svg","g"),anim:1}),{t:1,o})});
+    flush()};
+  visit(svg,[],[]);
+  // Pack every picture onto one sheet.
+  const AW=Math.min(1024,Math.max(CW,...items.map(i=>i.w))+2);let x=0,y=0,rh=0;items.slice().sort((a,b)=>b.h-a.h).forEach(i=>{if(x+i.w>AW){x=0;y+=rh+2;rh=0}i.sx=x;i.sy=y;x+=i.w+2;rh=Math.max(rh,i.h)});const AH=y+rh;
+  if(!items.length)return null;
+  const f=getComputedStyle(svg),defs=[...svg.querySelectorAll("defs")].map(e=>ser.serializeToString(e)).join("");
+  const src=cvEsc('<svg xmlns="http://www.w3.org/2000/svg" width="'+AW+'" height="'+AH+'" viewBox="0 0 '+AW+' '+AH+'">'+defs+'<g font-family="'+f.fontFamily.replace(/"/g,"'")+'" font-size="'+f.fontSize+'" font-weight="'+f.fontWeight+'">'
+    +items.map(i=>'<svg x="'+i.sx+'" y="'+i.sy+'" width="'+i.w+'" height="'+i.h+'" viewBox="'+i.vb.map(n=>+n.toFixed(4)).join(" ")+'" preserveAspectRatio="none">'+i.html+'</svg>').join("")+'</g></svg>')
+    .replace(/ class="[^"]*"/g,"").replace(/animation-delay:[^;"]*;?|animation-duration:[^;"]*;?/g,"");
+  items.forEach(i=>delete i.html);const nodes=[...new Set(items.flatMap(i=>i.chain))];
+  return{items,nodes,base,CW,CH,AW,AH,src,live:nodes.length>0,t2:performance.now()}}
+function cvSheet(c,done){let a=cvAtlas.get(c.src);if(a){cvAtlas.delete(c.src);cvAtlas.set(c.src,a);a.ok?done(a):a.q.push(done);return}
+  a={ok:false,q:[done],cv:null};cvAtlas.set(c.src,a);const im=new Image();
+  im.onload=()=>{const k=document.createElement("canvas");k.width=c.AW;k.height=c.AH;k.getContext("2d").drawImage(im,0,0,c.AW,c.AH);a.cv=k;a.ok=true;a.q.forEach(f=>f(a));a.q=[]};
+  im.onerror=()=>{cvMiss.add("sheet");cvAtlas.delete(c.src)};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.src);
+  if(cvAtlas.size>40){const use=new Set(cvR.map(r=>r&&r.a));for(const[k,v]of cvAtlas){if(cvAtlas.size<=30)break;if(v.ok&&!use.has(v)){v.cv.width=v.cv.height=0;cvAtlas.delete(k)}}}}
+const cvMul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
+function cvNode(n,c,now){let m=n.pre,o=1;
+  n.css.forEach(q=>{const t=(q.born===1?now-c.t1:q.born===2?now-c.t2:now)-q.delay;if(q.end&&(t<0||t>=q.end))return;const s=q.s,p=((t%q.P)+q.P)%q.P/q.P*s.n,k=Math.min(s.n-1,Math.floor(p)),u=p-k;
+    if(s.O)o*=s.O[k]+(s.O[k+1]-s.O[k])*u;if(s.T){const a=s.T[k],b=s.T[k+1],r=a.map((v,j)=>v+(b[j]-v)*u);m=cvMul(m,[r[0],r[1],r[2],r[3],q.px+r[4]-r[0]*q.px-r[2]*q.py,q.py+r[5]-r[1]*q.px-r[3]*q.py])}});
+  n.smil.forEach(q=>{const v=cvSmilAt(q,now);if(q.kind==="opacity")o*=v[0];else if(q.kind==="translate")m=cvMul(m,[1,0,0,1,v[0],v[1]||0]);else if(q.kind==="scale")m=cvMul(m,[v[0],0,0,v[1]??v[0],0,0]);
+    else if(q.kind==="rotate"){const r=v[0]*Math.PI/180,x=v[1]||0,y=v[2]||0,s=Math.sin(r),k=Math.cos(r);m=cvMul(m,[k,s,-s,k,x-k*x+s*y,y-s*x-k*y])}
+    else{const L=v[0]*q.len,p=q.path.getPointAtLength(L);let k=1,s=0;if(q.rot){const a=q.path.getPointAtLength(Math.max(0,L-.05)),b=q.path.getPointAtLength(Math.min(q.len,L+.05)),h=Math.hypot(b.x-a.x,b.y-a.y)||1;k=(b.x-a.x)/h;s=(b.y-a.y)/h}m=cvMul([1,0,0,1,0,0],m);m=cvMul(m,[k,s,-s,k,p.x,p.y])}});
+  n.m=m;n.o=o}
+function cvPaint(r,now){const c=r.c,g=r.g,s=r.a.cv;c.nodes.forEach(n=>cvNode(n,c,now));g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,c.CW,c.CH);
+  c.items.forEach(i=>{if(!i.chain.length){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(s,i.sx,i.sy,i.w,i.h,i.px,i.py,i.w,i.h);return}
+    let m=c.base,o=1;i.chain.forEach(n=>{m=cvMul(m,n.m);o*=n.o});if(o<.01)return;g.globalAlpha=Math.min(1,o);g.setTransform(m[0],m[1],m[2],m[3],m[4],m[5]);g.drawImage(s,i.sx,i.sy,i.w,i.h,i.vb[0],i.vb[1],i.vb[2],i.vb[3])})}
+function cvDrop(r){if(!r)return;if(r.el.isConnected){r.host.classList.remove("cv");r.el.remove()}r.el.width=r.el.height=0}
+function cvClear(){cvR.forEach(cvDrop);cvR=[]}
+// Called from the game loop. Re-reads a lot only when its art changes, then draws the moving ones about 30 times a second.
+function cvTick(now){if(!cvOn()||!run){if(cvR.length)cvClear();return}
+  const dpr=Math.min(3,devicePixelRatio||1),still=pwStill(),H=innerHeight,gnd=$("scene").style.getPropertyValue("--gnd"),t0=performance.now();
+  if(now-cvM>1000||cvR.length!==els.length||cvR.some((r,i)=>r&&r.host!==els[i])){cvM=now;cvR.forEach((r,i)=>{if(r&&r.host!==els[i]){cvDrop(r);cvR[i]=null}});
+    els.forEach((e,i)=>{if(!lots[i]||lots[i].st==="merged"){cvDrop(cvR[i]);cvR[i]=null;return}const s=e.querySelector("svg"),a=e.getBoundingClientRect(),b=s.getBoundingClientRect(),z=Math.abs(a.width-e.offsetWidth)<1?1:a.width/(e.offsetWidth||1)||1;
+      let r=cvR[i];if(!r){const el=document.createElement("canvas");el.className="cvb";s.after(el);r=cvR[i]={host:e,svg:s,el,g:el.getContext("2d"),k:null}}
+      r.top=a.top;r.bot=a.bottom;if(s.classList.contains("pi")&&s.getAnimations().length)return;
+      const w=b.width/z,h=b.height/z,x=(b.left-a.left)/z-e.clientLeft,y=(b.top-a.top)/z-e.clientTop,p=[w,h,x,y].map(v=>v.toFixed(1)).join();
+      if(r.p!==p&&w>1){r.p=p;r.w=w;r.h=h;r.k=null;
+        // Start the canvas exactly on a screen pixel and keep the leftover fraction, so lines are as crisp as in the SVG.
+        const X=(b.left+scrollX-CVX)*dpr,Y=(b.top+scrollY-CVY)*dpr;r.fx=z===1?X-Math.floor(X+.01):0;r.fy=z===1?Y-Math.floor(Y+.01):0;r.x=x-CVX-r.fx/dpr;r.y=y-CVY-r.fy/dpr}});
+    cvR.length=els.length}
+  cvR.forEach((r,i)=>{if(!r||!r.w)return;const k=r.host._k+"|"+gnd+"|"+dpr;if(r.k===k||performance.now()-t0>10)return;r.k=k;
+    let c=null;r.host.classList.add("cvr");try{c=cvCompile(r.svg,r.w,r.h,dpr,r.fx,r.fy)}catch(e){cvMiss.add(e.message)}r.host.classList.remove("cvr");if(!c){r.c=null;r.host.classList.remove("cv");return}
+    cvSheet(c,a=>{if(r.k!==k||!r.el.isConnected)return;r.c=c;r.a=a;c.t1=performance.now();if(r.el.width!==c.CW||r.el.height!==c.CH){r.el.width=c.CW;r.el.height=c.CH}r.el.style.cssText="left:"+r.x+"px;top:"+r.y+"px;width:"+c.CW/dpr+"px;height:"+c.CH/dpr+"px";cvPaint(r,cvClock??performance.now());if(!r.host.classList.contains("cv")){r.host.classList.add("cv");pwT=0}})});
+  if(still||now-cvT<(svr?20:30))return;cvT=now;cvF^=1;const c=cvClock??performance.now();
+  cvR.forEach((r,i)=>{if(svr&&(i&1)!==cvF)return;if(r&&r.c&&r.c.live&&r.bot>-40&&r.top<H+40)cvPaint(r,c)})}
+addEventListener("scroll",()=>{cvM=0},{passive:true});
+function setCvs(v){cvs=v;store.set("lot_flip_cvs",cvs?"1":"0");if(!cvs)cvClear();avUI();pwSync();sfx.tap()}
 
 /* ===== Power: rest the art whenever nobody can see it =====
    CSS can't pause the <animate> tags inside the drawings, so each drawing's own clock is stopped here.
@@ -5449,11 +5601,18 @@ const pwStill=()=>!run||paused||document.hidden;
 function pwSync(){const sc=$("scene");if(!sc)return;const still=pwStill();pwKey=still+"|"+svr;pwT=performance.now();
   sc.classList.toggle("frz",still);document.documentElement.classList.toggle("rest",still);
   const rest=new Set(),H=innerHeight,M=40;
-  if(!still)sc.querySelectorAll(".lot>svg,#scene>.fut,#scene>.trp,#scene>.sea,#scene>.skyl,#scene>.mtn,#scene>.tpk,#scene>.dsr,#scene>.hst,#scene>.lake").forEach(e=>{
-    const b=e.getBoundingClientRect(),off=svr||b.bottom<-M||b.top>H+M;e.classList.toggle("pwo",off);
+  if(!still)sc.querySelectorAll(".lot>svg,#scene>.mlit,#scene>.fut,#scene>.trp,#scene>.sea,#scene>.skyl,#scene>.mtn,#scene>.tpk,#scene>.dsr,#scene>.hst,#scene>.lake").forEach(e=>{
+    const b=e.getBoundingClientRect(),off=svr||e.parentNode.classList.contains("cv")||b.bottom<-M||b.top>H+M;e.classList.toggle("pwo",off);
     if(off||e._np){if(e.ownerSVGElement===null)rest.add(e);else e.querySelectorAll("svg").forEach(s=>rest.add(s))}});
   sc.querySelectorAll("svg").forEach(s=>{if(!s.ownerSVGElement)pwSet(s,still||svr||rest.has(s))})}
-function pwTick(now){if(pwKey!==pwStill()+"|"+svr||now-pwT>250)pwSync()}
+function pwTick(now){if(pwKey!==pwStill()+"|"+svr||now-pwT>(svr?1000:250))pwSync();if(svr&&now-pwC>1000){pwC=now;pwCalm()}}
+// Menus and result screens loop small decorations (swinging signs, wiggling icons) for as long as they are open, which keeps
+// the whole screen redrawing. With Battery saver on, each one finishes its current swing after 5 seconds and then rests.
+let pwC=0;
+function pwCalm(){if(!pwStill()||!document.getAnimations)return;document.getAnimations().forEach(a=>{try{
+  if(a.playState!=="running"||!a.effect||a.currentTime<5000)return;const t=a.effect.getTiming();if(t.iterations!==Infinity)return;
+  const d=+t.duration;if(!(d>0))return;let n=Math.max(1,Math.ceil((a.currentTime-t.delay)/d));if(t.direction.indexOf("alternate")===0&&n%2)n++;
+  a.effect.updateTiming({iterations:n})}catch(e){}})}
 document.addEventListener("visibilitychange",pwSync);addEventListener("scroll",()=>{pwT=0},{passive:true});
 
 /* ===== Rewards: permanent stars, upgrades, achievements, chests, daily streak, hard mode ===== */
@@ -5530,20 +5689,21 @@ function marinaLightLayer(sc,mi){
  if(!lt){lt=document.createElement("div");lt.className="mlit";lt.innerHTML='<svg viewBox="0 0 200 90" preserveAspectRatio="none" width="100%" height="100%" style="display:block;overflow:visible"><g></g></svg>';sc.appendChild(lt)}
  const g=lt.querySelector("g"),tr=(sv.querySelector(":scope > g[transform]")||{getAttribute:()=>"translate(0 26)"}).getAttribute("transform");
  if(g._t!==tr){g._t=tr;g.setAttribute("transform",tr);g.innerHTML=marinaLights()}
- const S0=sc.getBoundingClientRect(),V=sv.getBoundingClientRect();
- lt.style.cssText="left:"+(V.left-S0.left-sc.clientLeft).toFixed(1)+"px;top:"+(V.top-S0.top-sc.clientTop).toFixed(1)+"px;width:"+V.width.toFixed(1)+"px;height:"+V.height.toFixed(1)+"px"}
+ const V=geoOf(sv);
+ setCss(lt,"left:"+V.left.toFixed(1)+"px;top:"+V.top.toFixed(1)+"px;width:"+V.width.toFixed(1)+"px;height:"+V.height.toFixed(1)+"px")}
+function setCss(e,t){if(e._css!==t){e._css=t;e.style.cssText=t}}
 // Marina harbor: a water channel joins the ocean strip to the Marina, and boats sail in to park in its open slip.
 function harbor(sc,dt){
  const sea=sc.querySelector(".sea"),mi=lots.findIndex(l=>l.hs==="marina"&&l.st==="ready");
  marinaLightLayer(sc,mi);
  let ch=sc.querySelector(".chan");amb.mb=(amb.mb||[]).filter(b=>b.el.isConnected);
  if(!sea||mi<0||!els[mi]){if(ch)ch.remove();amb.mb.forEach(b=>b.el.remove());amb.mb=[];return}
- const S0=sc.getBoundingClientRect(),ox=S0.left+sc.clientLeft,oy=S0.top+sc.clientTop,A=sea.getBoundingClientRect(),V=els[mi].querySelector("svg").getBoundingClientRect();
+ const ox=0,oy=0,A=geoOf(sea),V=geoOf(els[mi].querySelector("svg"));
  if(!ch){ch=document.createElement("div");ch.className="chan";sc.appendChild(ch)}
  const top=A.bottom-oy-5,bot=V.top-oy+V.height*16/90;
- ch.style.cssText="left:"+(V.left-ox+V.width*.02).toFixed(1)+"px;width:"+(V.width*.96).toFixed(1)+"px;top:"+top.toFixed(1)+"px;height:"+Math.max(0,bot-top).toFixed(1)+"px";
+ setCss(ch,"left:"+(V.left-ox+V.width*.02).toFixed(1)+"px;width:"+(V.width*.96).toFixed(1)+"px;top:"+top.toFixed(1)+"px;height:"+Math.max(0,bot-top).toFixed(1)+"px");
  // Eastbound boats use the outer lane, westbound the inner lane, so passing boats never overlap.
- const laneY=d=>A.top-oy+(d===1?8:19),slotX=k=>V.left-ox+V.width*[58,98,138][k]/200,dockY=V.top-oy+V.height*35/90,W0=S0.width;
+ const laneY=d=>A.top-oy+(d===1?8:19),slotX=k=>V.left-ox+V.width*[58,98,138][k]/200,dockY=V.top-oy+V.height*35/90,W0=geoAll().W;
  const near=(b,x,y,r)=>amb.mb.some(o=>o!==b&&Math.abs(o.x-x)<r&&Math.abs(o.y-y)<7);
  amb.bw=(amb.bw==null?1:amb.bw)-dt;
  const free=[0,1,2].filter(k=>!amb.mb.some(b=>b.slot===k));
@@ -5561,7 +5721,7 @@ function harbor(sc,dt){
    // Wait at the channel mouth until the lane is clear.
    if(ny<A.bottom-oy+2&&near(b,b.x,ty,34))return;b.y=ny;if(b.y<=ty){b.ph="out";b.a=b.od===1?0:-180;b.slot=-1}}
   else{b.x+=b.od*sp;if(b.x>W0+30||b.x<-30){b.el.remove();b.gone=1}}
-  b.el.style.left=(b.x-12).toFixed(1)+"px";b.el.style.top=(b.y-5).toFixed(1)+"px";b.el.style.transform="rotate("+b.a+"deg)"});
+  place(b.el,b.x-12,b.y-5,b.a)});
  amb.mb=amb.mb.filter(b=>!b.gone)}
 function armorMarkup(){if(W().k==="future")return spaceArmor();return '<svg viewBox="0 0 32 18" aria-hidden="true"><rect x="4" y="0" width="4" height="3" rx="1" fill="#1f2933"/><rect x="4" y="15" width="4" height="3" rx="1" fill="#1f2933"/><rect x="23" y="0" width="4" height="3" rx="1" fill="#1f2933"/><rect x="23" y="15" width="4" height="3" rx="1" fill="#1f2933"/><rect x="1" y="3" width="30" height="12" rx="3" fill="#78909c" stroke="#263238" stroke-width="1.1"/><rect x="23" y="4.2" width="5.5" height="9.6" rx="1.5" fill="#bde3f5" stroke="#38505a" stroke-width=".6"/><path d="M3 5h17M3 13h17" stroke="#455a64" stroke-width="1"/><text x="11.5" y="12.4" font-size="9" font-weight="900" text-anchor="middle" fill="#fff" stroke="#263238" stroke-width=".4">$</text><rect x="30" y="4.5" width="1.3" height="2" fill="#fff7b0"/><rect x="30" y="11.5" width="1.3" height="2" fill="#fff7b0"/></svg>'}
 function startArmoredArrival(i){const l=lots[i];if(!visitorBusiness(l)||traffic[i])return;
@@ -5908,15 +6068,19 @@ function bnOver(){const v=$("bonus")&&$("bonus")._v;return!!v&&v.scrollWidth-v.c
 function bonusTap(e){const inBtn=e&&e.target&&e.target.closest&&e.target.closest(".bgs");
   if(!bnStop&&bnOver()){bnStop=true;const v=$("bonus")._v;v.style.opacity="";if(!inBtn)return}
   goalCard(e)}
-function bnTick(ts){requestAnimationFrame(bnTick);const dt=Math.min(.05,bnL?(ts-bnL)/1000:0);bnL=ts;
-  const B=$("bonus"),v=B&&B._v;if(!v||bnStop||document.hidden||!v.offsetParent)return;
-  const max=v.scrollWidth-v.clientWidth;if(max<=2){if(v.scrollLeft)v.scrollLeft=0;bnPh=0;bnT=0;bnX=0;v.style.opacity="";return}
+// Runs inside the game loop, only when it has something to do: every frame while sliding, otherwise about twice a second.
+let bnAt=0;function bnPoll(now){if(now<bnAt)return;let nap=500;try{nap=bnStep(now)}catch(e){}bnAt=now+nap-12}
+function bnStep(ts){const dt=Math.min(bnPh===1?.05:.6,bnL?(ts-bnL)/1000:0);bnL=ts;
+  const B=$("bonus"),v=B&&B._v;if(!v||bnStop||pwStill()||!v.offsetParent)return 500;
+  if(bnPh!==1||!bnM||ts-bnMT>1000){bnM=v.scrollWidth-v.clientWidth;bnMT=ts}
+  const max=bnM;if(max<=2){if(v.scrollLeft)v.scrollLeft=0;bnPh=0;bnT=0;bnX=0;if(v.style.opacity)v.style.opacity="";return 500}
   bnT+=dt;
   if(bnPh===0){if(bnT>1.8){bnPh=1;bnT=0}}
   else if(bnPh===1){bnX=Math.min(max,bnX+26*dt);v.scrollLeft=bnX;if(bnX>=max-.5){bnPh=2;bnT=0}}
   else if(bnPh===2){if(bnT>1.5){bnPh=3;bnT=0;v.style.opacity="0"}}
-  else if(bnPh===3){if(bnT>.35){bnX=0;v.scrollLeft=0;v.style.opacity="";bnPh=0;bnT=0}}}
-requestAnimationFrame(bnTick);
+  else if(bnPh===3){if(bnT>.35){bnX=0;v.scrollLeft=0;v.style.opacity="";bnPh=0;bnT=0}}
+  return bnPh===1?20:bnPh===3?120:300}
+let bnM=0,bnMT=0;
 function goalCard(e){if(!bonus)return;const c=e&&e.target&&e.target.closest?e.target.closest("[data-g]"):null;const g=c?c.getAttribute("data-g"):(goalSel?goalSel:"all");goalSel=goalSel===g?null:g;goalsOpen=!!goalSel;setBonus();renderGoals()}
 function goalClose(){goalSel=null;goalsOpen=false;setBonus();renderGoals()}
 $("bonus").onclick=bonusTap;$("bonus").addEventListener("touchstart",e=>{if(!e.target.closest(".bgs"))bnStop=true},{passive:true});$("goals").onclick=goalClose;
@@ -6035,7 +6199,9 @@ const adTest=id=>ADMOB.test===true||id.indexOf("ca-app-pub-3940256099942544/")==
 let adOn=false,adRw=false,adBusy=false,adIn=false,adN=0,adCont=0;
 const adPlug=()=>natPlug("AdMob");
 function adLoadRw(){const M=adPlug();if(!M||!adOn||adRw)return;M.prepareRewardVideoAd({adId:ADMOB.rewarded,isTesting:adTest(ADMOB.rewarded)}).then(()=>{adRw=true}).catch(()=>setTimeout(adLoadRw,60000))}
-function adLoadIn(){const M=adPlug();if(!M||!adOn||adIn||!ADMOB.interEvery)return;M.prepareInterstitial({adId:ADMOB.inter,isTesting:adTest(ADMOB.inter)}).then(()=>{adIn=true}).catch(()=>setTimeout(adLoadIn,60000))}
+// An ad waiting in memory is a small web page that keeps running, so load it only when the next cleared level will show one.
+const adInNext=()=>lv>=ADMOB.interFrom&&((+store.get("lot_flip_adn")||0)+1)%ADMOB.interEvery===0;
+function adLoadIn(){const M=adPlug();if(!M||!adOn||adIn||!ADMOB.interEvery||!adInNext())return;M.prepareInterstitial({adId:ADMOB.inter,isTesting:adTest(ADMOB.inter)}).then(()=>{adIn=true}).catch(()=>setTimeout(adLoadIn,60000))}
 function adInit(){const M=adPlug();if(!M)return;
   M.requestConsentInfo().then(i=>{const b=$("abpv");if(b&&i&&i.privacyOptionsRequirementStatus==="REQUIRED"){b.style.display="";b.onclick=()=>M.showPrivacyOptionsForm().catch(()=>{})}if(i&&i.status==="REQUIRED"&&i.isConsentFormAvailable)return M.showConsentForm()}).catch(()=>{})
    .then(()=>M.trackingAuthorizationStatus().then(t=>{if(t&&t.status==="notDetermined")return M.requestTrackingAuthorization()}).catch(()=>{}))
@@ -6051,7 +6217,7 @@ function adMaybeInter(next){const M=adPlug();if(!M||!ADMOB.interEvery||lv<ADMOB.
   adBusy=true;adIn=false;let fin=false,h=null;const end=()=>{if(fin)return;fin=true;if(h)h.remove();adBusy=false;adLoadIn();next()};
   Promise.resolve(M.addListener("interstitialAdDismissed",end)).then(x=>{h=x;if(fin)x.remove()}).catch(()=>{});
   M.showInterstitial().catch(()=>end())}
-function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";vib=store.get("lot_flip_vib")!=="0";svr=store.get("lot_flip_bat")!=="0";avUI()},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
+function boot(){requestAnimationFrame(tick);[()=>{snd=store.get("lot_flip_snd")!=="0";vib=store.get("lot_flip_vib")!=="0";svr=store.get("lot_flip_bat")!=="0";cvs=store.get("lot_flip_cvs")!=="0";avUI()},migrate,loadMeta,applyTheme,mergeModes,()=>setMode("relaxed")].forEach(f=>{try{f()}catch(e){reportErr(e)}});try{natInit()}catch(e){reportErr(e)}}
 if(CP){CP.keys().then(r=>Promise.all((r.keys||[]).filter(k=>k.indexOf("lot_flip")===0&&store.get(k)===null).map(k=>CP.get({key:k}).then(v=>{if(v&&v.value!=null)try{localStorage.setItem(k,v.value)}catch(e){}})))).catch(()=>{}).then(boot)}else boot();
 </script>
 <script>
